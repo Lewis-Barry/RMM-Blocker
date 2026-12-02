@@ -7,12 +7,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const workflow = readFileSync(new URL("../.github/workflows/lolrmm-sync.yml", import.meta.url), "utf8");
-const match = workflow.match(/- name: Work on the sync branch when it exists\n        run: \|\n((?:          .*\n)+)/);
+const match = workflow.match(/- name: Work on the sync branch when it exists\n        env:\n          GH_TOKEN: .*\n        run: \|\n((?:          .*\n)+)/);
 assert.ok(match, "macOS branch setup step must exist");
 const setup = match[1].replace(/^          /gm, "");
 
 test("both sync jobs run script test files with Node 22", () => {
   assert.equal((workflow.match(/node --test scripts\/\*\.test\.mjs/g) || []).length, 2);
+});
+
+test("macOS does not run after a failed sync", () => {
+  assert.match(workflow, /  macos:\n    needs: sync\n    runs-on:/);
 });
 
 function fixture(t) {
@@ -28,7 +32,9 @@ function fixture(t) {
     git("commit", "-m", file);
     return git("rev-parse", "HEAD");
   };
-  const run = () => spawnSync("bash", ["-eo", "pipefail", "-c", setup], { cwd: dir, encoding: "utf8" });
+  const run = (openPr = "123", fail = false) => spawnSync("bash", ["-eo", "pipefail", "-c",
+    `gh() { if [ "$GH_FAIL" = 1 ]; then return 1; fi; printf '%s\\n' "$OPEN_PR"; }\n${setup}`],
+  { cwd: dir, encoding: "utf8", env: { ...process.env, OPEN_PR: openPr, GH_FAIL: fail ? "1" : "0" } });
   return { dir, git, commit, run };
 }
 
@@ -90,4 +96,40 @@ test("macOS stops rather than discarding conflicting branch work", t => {
   const result = run();
   assert.notEqual(result.status, 0);
   assert.match(result.stdout, /CONFLICT/);
+});
+
+test("macOS starts from the current revision when a closed sync branch conflicts", t => {
+  const { dir, git, commit, run } = fixture(t);
+  const common = commit("conflict", "common");
+  const stale = commit("conflict", "old proposal");
+  git("update-ref", "refs/remotes/origin/lolrmm-sync", stale);
+  git("checkout", "--detach", common);
+  const base = commit("conflict", "current");
+  const result = run("");
+  assert.equal(result.status, 0, result.stderr);
+  git("merge-base", "--is-ancestor", base, "HEAD");
+  git("merge-base", "--is-ancestor", stale, "HEAD");
+  assert.equal(readFileSync(join(dir, "conflict"), "utf8"), "current");
+});
+
+test("macOS does not fast-forward to an unreviewed stale branch", t => {
+  const { dir, git, commit, run } = fixture(t);
+  const base = commit("conflict", "current");
+  const stale = commit("conflict", "old proposal");
+  git("update-ref", "refs/remotes/origin/lolrmm-sync", stale);
+  git("checkout", "--detach", base);
+  const result = run("");
+  assert.equal(result.status, 0, result.stderr);
+  git("merge-base", "--is-ancestor", stale, "HEAD");
+  assert.equal(readFileSync(join(dir, "conflict"), "utf8"), "current");
+});
+
+test("macOS stops if the pull request lookup fails", t => {
+  const { git, commit, run } = fixture(t);
+  const base = commit("common", "common");
+  git("update-ref", "refs/remotes/origin/lolrmm-sync", base);
+  git("checkout", "--detach", base);
+  const result = run("", true);
+  assert.notEqual(result.status, 0);
+  assert.equal(git("rev-parse", "HEAD"), base);
 });
