@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0.22",
+  "version": "1.0.0.23",
   "products": {
     "Absolute / Computrace": {
       "paths": [
@@ -750,7 +750,17 @@
         "rdp.duetdisplay.com",
         "duetdisplay.com",
         "itagent.com"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "J6L96W8A86"
+          }
+        ],
+        "cask": "duet",
+        "source": "https://duetdownload.com/Mac/3_x/duet-dd-3-20-3-0.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "DWService": {
       "paths": [
@@ -1173,7 +1183,17 @@
         "staging.helpwire.app",
         "stun.helpwire.app",
         "stunserver.stunprotocol.org"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "XS85JU6YZ3"
+          }
+        ],
+        "cask": "helpwire-operator",
+        "source": "https://get.helpwire.app/downloads/operator/mac/helpwire.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "HopToDesk": {
       "paths": [
@@ -1187,7 +1207,17 @@
         "hoptodesk.com",
         "signal.hoptodesk.com",
         "turn.hoptodesk.com"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "3VXM3YR3QV"
+          }
+        ],
+        "cask": "hoptodesk",
+        "source": "https://dl.hoptodesk.com/releases/1.46.90/HopToDesk.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "I'm InTouch": {
       "paths": [
@@ -1207,7 +1237,17 @@
       "domains": [
         "idrive.com",
         "api.idrive.com"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "JWDCNYZ922"
+          }
+        ],
+        "cask": "idrive",
+        "source": "https://static.idriveonlinebackup.com/downloads/112826/IDrive.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "ImmyBot": {
       "paths": [
@@ -1355,7 +1395,17 @@
       "domains": [
         "jumpdesktop.com",
         "jumpto.me"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "2HCKV38EEC"
+          }
+        ],
+        "cask": "jump-desktop",
+        "source": "https://mirror.jumpdesktop.com/downloads/viewer/JumpDesktopMac-10.15.46.zip",
+        "verified": "2026-12-02"
+      }
     },
     "JumpCloud": {
       "paths": [
@@ -1499,7 +1549,17 @@
       "domains": [
         "localxpose.io",
         "api.localxpose.io"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "48QRV6D4G5"
+          }
+        ],
+        "cask": "localxpose",
+        "source": "https://api.localxpose.io/api/v2/downloads/loclx-darwin-arm64.zip",
+        "verified": "2026-12-02"
+      }
     },
     "LogMeIn / GoToMyPC / Rescue": {
       "paths": [
@@ -1532,7 +1592,17 @@
         "logmeinrescue.com",
         "logmeinrescue.eu",
         "rescue-data-cetner.logmein-gateway.com"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "GFNFVT632V"
+          }
+        ],
+        "cask": "logmein-client",
+        "source": "https://secure.logmein.com/LogMeInClientMac.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "LS RMM": {
       "paths": [
@@ -2018,7 +2088,17 @@
       "paths": [
         "*\\OnionShare\\*",
         "*\\onionshare*.exe"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "G762K6CH36"
+          }
+        ],
+        "cask": "onionshare",
+        "source": "https://onionshare.org/dist/2.7.3/OnionShare-2.7.3.dmg",
+        "verified": "2026-12-02"
+      }
     },
     "Opale": {
       "paths": [
@@ -3220,7 +3300,17 @@
       ],
       "vendorDomains": [
         "zerotier.com"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "8ZD9JUCZ4V"
+          }
+        ],
+        "cask": "zerotier-one",
+        "source": "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTier%20One.pkg",
+        "verified": "2026-12-02"
+      }
     },
     "Zoho Assist / Meeting": {
       "paths": [
