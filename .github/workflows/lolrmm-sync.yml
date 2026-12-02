@@ -40,7 +40,7 @@ jobs:
           # Pull requests opened with the default token do not start other workflows, so verify here.
           node build.mjs
           node build.mjs --check
-          node --test scripts/
+          node --test scripts/*.test.mjs
           node run-tests.mjs google-chrome
           VERSION=$(node -p "require('./products.json').version")
           BRANCH=lolrmm-sync
@@ -67,7 +67,14 @@ jobs:
         with:
           node-version: 22
       - name: Work on the sync branch when it exists
-        run: git fetch -q origin lolrmm-sync && git checkout lolrmm-sync || git checkout -B lolrmm-sync
+        run: |
+          BASE=$(git rev-parse HEAD)
+          if git show-ref --verify --quiet refs/remotes/origin/lolrmm-sync; then
+            git checkout -b lolrmm-sync origin/lolrmm-sync
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit "$BASE"
+          else
+            git checkout -b lolrmm-sync
+          fi
       - name: Re-verify existing Team IDs and add rules for products without one
         id: macos
         run: |
@@ -81,7 +88,7 @@ jobs:
         run: |
           node build.mjs
           node build.mjs --check
-          node --test scripts/
+          node --test scripts/*.test.mjs
           node run-tests.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
           VERSION=$(node -p "require('./products.json').version")
           BRANCH=lolrmm-sync
