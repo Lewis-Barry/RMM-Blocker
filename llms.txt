@@ -2,7 +2,7 @@
 
 > Free builder at https://rmmguard.com/ that blocks unapproved RMM (remote monitoring and management) and remote access tools on Windows and macOS. Exclude the tools you trust, then export an Intune App Control for Business policy (formerly WDAC, Windows Defender Application Control; both names are still in use), indicator (IOC) CSVs for Microsoft Defender, and a macOS deny list for Intune. By Lewis Barry, Microsoft MVP for Intune.
 
-Policy version 1.0.0.22: 277 tools, 923 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
+Policy version 1.0.0.23: 277 tools, 923 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
 
 ## Why block unapproved RMM tools
 
@@ -98,7 +98,7 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [DocConnect](https://rmmguard.com/tools/docconnect.html) (Windows)
 - [Domotz](https://rmmguard.com/tools/domotz.html) (Windows, network)
 - [DragonDisk](https://rmmguard.com/tools/dragondisk.html) (Windows)
-- [Duet Display](https://rmmguard.com/tools/duet-display.html) (Windows, network)
+- [Duet Display](https://rmmguard.com/tools/duet-display.html) (Windows, macOS, network)
 - [DWService](https://rmmguard.com/tools/dwservice.html) (Windows, network)
 - [eHorus / Pandora RC](https://rmmguard.com/tools/ehorus-pandora-rc.html) (Windows, network)
 - [Electric AI (Kaseya)](https://rmmguard.com/tools/electric-ai-kaseya.html) (Windows, network)
@@ -132,10 +132,10 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [HeartbeatRM](https://rmmguard.com/tools/heartbeatrm.html) (Windows, network)
 - [HelpBeam](https://rmmguard.com/tools/helpbeam.html) (Windows, network)
 - [HelpU](https://rmmguard.com/tools/helpu.html) (Windows, network)
-- [HelpWire](https://rmmguard.com/tools/helpwire.html) (Windows, network)
-- [HopToDesk](https://rmmguard.com/tools/hoptodesk.html) (Windows, network)
+- [HelpWire](https://rmmguard.com/tools/helpwire.html) (Windows, macOS, network)
+- [HopToDesk](https://rmmguard.com/tools/hoptodesk.html) (Windows, macOS, network)
 - [I'm InTouch](https://rmmguard.com/tools/i-m-intouch.html) (Windows, network)
-- [iDrive](https://rmmguard.com/tools/idrive.html) (Windows, network)
+- [iDrive](https://rmmguard.com/tools/idrive.html) (Windows, macOS, network)
 - [ImmyBot](https://rmmguard.com/tools/immybot.html) (Windows, network)
 - [Impero](https://rmmguard.com/tools/impero.html) (Windows)
 - [Instant Housecall](https://rmmguard.com/tools/instant-housecall.html) (Windows, network)
@@ -146,7 +146,7 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [ITAgent RMM](https://rmmguard.com/tools/itagent-rmm.html) (Windows)
 - [ITarian / Comodo](https://rmmguard.com/tools/itarian-comodo.html) (Windows, network)
 - [Ivanti / LANDesk](https://rmmguard.com/tools/ivanti-landesk.html) (Windows, network)
-- [Jump Desktop](https://rmmguard.com/tools/jump-desktop.html) (Windows, network)
+- [Jump Desktop](https://rmmguard.com/tools/jump-desktop.html) (Windows, macOS, network)
 - [JumpCloud](https://rmmguard.com/tools/jumpcloud.html) (Windows, network)
 - [Kabuto](https://rmmguard.com/tools/kabuto.html) (Windows, network)
 - [Kaseya VSA](https://rmmguard.com/tools/kaseya-vsa.html) (Windows, network)
@@ -159,8 +159,8 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [Level](https://rmmguard.com/tools/level.html) (Windows, network)
 - [LightRMM](https://rmmguard.com/tools/lightrmm.html) (Windows, network)
 - [LiteManager](https://rmmguard.com/tools/litemanager.html) (Windows, network)
-- [LocalXpose](https://rmmguard.com/tools/localxpose.html) (Windows, network)
-- [LogMeIn / GoToMyPC / Rescue](https://rmmguard.com/tools/logmein-gotomypc-rescue.html) (Windows, network)
+- [LocalXpose](https://rmmguard.com/tools/localxpose.html) (Windows, macOS, network)
+- [LogMeIn / GoToMyPC / Rescue](https://rmmguard.com/tools/logmein-gotomypc-rescue.html) (Windows, macOS, network)
 - [LS RMM](https://rmmguard.com/tools/ls-rmm.html) (Windows, network)
 - [Lunixar](https://rmmguard.com/tools/lunixar.html) (Windows, network)
 - [ManageEngine](https://rmmguard.com/tools/manageengine.html) (Windows, network)
@@ -200,7 +200,7 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [O&O Syspectr](https://rmmguard.com/tools/o-o-syspectr.html) (Windows, network)
 - [Obliance](https://rmmguard.com/tools/obliance.html) (Windows)
 - [OCS Inventory](https://rmmguard.com/tools/ocs-inventory.html) (Windows, network)
-- [OnionShare](https://rmmguard.com/tools/onionshare.html) (Windows)
+- [OnionShare](https://rmmguard.com/tools/onionshare.html) (Windows, macOS)
 - [Opale](https://rmmguard.com/tools/opale.html) (Windows)
 - [OpenDesk RMM](https://rmmguard.com/tools/opendesk-rmm.html) (Windows)
 - [OpenUEM](https://rmmguard.com/tools/openuem.html) (Windows)
@@ -316,5 +316,5 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [Xpra](https://rmmguard.com/tools/xpra.html) (Windows)
 - [Zecurit](https://rmmguard.com/tools/zecurit.html) (Windows, network)
 - [Zero RMM](https://rmmguard.com/tools/zero-rmm.html) (Windows)
-- [ZeroTier](https://rmmguard.com/tools/zerotier.html) (Windows, network)
+- [ZeroTier](https://rmmguard.com/tools/zerotier.html) (Windows, macOS, network)
 - [Zoho Assist / Meeting](https://rmmguard.com/tools/zoho-assist-meeting.html) (Windows, network)

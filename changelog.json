@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.0.23",
+    "date": "2026-12-02",
+    "source": "Homebrew installers, codesign",
+    "note": "macOS rules added for Duet Display, HelpWire, HopToDesk, iDrive, Jump Desktop, LocalXpose, LogMeIn / GoToMyPC / Rescue, OnionShare, ZeroTier.",
+    "products": []
+  },
+  {
     "version": "1.0.0.22",
     "date": "2026-11-10",
     "source": "manual",
