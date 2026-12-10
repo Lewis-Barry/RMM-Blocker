@@ -2,7 +2,7 @@
 
 > Free builder at https://rmmguard.com/ that blocks unapproved RMM (remote monitoring and management) and remote access tools on Windows and macOS. Exclude the tools you trust, then export an Intune App Control for Business policy (formerly WDAC, Windows Defender Application Control; both names are still in use), indicator (IOC) CSVs for Microsoft Defender, and a macOS deny list for Intune. By Lewis Barry, Microsoft MVP for Intune.
 
-Policy version 1.0.0.23: 277 tools, 923 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
+Policy version 1.0.0.24: 276 tools, 930 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
 
 ## Why block unapproved RMM tools
 
@@ -260,7 +260,6 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [RunSmart](https://rmmguard.com/tools/runsmart.html) (network)
 - [RustDesk](https://rmmguard.com/tools/rustdesk.html) (Windows, macOS, network)
 - [S3 Browser](https://rmmguard.com/tools/s3-browser.html) (Windows)
-- [Screen capture rule](https://rmmguard.com/tools/screen-capture-rule.html) (Windows)
 - [ScreenMeet](https://rmmguard.com/tools/screenmeet.html) (Windows, network)
 - [SecureCRT](https://rmmguard.com/tools/securecrt.html) (Windows)
 - [Seetrol](https://rmmguard.com/tools/seetrol.html) (Windows, network)
