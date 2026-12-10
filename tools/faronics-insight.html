@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Block Faronics Insight with Intune and Defender: 4 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
+  <meta name="description" content="Block Faronics Insight with Intune and Defender: 8 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
   <meta name="theme-color" content="#1b1b1f">
   <title>How to Block Faronics Insight with Intune and Defender | RMM Guard</title>
   <meta name="author" content="Lewis Barry, Microsoft MVP for Intune">
   <link rel="canonical" href="https://rmmguard.com/tools/faronics-insight.html">
   <meta property="og:title" content="How to Block Faronics Insight with Intune and Defender | RMM Guard">
-  <meta property="og:description" content="Block Faronics Insight with Intune and Defender: 4 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
+  <meta property="og:description" content="Block Faronics Insight with Intune and Defender: 8 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
   <meta property="og:url" content="https://rmmguard.com/tools/faronics-insight.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rmmguard.com/social-card.png">
   <meta property="og:site_name" content="RMM Guard">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Block Faronics Insight with Intune and Defender | RMM Guard">
-  <meta name="twitter:description" content="Block Faronics Insight with Intune and Defender: 4 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
+  <meta name="twitter:description" content="Block Faronics Insight with Intune and Defender: 8 Windows App Control (WDAC) deny rules and 3 Defender network indicators. Free policy builder.">
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://conditionalaccess.uk/#author","name":"Lewis Barry","url":"https://conditionalaccess.uk/about/","jobTitle":"Principal Security Architect, Microsoft MVP for Intune","description":"Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.","image":{"@type":"ImageObject","url":"https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"},"sameAs":["https://www.linkedin.com/in/lewis-barry/","https://inforcer.com/"]},{"@type":"WebSite","@id":"https://rmmguard.com/#website","name":"RMM Guard","url":"https://rmmguard.com/","author":{"@id":"https://conditionalaccess.uk/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RMM Guard","item":"https://rmmguard.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rmmguard.com/tools/"},{"@type":"ListItem","position":3,"name":"Faronics Insight","item":"https://rmmguard.com/tools/faronics-insight.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
@@ -46,12 +46,12 @@
   <main id="main" class="container tool-main" tabindex="-1">
     <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / Faronics Insight</p>
     <h1>How to block Faronics Insight with Intune and Defender</h1>
-    <p class="lead">To block Faronics Insight, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 4 file paths and import its <strong>3 domains</strong> as Microsoft Defender block indicators. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.23.</p>
+    <p class="lead">To block Faronics Insight, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 8 file paths and import its <strong>3 domains</strong> as Microsoft Defender block indicators. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.24.</p>
     <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks Faronics Insight</a></div>
     <section class="help-step">
       <h2>Which files does Faronics Insight run from on Windows?</h2>
       <p>The policy denies these paths. Deploy it in Intune under <strong>Endpoint security → App Control for Business</strong>. <a href="./help.html">Step-by-step guide</a>.</p>
-      <ul class="mono-list"><li>*\FIStudentSvc.exe</li><li>*\FIStudentAgent.exe</li><li>*\FIStudentUI.exe</li><li>*\STAHelper.exe</li></ul>
+      <ul class="mono-list"><li>*\FIStudentSvc.exe</li><li>*\FIStudentAgent.exe</li><li>*\FIStudentUI.exe</li><li>*\STAHelper.exe</li><li>*\StudentSvc.exe</li><li>*\InsightInstaller.exe</li><li>*\InsightInstallerStudent.exe</li><li>*\InsightInstallerTeacher.exe</li></ul>
     </section>
     <section class="help-step">
       <h2>Which domains does Faronics Insight connect to?</h2>

@@ -1,5 +1,2471 @@
 [
   {
+    "version": "1.0.0.24",
+    "date": "2026-12-10",
+    "source": "lolrmm.io",
+    "note": "Starter deny paths of the form *\\name*.exe are replaced. App Control lets a * in a file path match across folders, so a rule like *\\agentu*.exe blocked every .exe under any folder starting with \"agentu\" (for example Aruba ClearPass OnGuard's AgentUpdate updater). Each rule is now the exact file name lolRMM lists, or lolRMM's own wildcard where it has one, kept in every product that blocked it before; 129 names lolRMM does not list were reviewed by hand (113 kept exact, 3 spelling fixes, 9 kept as a wildcard, 4 dropped). agentu.exe and rcengmgru.exe move to Rsupport RemoteView / RemoteCall, the tool lolRMM lists them under, and Kaseya VSA no longer blocks N-able's AgentMonitor.exe through its agentmon prefix. The placeholder product Screen capture rule (one misspelled rule) is removed. Also includes the lolRMM sync run with the fixed code: 105 executables for 66 tools (28 new). 608 deny paths removed.",
+    "products": [
+      {
+        "name": "Absolute / Computrace",
+        "new": false,
+        "paths": [
+          "*\\ctespersistence.exe",
+          "*\\cteshostsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Access Remote PC",
+        "new": false,
+        "paths": [
+          "*\\rpcnet.exe",
+          "*\\apc_host.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Acronis Cyber Protect Connect",
+        "new": false,
+        "paths": [
+          "*\\AcronisCyberProtectConnectAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Action1",
+        "new": false,
+        "paths": [
+          "*\\action1_agent.exe",
+          "*\\action1_connector.exe",
+          "*\\action1_remote.exe",
+          "*\\action1_update.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Adobe Connect",
+        "new": false,
+        "paths": [
+          "*\\adobeconnectaddin.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "AeroAdmin",
+        "new": false,
+        "paths": [
+          "*\\aeroadmin.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "AliWangWang",
+        "new": false,
+        "paths": [
+          "*\\alitask.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "AlloCentra",
+        "new": false,
+        "paths": [
+          "*\\allocentra-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Alpemix",
+        "new": false,
+        "paths": [
+          "*\\AlpemixService.exe",
+          "*\\alpemix.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Alpha RMM",
+        "new": false,
+        "paths": [
+          "*\\AlphaAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Ammyy Admin",
+        "new": false,
+        "paths": [
+          "*\\AMMYY_Admin.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "AnyDesk",
+        "new": false,
+        "paths": [
+          "*\\AnyDesk.exe",
+          "*\\AnyDesk-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Anyplace Control",
+        "new": false,
+        "paths": [
+          "*\\awhost32.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Apache Guacamole",
+        "new": false,
+        "paths": [
+          "*\\guacd.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Aspia",
+        "new": false,
+        "paths": [
+          "*\\aspia_client.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Atera",
+        "new": false,
+        "paths": [
+          "*\\AteraAgent.exe",
+          "*\\atera_agent.exe",
+          "*\\AgentPackageNetworkDiscovery.exe",
+          "*\\AgentPackageTaskScheduler.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Auvik",
+        "new": false,
+        "paths": [
+          "*\\auvikagent.exe",
+          "*\\auvik.agent.exe",
+          "*\\auvikservice.exe",
+          "*\\auvik.engine.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "AweSun / Aweray",
+        "new": false,
+        "paths": [
+          "*\\AweSun.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Beaconly",
+        "new": false,
+        "paths": [
+          "*\\beacon-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "BeAnywhere Support Express",
+        "new": false,
+        "paths": [
+          "*\\BASEClient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "BeyondTrust / Bomgar",
+        "new": false,
+        "paths": [
+          "*\\bomgar-scc-*.exe",
+          "*\\bomgar-scc.exe",
+          "*\\bomgar-rdp.exe",
+          "*\\jumpservice.exe",
+          "*\\jumpclient.exe",
+          "*\\bomgar-pac-*.exe",
+          "*\\bomgar-pac.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Bitvise SSH",
+        "new": false,
+        "paths": [
+          "*\\BvSshClient-Inst.exe",
+          "*\\BvSshServer-Inst.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Bluetrait",
+        "new": false,
+        "paths": [
+          "*\\Bluetrait MSP Agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Breeze",
+        "new": false,
+        "paths": [
+          "*\\breeze-agent.exe",
+          "*\\breeze-watchdog.exe",
+          "*\\breeze-user-helper.exe",
+          "*\\breeze-backup.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Centurion",
+        "new": false,
+        "paths": [
+          "*\\ctiserv.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Chrome Remote Desktop",
+        "new": false,
+        "paths": [
+          "*\\remoting_host.exe",
+          "*\\remoting_native_messaging_host.exe",
+          "*\\remoting_desktop.exe",
+          "*\\remoting_assistance_host.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Cloud RAS",
+        "new": false,
+        "paths": [
+          "*\\CloudRaSd.exe",
+          "*\\CloudRaCmd.exe",
+          "*\\CloudRaService.exe",
+          "*\\CloudRaUtilities.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Cloudflare Tunnel",
+        "new": false,
+        "paths": [
+          "*\\cloudflared.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Connect / Support tools (generic names)",
+        "new": false,
+        "paths": [
+          "*\\ConnectDetector.exe",
+          "*\\ManualLauncher.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ConnectWise Automate / LabTech",
+        "new": false,
+        "paths": [
+          "*\\ltsvcmon.exe",
+          "*\\ltsvc.exe",
+          "*\\lttray.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ConnectWise Control / ScreenConnect",
+        "new": false,
+        "paths": [
+          "*\\connectwisechat-customer.exe",
+          "*\\ScreenConnect.ClientService.exe",
+          "*\\screenconnect.windowsclient.exe",
+          "*\\connectwisecontrol.client.exe",
+          "*\\ScreenConnect.ClientSetup*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ControlR",
+        "new": false,
+        "paths": [
+          "*\\ControlR.Agent.Installer.exe",
+          "*\\ControlR.Agent.exe",
+          "*\\ControlR.DesktopClient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "CrossLoop",
+        "new": false,
+        "paths": [
+          "*\\CrossLoopConnect.exe",
+          "*\\crossloopservice.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "CSExec",
+        "new": false,
+        "paths": [
+          "*\\csexec.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Dameware",
+        "new": false,
+        "paths": [
+          "*\\dwrcs.exe",
+          "*\\dwrcst.exe",
+          "*\\DameWare Remote Support.exe",
+          "*\\dwrcc.exe",
+          "*\\dntus*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Datto RMM / Autotask",
+        "new": false,
+        "paths": [
+          "*\\AEMAgent.exe",
+          "*\\CagService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DeskDay",
+        "new": false,
+        "paths": [
+          "*\\ultimate_*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DeskRoll",
+        "new": false,
+        "paths": [
+          "*\\DeskRollUA.exe",
+          "*\\Deskroll.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DeskShare",
+        "new": true,
+        "paths": [
+          "*\\DSGuest.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DesktopNow",
+        "new": false,
+        "paths": [
+          "*\\desktopnow.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Devolutions Remote Desktop Manager",
+        "new": true,
+        "paths": [
+          "*\\RemoteDesktopManager.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Distant Desktop",
+        "new": false,
+        "paths": [
+          "*\\distant-desktop.exe",
+          "*\\ddsystem.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DocConnect",
+        "new": false,
+        "paths": [
+          "*\\DocConnect.Agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Domotz",
+        "new": false,
+        "paths": [
+          "*\\domotz.exe",
+          "*\\Domotz Pro Desktop App.exe",
+          "*\\domotz_bash.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DragonDisk",
+        "new": false,
+        "paths": [
+          "*\\DragonDisk.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Duet Display",
+        "new": false,
+        "paths": [
+          "*\\duet.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Duplicati",
+        "new": true,
+        "paths": [
+          "*\\Duplicati.Server.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "DWService",
+        "new": false,
+        "paths": [
+          "*\\dwagent.exe",
+          "*\\dwagsvc.exe",
+          "*\\dwaglnc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Echoware",
+        "new": true,
+        "paths": [
+          "*\\echoserver*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "eHorus / Pandora RC",
+        "new": false,
+        "paths": [
+          "*\\ehorus standalone.exe",
+          "*\\ehorus_cmd.exe",
+          "*\\ehorus_tray.exe",
+          "*\\ehorus_kill.exe",
+          "*\\ehorus_agent.exe",
+          "*\\ehorus_uit.exe",
+          "*\\ehorus_launcher.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Electric AI (Kaseya)",
+        "new": false,
+        "paths": [
+          "*\\kausrtsk.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "EMCO Remote Console",
+        "new": false,
+        "paths": [
+          "*\\remoteconsole.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Ericom",
+        "new": false,
+        "paths": [
+          "*\\ericomconnnectconfigurationtool.exe",
+          "*\\ericomrdp.exe",
+          "*\\ericomconnectconfigurationtool.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ESET Remote Administrator",
+        "new": false,
+        "paths": [
+          "*\\eratool.exe",
+          "*\\ERAAgent.exe",
+          "*\\einstaller.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ExtraPuTTY",
+        "new": true,
+        "paths": [
+          "*\\ExtraPuTTY-0.30-2016-01-28-installer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Faronics Deep Freeze",
+        "new": false,
+        "paths": [
+          "*\\DFC.exe",
+          "*\\DFStd.exe",
+          "*\\DFStdInstall.exe",
+          "*\\DFInst.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Faronics Deploy",
+        "new": false,
+        "paths": [
+          "*\\FaronicsSA.exe",
+          "*\\FSSInstaller.exe",
+          "*\\ModulesUpgradeMgr.exe",
+          "*\\NotificationHelper.exe",
+          "*\\UserNotificationHelper.exe",
+          "*\\MigrationHelper_32.exe",
+          "*\\MigrationHelper_64.exe",
+          "*\\FWAWebInstaller_*.exe",
+          "*\\CloudWksInstall.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Faronics Insight",
+        "new": false,
+        "paths": [
+          "*\\StudentSvc.exe",
+          "*\\InsightInstaller.exe",
+          "*\\InsightInstallerStudent.exe",
+          "*\\InsightInstallerTeacher.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "FastViewer",
+        "new": false,
+        "paths": [
+          "*\\FastViewer.exe",
+          "*\\fastmaster.exe",
+          "*\\fastclient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "FixMe.IT",
+        "new": false,
+        "paths": [
+          "*\\FixMeit Expert Setup.exe",
+          "*\\FixMeit Unattended Access Setup.exe",
+          "*\\TiExpertStandalone.exe",
+          "*\\TiClientCore.exe",
+          "*\\FixMeit Client.exe",
+          "*\\TiExpertCore.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "FleetDeck",
+        "new": false,
+        "paths": [
+          "*\\fleetdeck_commander_launcher.exe",
+          "*\\fleetdeck_agent_svc.exe",
+          "*\\fleetdeck_agent.exe",
+          "*\\fleetdeck_commander_svc.exe",
+          "*\\fleetdeck_installer.exe",
+          "*\\fleetdeck-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Freshservice",
+        "new": false,
+        "paths": [
+          "*\\FSAgentService.exe",
+          "*\\FSAgentAutoUpdate.exe",
+          "*\\FSAgentCrashStatusUpdater.exe",
+          "*\\FSWmiScanner.exe",
+          "*\\Freshservice.DiscoveryProbe.Window.exe",
+          "*\\Freshservice.DiscoveryProbe.ScanService.exe",
+          "*\\Freshservice.DiscoveryProbe.AutoFlush.exe",
+          "*\\Freshservice.DiscoveryProbe.OIDLibraryPuller.exe",
+          "*\\Freshservice.DiscoveryProbe.ProgressBar.exe",
+          "*\\FSProbeReporter.exe",
+          "*\\FSProbeCrashStatusUpdater.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GetScreen",
+        "new": false,
+        "paths": [
+          "*\\getscreen-x86.exe",
+          "*\\getscreen.upd.exe",
+          "*\\GetScreen.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Gorelo",
+        "new": false,
+        "paths": [
+          "*\\Gorelo.RemoteManagement.Agent.exe",
+          "*\\Gorelo.RemoteManagement.Shell.exe",
+          "*\\Gorelo.Rmm.Installer.Handler.exe",
+          "*\\Gorelo.Rmm.Installer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GoTo Meeting / Opener",
+        "new": false,
+        "paths": [
+          "*\\g2mcomm.exe",
+          "*\\goto opener.exe",
+          "*\\g2m_download.exe",
+          "*\\G2MChat.exe",
+          "*\\G2MCodecInstExtractor.exe",
+          "*\\G2MCoreInstExtractor.exe",
+          "*\\G2MFeedback.exe",
+          "*\\G2MInstaller.exe",
+          "*\\G2MInstallerExtractor.exe",
+          "*\\G2MInstHigh.exe",
+          "*\\G2MLauncher.exe",
+          "*\\G2MMatchMaking.exe",
+          "*\\G2MMaterials.exe",
+          "*\\G2MPolling.exe",
+          "*\\G2MQandA.exe",
+          "*\\G2MRecorder.exe",
+          "*\\G2MScrUtil64.exe",
+          "*\\G2MSessionControl.exe",
+          "*\\G2MStart.exe",
+          "*\\G2MTesting.exe",
+          "*\\G2MTranscoder.exe",
+          "*\\G2MUninstall.exe",
+          "*\\g2mupload.exe",
+          "*\\g2mvideoconference.exe",
+          "*\\G2MView.exe",
+          "*\\GoToScrUtils.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GoTo Resolve",
+        "new": false,
+        "paths": [
+          "*\\GoToResolveExternalModuleHandler.exe",
+          "*\\GoToResolveFileManager.exe",
+          "*\\GoToResolveLoggerProcess.exe",
+          "*\\GoToResolveNetworkChecker.exe",
+          "*\\GoToResolveProcessChecker.exe",
+          "*\\GoToResolveQuickView.exe",
+          "*\\GoToResolveRegistryEditor.exe",
+          "*\\GoToResolveRemoteControl.exe",
+          "*\\GoToResolveService.exe",
+          "*\\GoToResolveServiceManager.exe",
+          "*\\GoToResolveTerminal.exe",
+          "*\\GoToResolveTools32.exe",
+          "*\\GoToResolveTools64.exe",
+          "*\\GoToResolveUi.exe",
+          "*\\GoToResolveUnattended.exe",
+          "*\\GoToResolveUnattendedRemover.exe",
+          "*\\GoToResolveUnattendedUi.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GoToAssist",
+        "new": false,
+        "paths": [
+          "*\\gotoassist.exe",
+          "*\\GoTo Assist Opener.exe",
+          "*\\g2ax_comm_customer.exe",
+          "*\\g2ax_comm_expert.exe",
+          "*\\g2ax_service.exe",
+          "*\\g2a*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GoToHTTP",
+        "new": false,
+        "paths": [
+          "*\\GotoHTTP_x64.exe",
+          "*\\gotohttp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Goverlan / EV Reach",
+        "new": false,
+        "paths": [
+          "*\\goverrmc.exe",
+          "*\\GovAgentx64.exe",
+          "*\\GovAgentInstallHelper.exe",
+          "*\\GovReachClient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "GxM RMM",
+        "new": false,
+        "paths": [
+          "*\\GxM.Agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "HeartbeatRM",
+        "new": false,
+        "paths": [
+          "*\\hbrm-x64.exe",
+          "*\\hbrm-updater-x64.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "HelpU",
+        "new": false,
+        "paths": [
+          "*\\HelpuUpdater.exe",
+          "*\\HelpuManager.exe",
+          "*\\helpuserver.exe",
+          "*\\helpu_install.exe",
+          "*\\helpuviewer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "HelpWire",
+        "new": false,
+        "paths": [
+          "*\\HelpWire Quick.exe",
+          "*\\helpwire.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "HopToDesk",
+        "new": false,
+        "paths": [
+          "*\\HopToDesk.exe",
+          "*\\HopToDesk-Standalone.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "I'm InTouch",
+        "new": false,
+        "paths": [
+          "*\\intouch.exe",
+          "*\\I'm InTouch Go Installer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "iDrive",
+        "new": false,
+        "paths": [
+          "*\\id_tray.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ImmyBot",
+        "new": false,
+        "paths": [
+          "*\\ImmyAgent.exe",
+          "*\\ImmyUpdater.exe",
+          "*\\ImmyBot.Agent.Ephemeral.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Impero",
+        "new": false,
+        "paths": [
+          "*\\ImperoInit.exe",
+          "*\\ImperoClientSVC.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Instant Housecall",
+        "new": false,
+        "paths": [
+          "*\\InstantHousecall.exe",
+          "*\\ihcserver.exe",
+          "*\\hsloader.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Insync",
+        "new": true,
+        "paths": [
+          "*\\Insync.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "IntelliAdmin",
+        "new": false,
+        "paths": [
+          "*\\iadmin.exe",
+          "*\\intelliadmin.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "IntelliAdmin Remote Control",
+        "new": true,
+        "paths": [
+          "*\\agent32.exe",
+          "*\\agent64.exe",
+          "*\\agent_setup_5.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "InvGate",
+        "new": false,
+        "paths": [
+          "*\\InvGate-ED.exe",
+          "*\\InvGateAssetsRD.exe",
+          "*\\InvGateRD.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Iperius Remote",
+        "new": false,
+        "paths": [
+          "*\\iperiusremote.exe",
+          "*\\iperius.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ISL Online",
+        "new": false,
+        "paths": [
+          "*\\isllight.exe",
+          "*\\isllightservice.exe",
+          "*\\ISLLightClient.exe",
+          "*\\islalwaysonmonitor.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ITAgent RMM",
+        "new": false,
+        "paths": [
+          "*\\ITAgentRMMSender.exe",
+          "*\\ITAgentRMMSenderSL.exe",
+          "*\\ITAgentRMMSenderUpdater.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ITarian / Comodo",
+        "new": false,
+        "paths": [
+          "*\\ITarianRemoteAccessSetup.exe",
+          "*\\ITSMService.exe",
+          "*\\itsmagent.exe",
+          "*\\ComodoRemoteControl.exe",
+          "*\\RmmService.exe",
+          "*\\ItsmRsp.exe",
+          "*\\RMM.Agent.exe",
+          "*\\RMM.WebRemote.exe",
+          "*\\RMM.RTC.Proxy.exe",
+          "*\\RAccess.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ITSupport247 (ConnectWise)",
+        "new": true,
+        "paths": [
+          "*\\saazapsc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Ivanti / LANDesk",
+        "new": false,
+        "paths": [
+          "*\\ldsensors.exe",
+          "*\\landeskagentbootstrap.exe",
+          "*\\LANDeskPortalManager.exe",
+          "*\\IvantiRemoteControl.exe",
+          "*\\issuser.exe",
+          "*\\ldinv32.exe",
+          "*\\softmon.exe",
+          "*\\tmcsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Ivanti Remote Control",
+        "new": true,
+        "paths": [
+          "*\\ArcUI.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Jump Desktop",
+        "new": false,
+        "paths": [
+          "*\\jumpconnect.exe",
+          "*\\jumpdesktopconnect.exe",
+          "*\\jumpdesktop.exe",
+          "*\\jumpupdater.exe",
+          "*\\jumpdesktopupdater.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Kabuto",
+        "new": false,
+        "paths": [
+          "*\\KabutoSetup.exe",
+          "*\\Kabuto.Installer.exe",
+          "*\\Kabuto.Service.Runner.exe",
+          "*\\Kabuto.App.Runner.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Kaseya VSA",
+        "new": false,
+        "paths": [
+          "*\\kausrtsk.exe",
+          "*\\agentmon.exe",
+          "*\\KaUpdHlp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "KHelpDesk",
+        "new": false,
+        "paths": [
+          "*\\KHelpDesk.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "KiTTY",
+        "new": false,
+        "paths": [
+          "*\\kitty.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Komari",
+        "new": false,
+        "paths": [
+          "*\\komari.exe",
+          "*\\komari-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Laplink",
+        "new": false,
+        "paths": [
+          "*\\laplink.exe",
+          "*\\laplink-everywhere-setup*.exe",
+          "*\\laplinkeverywhere.exe",
+          "*\\llrcservice.exe",
+          "*\\serverproxyservice.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Lavawall",
+        "new": false,
+        "paths": [
+          "*\\LavawallWin.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Level",
+        "new": false,
+        "paths": [
+          "*\\level-windows-amd64.exe",
+          "*\\level-remote-control-ffmpeg.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "LightRMM",
+        "new": false,
+        "paths": [
+          "*\\LightRmmAgentService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "LiteManager",
+        "new": false,
+        "paths": [
+          "*\\ROMFUSClient.exe",
+          "*\\lmnoipserver.exe",
+          "*\\romserver.exe",
+          "*\\romviewer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "LogMeIn / GoToMyPC / Rescue",
+        "new": false,
+        "paths": [
+          "*\\lmi_rescue.exe",
+          "*\\lmi_rescue_srv.exe",
+          "*\\g2host.exe",
+          "*\\g2comm.exe",
+          "*\\g2file.exe",
+          "*\\g2fileh.exe",
+          "*\\g2mainh.exe",
+          "*\\g2printh.exe",
+          "*\\g2quick.exe",
+          "*\\g2tray.exe",
+          "*\\gopcsrv.exe",
+          "*\\lmiguardiansvc.exe",
+          "*\\lmiignition.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "LS RMM",
+        "new": false,
+        "paths": [
+          "*\\LS RMM.exe",
+          "*\\LS RMM Worker.exe",
+          "*\\LS RMM-Update.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Lunixar",
+        "new": false,
+        "paths": [
+          "*\\LunixarRemote.exe",
+          "*\\LunixarUpdater.exe",
+          "*\\Lunixar.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ManageEngine",
+        "new": false,
+        "paths": [
+          "*\\dcagentregister.exe",
+          "*\\AgentlessRC.exe",
+          "*\\MEAgentHelper.exe",
+          "*\\dcagentservice.exe",
+          "*\\ManageEngine_Remote_Access_Plus.exe",
+          "*\\ManageEngine_ServiceDesk_Plus.exe",
+          "*\\InstallShield Setup.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MEGAsync",
+        "new": true,
+        "paths": [
+          "*\\MEGAsyncSetup64.exe",
+          "*\\MEGAupdater.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MeshCentral",
+        "new": false,
+        "paths": [
+          "*\\MeshAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Microsoft Remote Desktop / RDP",
+        "new": false,
+        "paths": [
+          "*\\termsrv.exe",
+          "*\\mstsc.exe",
+          "*\\Remote Desktop.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Mikogo / BeamYourScreen",
+        "new": false,
+        "paths": [
+          "*\\mikogo-service.exe",
+          "*\\beamyourscreen.exe",
+          "*\\beamyourscreen-host.exe",
+          "*\\mikogo-starter.exe",
+          "*\\mikogo.exe",
+          "*\\mikogolauncher.exe",
+          "*\\Mikogo-Screen-Service.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MiniRMM",
+        "new": false,
+        "paths": [
+          "*\\MiniRmmAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MioNet",
+        "new": false,
+        "paths": [
+          "*\\mionet.exe",
+          "*\\mionetmanager.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Monitic",
+        "new": false,
+        "paths": [
+          "*\\MoniticInstaller.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "mRemote Agent",
+        "new": false,
+        "paths": [
+          "*\\mremote-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "mRemoteNG",
+        "new": false,
+        "paths": [
+          "*\\mRemoteNG.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MSP Agent",
+        "new": false,
+        "paths": [
+          "*\\msp-agent-core.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MSP360 / CloudBerry Backup",
+        "new": false,
+        "paths": [
+          "*\\Cloud.Backup.Scheduler.exe",
+          "*\\CBBackupPlan.exe",
+          "*\\Online Backup.exe",
+          "*\\Cloud.Backup.RM.Service.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "myGreenPC",
+        "new": false,
+        "paths": [
+          "*\\mygreenpc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "MyIVO",
+        "new": false,
+        "paths": [
+          "*\\myivomgr.exe",
+          "*\\myivomanager.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "N-able / SolarWinds",
+        "new": false,
+        "paths": [
+          "*\\tclauncherhelper.exe",
+          "*\\basuptshelper.exe",
+          "*\\basupsrvcupdate.exe",
+          "*\\basupclphlp.exe",
+          "*\\BASupSysInf.exe",
+          "*\\basupsrvc.exe",
+          "*\\BASupSrvcCnfg.exe",
+          "*\\TakeControl.exe",
+          "*\\BASupAppElev.exe",
+          "*\\BASupApp.exe",
+          "*\\BASupAppSrvc.exe",
+          "*\\tcintegratorcommhelper.exe",
+          "*\\ncstreamer.exe",
+          "*\\basupsrvcupdater.exe",
+          "*\\winwvc.exe",
+          "*\\AgentMaint.exe",
+          "*\\AgentMonitor.exe",
+          "*\\Agent_*_RW.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Naverisk",
+        "new": false,
+        "paths": [
+          "*\\AgentSetup-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Net Monitor for Employees",
+        "new": true,
+        "paths": [
+          "*\\nmep_agtconfig.exe",
+          "*\\nmep_ctrlagent.exe",
+          "*\\nmep_ctrlagentsvc.exe",
+          "*\\winpty-agent.exe",
+          "*\\winpty-agent64.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NetBird",
+        "new": false,
+        "paths": [
+          "*\\netbird-ui.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NetLock RMM",
+        "new": false,
+        "paths": [
+          "*\\NetLock_RMM_Agent_Installer.exe",
+          "*\\NetLock_RMM_User_Process.exe",
+          "*\\NetLock_RMM_User_UAC.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NetMaster",
+        "new": false,
+        "paths": [
+          "*\\NetMaster_Client.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Netop Remote Control",
+        "new": false,
+        "paths": [
+          "*\\nldrw32.exe",
+          "*\\nhstw32.exe",
+          "*\\Netop Ondemand.exe",
+          "*\\ngstw32.exe",
+          "*\\nhostsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Netop Remote Control (aka Impero Connect)",
+        "new": true,
+        "paths": [
+          "*\\rmserverconsolemediator.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NetSarang Xshell / Xftp",
+        "new": false,
+        "paths": [
+          "*\\xShell.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NetSupport Manager",
+        "new": false,
+        "paths": [
+          "*\\pcictlui.exe",
+          "*\\pcnmgr.exe",
+          "*\\PCIVIDEO.EXE",
+          "*\\client32.exe",
+          "*\\pcicfgui.exe",
+          "*\\remcmdstub.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Netviewer",
+        "new": false,
+        "paths": [
+          "*\\nvClient.exe",
+          "*\\NetViewer.exe",
+          "*\\nvConsole.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Nexus RMM",
+        "new": false,
+        "paths": [
+          "*\\nexusrmm.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Nezha",
+        "new": false,
+        "paths": [
+          "*\\nezha-agent.exe",
+          "*\\dashboard-windows-amd64.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ngrok",
+        "new": false,
+        "paths": [
+          "*\\ngrok.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NinjaOne / NinjaRMM",
+        "new": false,
+        "paths": [
+          "*\\NinjaRMMAgent.exe",
+          "*\\NinjaRMMAgentPatcher.exe",
+          "*\\ninjarmm-cli.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NoMachine",
+        "new": false,
+        "paths": [
+          "*\\nxplayer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "NTRsupport",
+        "new": false,
+        "paths": [
+          "*\\ntrntservice.exe",
+          "*\\NTRsupportPro_EN.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "O&O Syspectr",
+        "new": false,
+        "paths": [
+          "*\\OOSysAgent.exe",
+          "*\\oosysremotedesktopui.exe",
+          "*\\oolocker.exe",
+          "*\\oosyspectr.exe",
+          "*\\syspectr.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Obliance",
+        "new": false,
+        "paths": [
+          "*\\obliance-agent.exe",
+          "*\\obliance-tray.exe",
+          "*\\obliance-watchdog.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "OCS Inventory",
+        "new": false,
+        "paths": [
+          "*\\ocsservice.exe",
+          "*\\ocsinventory.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Opale",
+        "new": false,
+        "paths": [
+          "*\\opale-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "OpenDesk RMM",
+        "new": false,
+        "paths": [
+          "*\\OpenDesk-RMM-Agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "OpsBridge",
+        "new": false,
+        "paths": [
+          "*\\OpsBridgeAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "OptiTune",
+        "new": false,
+        "paths": [
+          "*\\OTPowerShell.exe",
+          "*\\OTService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Overlord",
+        "new": false,
+        "paths": [
+          "*\\ovd_*.exe",
+          "*\\svchost-windows-amd64-*.exe",
+          "*\\agent-windows-amd64-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PAExec",
+        "new": false,
+        "paths": [
+          "*\\paexec.exe",
+          "*\\PAExec-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Parallels Access",
+        "new": false,
+        "paths": [
+          "*\\prl_deskctl_agent.exe",
+          "*\\prl_deskctl_wizard.exe",
+          "*\\prl_pm_service.exe",
+          "*\\prlsvcctl.exe",
+          "*\\TSClient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Parsec",
+        "new": false,
+        "paths": [
+          "*\\parsecd.exe",
+          "*\\parsec.exe",
+          "*\\pservice.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "pcAnywhere",
+        "new": false,
+        "paths": [
+          "*\\pcaquickconnect.exe",
+          "*\\awrem32.exe",
+          "*\\winaw32.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PcHelpWare",
+        "new": false,
+        "paths": [
+          "*\\PcHelpWare_viewer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Pcnow",
+        "new": true,
+        "paths": [
+          "*\\mwcliun.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "pcvisit",
+        "new": false,
+        "paths": [
+          "*\\pcvisit_client.exe",
+          "*\\pcvisit_service_client.exe",
+          "*\\pcvisit.exe",
+          "*\\pcvisit-easysupport.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PDQ Connect / Deploy / Inventory",
+        "new": false,
+        "paths": [
+          "*\\pdqrunner.exe",
+          "*\\pdqdeployconsole.exe",
+          "*\\pdqinventoryconsole.exe",
+          "*\\pdqinventoryscanner.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Pixo IT",
+        "new": false,
+        "paths": [
+          "*\\PixoIT-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Pocket Controller",
+        "new": false,
+        "paths": [
+          "*\\pocketcontroller.exe",
+          "*\\XSightService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PocketCloud",
+        "new": false,
+        "paths": [
+          "*\\wyseremoteaccess.exe",
+          "*\\wysebrowser.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ProxiPort",
+        "new": false,
+        "paths": [
+          "*\\proxiport.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PsExec",
+        "new": false,
+        "paths": [
+          "*\\psexec.exe",
+          "*\\psexec64.exe",
+          "*\\psexecsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Pulseway",
+        "new": false,
+        "paths": [
+          "*\\pcmonitorsrv.exe",
+          "*\\PCMonitorManager.exe",
+          "*\\pcmontask.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PuTTY",
+        "new": true,
+        "paths": [
+          "*\\putty.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "PuTTY Tray",
+        "new": false,
+        "paths": [
+          "*\\puttytray.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Quest KACE Agent (formerly Dell KACE)",
+        "new": true,
+        "paths": [
+          "*\\konea.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Quick Assist",
+        "new": false,
+        "paths": [
+          "*\\QuickAssist.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Radmin",
+        "new": false,
+        "paths": [
+          "*\\Radmin.exe",
+          "*\\rserver3.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Rapid7 Insight",
+        "new": false,
+        "paths": [
+          "*\\rapid7_endpoint_broker.exe",
+          "*\\ir_agent.exe",
+          "*\\rapid7_agent_core.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RdClient",
+        "new": true,
+        "paths": [
+          "*\\RdClientInstaller.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RDCMan",
+        "new": true,
+        "paths": [
+          "*\\RDCMan.exe",
+          "*\\RDCMan-x86.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "rdesktop",
+        "new": false,
+        "paths": [
+          "*\\RDesktop.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RDP Wrapper",
+        "new": false,
+        "paths": [
+          "*\\RDPConf.exe",
+          "*\\RDPWInst.exe",
+          "*\\RDPCheck.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RDP2TCP",
+        "new": false,
+        "paths": [
+          "*\\rdp2tcp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RealVNC",
+        "new": false,
+        "paths": [
+          "*\\vncaddrbook.exe",
+          "*\\vncconfig.exe",
+          "*\\vncserver.exe",
+          "*\\vncserverui.exe",
+          "*\\winvnc4.exe",
+          "*\\vncviewer.exe",
+          "*\\vncagent.exe",
+          "*\\vncguihelper.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemCom",
+        "new": false,
+        "paths": [
+          "*\\remcom.exe",
+          "*\\remcomsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemMon",
+        "new": false,
+        "paths": [
+          "*\\remmon.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Remobo",
+        "new": false,
+        "paths": [
+          "*\\remobo.exe",
+          "*\\remobo_client.exe",
+          "*\\remobo_tracker.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Remote Utilities",
+        "new": false,
+        "paths": [
+          "*\\rutview.exe",
+          "*\\rutserv.exe",
+          "*\\rfusclient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Remote Workforce",
+        "new": false,
+        "paths": [
+          "*\\Remote Workforce Client.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "remote.it",
+        "new": false,
+        "paths": [
+          "*\\remoteit.exe",
+          "*\\remote-it-installer.exe",
+          "*\\remote.it.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemoteAgent",
+        "new": false,
+        "paths": [
+          "*\\RemoteAgentAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Remotely",
+        "new": false,
+        "paths": [
+          "*\\Remotely_Agent.exe",
+          "*\\Remotely_Desktop.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemotePass",
+        "new": false,
+        "paths": [
+          "*\\remotepass-access.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemotePC",
+        "new": false,
+        "paths": [
+          "*\\remotepcservice.exe",
+          "*\\RemotePC.exe",
+          "*\\remotepchost.exe",
+          "*\\RemotePCUIU.exe",
+          "*\\rpaccess.exe",
+          "*\\rpcld.exe",
+          "*\\rpcsuite.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RemSupp",
+        "new": false,
+        "paths": [
+          "*\\RemSupp.exe",
+          "*\\Uninstall RemSupp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RES Automation Manager",
+        "new": true,
+        "paths": [
+          "*\\wisshell*.exe",
+          "*\\wmc.exe",
+          "*\\wmc_deployer.exe",
+          "*\\wmcsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RG Supervision",
+        "new": false,
+        "paths": [
+          "*\\RG_Supervision.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RMMmax",
+        "new": false,
+        "paths": [
+          "*\\RMMmaxAgentSetup.exe",
+          "*\\RMMmaxAgentService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Rocket Remote Desktop",
+        "new": false,
+        "paths": [
+          "*\\RocketRemoteDesktop_Setup.exe",
+          "*\\RDConsole.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Rodex",
+        "new": false,
+        "paths": [
+          "*\\RodexAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Royal TS / Royal Server",
+        "new": false,
+        "paths": [
+          "*\\royalts.exe",
+          "*\\royalserver.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RPort",
+        "new": false,
+        "paths": [
+          "*\\rport.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Rsupport RemoteView / RemoteCall",
+        "new": false,
+        "paths": [
+          "*\\rpwhostscr.exe",
+          "*\\remotesupportplayeru.exe",
+          "*\\rpcvieweruiu.exe",
+          "*\\rvagtray.exe",
+          "*\\rcclinet.exe",
+          "*\\rxstartsupport.exe",
+          "*\\remoteview.exe",
+          "*\\rvagent.exe",
+          "*\\rcstartsupport.exe",
+          "*\\agentu.exe",
+          "*\\rcengmgru.exe",
+          "*\\rcmgrsvc.exe",
+          "*\\raautoup.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "RuDesktop / RMS",
+        "new": false,
+        "paths": [
+          "*\\rviewer.exe",
+          "*\\RHost.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ScreenMeet",
+        "new": false,
+        "paths": [
+          "*\\ScreenMeetSupport.exe",
+          "*\\ScreenMeet.Support.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SecureCRT",
+        "new": false,
+        "paths": [
+          "*\\SecureCRT.EXE"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Seetrol",
+        "new": false,
+        "paths": [
+          "*\\seetrolremote.exe",
+          "*\\seetrolcenter.exe",
+          "*\\seetrolsetting.exe",
+          "*\\seetrolclient.exe",
+          "*\\seetrolmyservice.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Senso",
+        "new": false,
+        "paths": [
+          "*\\SensoClient.exe",
+          "*\\SensoService.exe",
+          "*\\aadg.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Sentinel RMM Agent",
+        "new": false,
+        "paths": [
+          "*\\sentinel-agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Server-Eye",
+        "new": false,
+        "paths": [
+          "*\\ServiceProxyLocalSys.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SetMe",
+        "new": false,
+        "paths": [
+          "*\\SetMe_Client.exe",
+          "*\\tinUnattendedModule.exe",
+          "*\\tinClientDesktopApplication.exe",
+          "*\\tinClientSessionManager.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ShowMyPC",
+        "new": false,
+        "paths": [
+          "*\\SMPCSetup.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SimpleHelp",
+        "new": false,
+        "paths": [
+          "*\\remote access.exe",
+          "*\\simplehelpcustomer.exe",
+          "*\\simpleservice.exe",
+          "*\\simplegatewayservice.exe",
+          "*\\windowslauncher.exe",
+          "*\\spsrv.exe",
+          "*\\vhost.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Site24x7",
+        "new": false,
+        "paths": [
+          "*\\winagent.exe",
+          "*\\Site24x7PluginAgent.exe",
+          "*\\Site24x7WindowsAgentTrayIcon.exe",
+          "*\\MonitoringAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SkyFex",
+        "new": false,
+        "paths": [
+          "*\\Deskroll.exe",
+          "*\\DeskRollUA.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SmartFTP",
+        "new": false,
+        "paths": [
+          "*\\smartftp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SmarTTY",
+        "new": true,
+        "paths": [
+          "*\\SmarTTY.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Solar-PuTTY",
+        "new": true,
+        "paths": [
+          "*\\Solar-PuTTY.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Sophos-Remote Management System",
+        "new": true,
+        "paths": [
+          "*\\clientmrinit.exe",
+          "*\\mgntsvc.exe",
+          "*\\routernt.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Sorillus",
+        "new": false,
+        "paths": [
+          "*\\Sorillus Launcher.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Splashtop",
+        "new": false,
+        "paths": [
+          "*\\SplashtopSOS.exe",
+          "*\\srservice.exe",
+          "*\\srserver.exe",
+          "*\\srmanager.exe",
+          "*\\sragent.exe",
+          "*\\strwinclt.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SpyAnywhere",
+        "new": false,
+        "paths": [
+          "*\\sysdiag.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Sunlogin / Oray",
+        "new": false,
+        "paths": [
+          "*\\OrayRemoteService.exe",
+          "*\\OrayRemoteShell.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SuperOps",
+        "new": false,
+        "paths": [
+          "*\\superopsticket.exe",
+          "*\\superops.exe",
+          "*\\SSUAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SuperPuTTY",
+        "new": true,
+        "paths": [
+          "*\\superputty.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Supremo",
+        "new": false,
+        "paths": [
+          "*\\supremoservice.exe",
+          "*\\supremosystem.exe",
+          "*\\supremo.exe",
+          "*\\supremohelper.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Syncro",
+        "new": false,
+        "paths": [
+          "*\\syncrosetup.exe",
+          "*\\Syncro.Service.exe",
+          "*\\SyncroLive.Agent.exe",
+          "*\\Syncro.Overmind.Service.exe",
+          "*\\Syncro.App.Runner.exe",
+          "*\\Syncro.Installer.exe",
+          "*\\SyncroLive.Service.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Syncthing",
+        "new": true,
+        "paths": [
+          "*\\Syncthing.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "SysAid",
+        "new": false,
+        "paths": [
+          "*\\IliAS.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Tactical RMM",
+        "new": false,
+        "paths": [
+          "*\\tacticalrmm.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Tailscale",
+        "new": false,
+        "paths": [
+          "*\\tailscale-ipn.exe",
+          "*\\tailscaled.exe",
+          "*\\tailscale-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Tanium",
+        "new": false,
+        "paths": [
+          "*\\TaniumCX.exe",
+          "*\\TaniumExecWrapper.exe",
+          "*\\TPowerShell.exe",
+          "*\\TaniumFileInfo.exe",
+          "*\\TaniumClient.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TeamViewer",
+        "new": false,
+        "paths": [
+          "*\\teamviewer_service.exe",
+          "*\\tv_w32.exe",
+          "*\\tv_x64.exe",
+          "*\\TeamTaskManager.exe",
+          "*\\teamviewer_desktop.exe",
+          "*\\teamviewerqs.exe",
+          "*\\teamviewer.exe",
+          "*\\tv_w64.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TeleDesktop",
+        "new": false,
+        "paths": [
+          "*\\pstlaunch.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Teleport Connect",
+        "new": false,
+        "paths": [
+          "*\\Teleport Connect Setup-*.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Tencent QQ",
+        "new": false,
+        "paths": [
+          "*\\QQProtect.exe",
+          "*\\qqpcmgr.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TiFlux",
+        "new": false,
+        "paths": [
+          "*\\TiAgent.exe",
+          "*\\TiService.exe",
+          "*\\TiUpdateService.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TightVNC / Remote Ripple",
+        "new": false,
+        "paths": [
+          "*\\tvnviewer.exe",
+          "*\\tvnserver.exe",
+          "*\\RemoteRipple.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ToDesk",
+        "new": false,
+        "paths": [
+          "*\\ToDesk_Setup.exe",
+          "*\\ToDesk_Service.exe",
+          "*\\todesk.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ToolsIQ",
+        "new": false,
+        "paths": [
+          "*\\toolsiq.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Total Network Inventory",
+        "new": false,
+        "paths": [
+          "*\\tniwinagent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Total Software Deployment",
+        "new": false,
+        "paths": [
+          "*\\Tsdservice.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TrustConnect",
+        "new": false,
+        "paths": [
+          "*\\TrustConnectAgent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TSIRC executable (unconfirmed tool)",
+        "new": false,
+        "paths": [
+          "*\\tsircusr.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "TurboMeeting",
+        "new": false,
+        "paths": [
+          "*\\turbomeeting.exe",
+          "*\\turbomeetingstarter.exe",
+          "*\\pcstarter.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "UltraViewer",
+        "new": false,
+        "paths": [
+          "*\\UltraViewer_Desktop.exe",
+          "*\\UltraViewer_Service.exe",
+          "*\\ultraviewer.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "UltraVNC",
+        "new": false,
+        "paths": [
+          "*\\WinVNCStub.exe",
+          "*\\winvnc4.exe",
+          "*\\UVNC_Launch.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "UniRMM",
+        "new": false,
+        "paths": [
+          "*\\UniRMM.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Vector / LANutil",
+        "new": false,
+        "paths": [
+          "*\\CLBOOT32.exe",
+          "*\\CLDIST32.exe",
+          "*\\CLDISTSVC.exe",
+          "*\\clMeter32.exe",
+          "*\\clMeterSvc.exe",
+          "*\\WINCHK32.exe",
+          "*\\lutinfow32.exe",
+          "*\\LuSMBIOS32.exe",
+          "*\\LuLogon.exe",
+          "*\\LUGuard.exe",
+          "*\\LUEDIT.exe",
+          "*\\VnlSelfUpdate.exe",
+          "*\\VNLDriverInstaller.exe",
+          "*\\VECWAIT.exe",
+          "*\\VNConfigUtils.exe",
+          "*\\MqMailIntegration.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Veyon",
+        "new": true,
+        "paths": [
+          "*\\veyon-wcli.exe",
+          "*\\veyon-worker.exe",
+          "*\\veyon-server.exe",
+          "*\\veyon-service.exe",
+          "*\\veyon-master.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Vicarius Topia",
+        "new": false,
+        "paths": [
+          "*\\topiad.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Webex PCNow",
+        "new": false,
+        "paths": [
+          "*\\webexpcnow.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "WebRDP",
+        "new": true,
+        "paths": [
+          "*\\webrdp.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Weezo",
+        "new": false,
+        "paths": [
+          "*\\weezohttpd.exe",
+          "*\\weezo.exe",
+          "*\\weezo setup*.exe",
+          "*\\weCliboardListener.exe",
+          "*\\weprtct.exe",
+          "*\\wemonc.exe",
+          "*\\weInstSvc.exe",
+          "*\\weClipboardListener.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "WinSCP",
+        "new": true,
+        "paths": [
+          "*\\WinSCP.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "XCmd",
+        "new": false,
+        "paths": [
+          "*\\xcmdsvc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "XEOX",
+        "new": false,
+        "paths": [
+          "*\\xeox_service_windows.exe",
+          "*\\xeox-agent_x64.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Xpra",
+        "new": false,
+        "paths": [
+          "*\\Xpra-Launcher.exe",
+          "*\\Xpra-x86_64_Setup.exe",
+          "*\\xpra.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Yandex.Disk",
+        "new": true,
+        "paths": [
+          "*\\YandexDisk2.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Zecurit",
+        "new": false,
+        "paths": [
+          "*\\ZecuritAgentService.exe",
+          "*\\ZecuritAgentRegister.exe",
+          "*\\ZecuritAgentTray.exe",
+          "*\\ZecuritAgentAssetMgr.exe",
+          "*\\ZecuritLiveNotifier.exe",
+          "*\\ZecuritCommandProcessor.exe",
+          "*\\ZecuritRemoteTools.exe",
+          "*\\ZecuritScreenReaderService.exe",
+          "*\\ZecuritScreenReaderApp.exe",
+          "*\\ZecuritScreenReaderAppUI.exe",
+          "*\\ZecuritApplicationControlService.exe",
+          "*\\ZecuritAgentUpgrader.exe",
+          "*\\zecurit_windows_agent.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Zero RMM",
+        "new": false,
+        "paths": [
+          "*\\zero-powershell.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "ZOC",
+        "new": true,
+        "paths": [
+          "*\\zoc.exe"
+        ],
+        "domains": []
+      },
+      {
+        "name": "Zoho Assist / Meeting",
+        "new": false,
+        "paths": [
+          "*\\za_connect.exe",
+          "*\\Zohours.exe",
+          "*\\ZohoURSService.exe",
+          "*\\zohotray.exe",
+          "*\\ZA_Access.exe",
+          "*\\ZMAgent.exe",
+          "*\\zaservice.exe",
+          "*\\ZohoMeeting.exe"
+        ],
+        "domains": []
+      }
+    ]
+  },
+  {
     "version": "1.0.0.23",
     "date": "2026-12-02",
     "source": "Homebrew installers, codesign",

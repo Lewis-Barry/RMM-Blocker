@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { candidates, sync } from "./sync-lolrmm.mjs";
+import { candidates, globToRegExp, sync } from "./sync-lolrmm.mjs";
 import { reject } from "./lolrmm-reject.mjs";
 import { bump, changelogEntry } from "./bump-version.mjs";
 
@@ -148,6 +148,36 @@ test("a tool joins an existing product on name and domain, and only suggests one
 test("candidates skip placeholder names from the API such as <random>.exe", () => {
   const found = candidates(tool("Rodex RMM", [exe("C:\\x\\<random-6-9-char>.exe"), exe("C:\\x\\<impersonated-org>Agent.exe"), exe("C:\\x\\RodexAgent.exe")]), none);
   assert.deepEqual([...found.paths], ["*\\RodexAgent.exe"]);
+});
+
+test("candidates read file names from Details.InstallationPaths as well as Artifacts.Disk", () => {
+  const found = candidates({ Name: "Acme", Details: { InstallationPaths: [
+    "C:\\Program Files\\Acme\\AcmeHost.exe", "acmeviewer.exe", "C:\\Program Files\\Acme\\*", "/Applications/Acme.app", "C:\\ProgramData\\Acme\\acme.log",
+  ] }, Artifacts: { Disk: [exe("C:\\x\\AcmeAgent.exe"), exe("C:\\y\\acmehost.exe")] } }, none);
+  assert.deepEqual([...found.paths], ["*\\AcmeAgent.exe", "*\\acmehost.exe", "*\\acmeviewer.exe"]);
+});
+
+test("candidates keep a wildcard lolRMM writes and never add one: rustdesk*.exe stays, agentu.exe stays exact", () => {
+  const remoteCall = { Name: "RemoteCall", Details: { InstallationPaths: ["rcengmgru.exe", "agentu.exe"] } };
+  assert.deepEqual([...candidates(remoteCall, none).paths], ["*\\rcengmgru.exe", "*\\agentu.exe"]);
+  const rustDesk = tool("RustDesk", [exe("C:\\Program Files\\RustDesk\\rustdesk*.exe"), exe("C:\\x\\*agent*.exe"), exe("C:\\x\\a*b.exe")]);
+  // *agent*.exe and a*b.exe are checked without their wildcards: "agent" is generic and "ab" is too short.
+  assert.deepEqual([...candidates(rustDesk, none).paths], ["*\\rustdesk*.exe"]);
+});
+
+test("candidates skip regex-style and placeholder names App Control cannot express", () => {
+  const found = candidates({ Name: "Wec", Details: { InstallationPaths: [
+    "wec_launcher_[a-Z0-9]*_.exe", "C:\\x\\wec?.exe", "<random>.exe", "wec{1,2}.exe", "wec|tool.exe", "wec_service.exe",
+  ] } }, none);
+  assert.deepEqual([...found.paths], ["*\\wec_service.exe"]);
+});
+
+test("no product path blocks Aruba ClearPass OnGuard, with * matching across folders as App Control does", () => {
+  const onGuard = "C:\\Program Files\\Aruba Networks\\ClearPassOnGuard\\AgentUpdate\\OnGuardAgentUpdate.exe";
+  assert.ok(globToRegExp("*\\agentu*.exe").test(onGuard), "the old starter rule must match, or this test proves nothing");
+  const { products } = JSON.parse(readFileSync(join(import.meta.dirname, "..", "products.json"), "utf8"));
+  const hits = Object.entries(products).flatMap(([name, product]) => (product.paths || []).filter(path => globToRegExp(path).test(onGuard)).map(path => `${name}: ${path}`));
+  assert.deepEqual(hits, []);
 });
 
 test("a tool decided as a separate product gets no suggestions", () => {

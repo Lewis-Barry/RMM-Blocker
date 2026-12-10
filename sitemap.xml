@@ -60,13 +60,17 @@
   <url><loc>https://rmmguard.com/tools/datto-rmm-autotask.html</loc></url>
   <url><loc>https://rmmguard.com/tools/deskday.html</loc></url>
   <url><loc>https://rmmguard.com/tools/deskroll.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/deskshare.html</loc></url>
   <url><loc>https://rmmguard.com/tools/desktopnow.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/devolutions-remote-desktop-manager.html</loc></url>
   <url><loc>https://rmmguard.com/tools/distant-desktop.html</loc></url>
   <url><loc>https://rmmguard.com/tools/docconnect.html</loc></url>
   <url><loc>https://rmmguard.com/tools/domotz.html</loc></url>
   <url><loc>https://rmmguard.com/tools/dragondisk.html</loc></url>
   <url><loc>https://rmmguard.com/tools/duet-display.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/duplicati.html</loc></url>
   <url><loc>https://rmmguard.com/tools/dwservice.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/echoware.html</loc></url>
   <url><loc>https://rmmguard.com/tools/ehorus-pandora-rc.html</loc></url>
   <url><loc>https://rmmguard.com/tools/electric-ai-kaseya.html</loc></url>
   <url><loc>https://rmmguard.com/tools/emco-remote-console.html</loc></url>
@@ -75,6 +79,7 @@
   <url><loc>https://rmmguard.com/tools/ericom.html</loc></url>
   <url><loc>https://rmmguard.com/tools/eset-remote-administrator.html</loc></url>
   <url><loc>https://rmmguard.com/tools/esq-rmm.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/extraputty.html</loc></url>
   <url><loc>https://rmmguard.com/tools/ezhelp.html</loc></url>
   <url><loc>https://rmmguard.com/tools/faronics-core.html</loc></url>
   <url><loc>https://rmmguard.com/tools/faronics-deep-freeze.html</loc></url>
@@ -106,13 +111,17 @@
   <url><loc>https://rmmguard.com/tools/immybot.html</loc></url>
   <url><loc>https://rmmguard.com/tools/impero.html</loc></url>
   <url><loc>https://rmmguard.com/tools/instant-housecall.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/insync.html</loc></url>
   <url><loc>https://rmmguard.com/tools/intelliadmin.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/intelliadmin-remote-control.html</loc></url>
   <url><loc>https://rmmguard.com/tools/invgate.html</loc></url>
   <url><loc>https://rmmguard.com/tools/iperius-remote.html</loc></url>
   <url><loc>https://rmmguard.com/tools/isl-online.html</loc></url>
   <url><loc>https://rmmguard.com/tools/itagent-rmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/itarian-comodo.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/itsupport247-connectwise.html</loc></url>
   <url><loc>https://rmmguard.com/tools/ivanti-landesk.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/ivanti-remote-control.html</loc></url>
   <url><loc>https://rmmguard.com/tools/jump-desktop.html</loc></url>
   <url><loc>https://rmmguard.com/tools/jumpcloud.html</loc></url>
   <url><loc>https://rmmguard.com/tools/kabuto.html</loc></url>
@@ -131,6 +140,7 @@
   <url><loc>https://rmmguard.com/tools/ls-rmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/lunixar.html</loc></url>
   <url><loc>https://rmmguard.com/tools/manageengine.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/megasync.html</loc></url>
   <url><loc>https://rmmguard.com/tools/meshcentral.html</loc></url>
   <url><loc>https://rmmguard.com/tools/microsoft-remote-desktop-rdp.html</loc></url>
   <url><loc>https://rmmguard.com/tools/mikogo-beamyourscreen.html</loc></url>
@@ -149,10 +159,12 @@
   <url><loc>https://rmmguard.com/tools/n-able-solarwinds.html</loc></url>
   <url><loc>https://rmmguard.com/tools/nateon.html</loc></url>
   <url><loc>https://rmmguard.com/tools/naverisk.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/net-monitor-for-employees.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netbird.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netlock-rmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netmaster.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netop-remote-control.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/netop-remote-control-aka-impero-connect.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netreo.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netsarang-xshell-xftp.html</loc></url>
   <url><loc>https://rmmguard.com/tools/netsupport-manager.html</loc></url>
@@ -180,6 +192,7 @@
   <url><loc>https://rmmguard.com/tools/parsec.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pcanywhere.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pchelpware.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/pcnow.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pcvisit.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pdq-connect-deploy-inventory.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pilixo.html</loc></url>
@@ -191,10 +204,14 @@
   <url><loc>https://rmmguard.com/tools/proxiport.html</loc></url>
   <url><loc>https://rmmguard.com/tools/psexec.html</loc></url>
   <url><loc>https://rmmguard.com/tools/pulseway.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/putty.html</loc></url>
   <url><loc>https://rmmguard.com/tools/putty-tray.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/quest-kace-agent-formerly-dell-kace.html</loc></url>
   <url><loc>https://rmmguard.com/tools/quick-assist.html</loc></url>
   <url><loc>https://rmmguard.com/tools/radmin.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rapid7-insight.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/rdclient.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/rdcman.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rdesktop.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rdp-wrapper.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rdp2tcp.html</loc></url>
@@ -214,6 +231,7 @@
   <url><loc>https://rmmguard.com/tools/remotepc.html</loc></url>
   <url><loc>https://rmmguard.com/tools/remotepulse.html</loc></url>
   <url><loc>https://rmmguard.com/tools/remsupp.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/res-automation-manager.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rg-supervision.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rmmcrat.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rmmmax.html</loc></url>
@@ -227,7 +245,6 @@
   <url><loc>https://rmmguard.com/tools/runsmart.html</loc></url>
   <url><loc>https://rmmguard.com/tools/rustdesk.html</loc></url>
   <url><loc>https://rmmguard.com/tools/s3-browser.html</loc></url>
-  <url><loc>https://rmmguard.com/tools/screen-capture-rule.html</loc></url>
   <url><loc>https://rmmguard.com/tools/screenmeet.html</loc></url>
   <url><loc>https://rmmguard.com/tools/securecrt.html</loc></url>
   <url><loc>https://rmmguard.com/tools/seetrol.html</loc></url>
@@ -241,14 +258,19 @@
   <url><loc>https://rmmguard.com/tools/site24x7.html</loc></url>
   <url><loc>https://rmmguard.com/tools/skyfex.html</loc></url>
   <url><loc>https://rmmguard.com/tools/smartftp.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/smartty.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/solar-putty.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/sophos-remote-management-system.html</loc></url>
   <url><loc>https://rmmguard.com/tools/sorillus.html</loc></url>
   <url><loc>https://rmmguard.com/tools/splashtop.html</loc></url>
   <url><loc>https://rmmguard.com/tools/spyanywhere.html</loc></url>
   <url><loc>https://rmmguard.com/tools/stifler-2pint-software.html</loc></url>
   <url><loc>https://rmmguard.com/tools/sunlogin-oray.html</loc></url>
   <url><loc>https://rmmguard.com/tools/superops.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/superputty.html</loc></url>
   <url><loc>https://rmmguard.com/tools/supremo.html</loc></url>
   <url><loc>https://rmmguard.com/tools/syncro.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/syncthing.html</loc></url>
   <url><loc>https://rmmguard.com/tools/sysaid.html</loc></url>
   <url><loc>https://rmmguard.com/tools/tactical-rmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/tailscale.html</loc></url>
@@ -273,16 +295,21 @@
   <url><loc>https://rmmguard.com/tools/ultravnc.html</loc></url>
   <url><loc>https://rmmguard.com/tools/unirmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/vector-lanutil.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/veyon.html</loc></url>
   <url><loc>https://rmmguard.com/tools/vicarius-topia.html</loc></url>
   <url><loc>https://rmmguard.com/tools/vs-code-remote-tunnels.html</loc></url>
   <url><loc>https://rmmguard.com/tools/webex-pcnow.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/webrdp.html</loc></url>
   <url><loc>https://rmmguard.com/tools/weezo.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/winscp.html</loc></url>
   <url><loc>https://rmmguard.com/tools/workspace-one-assist-omnissa-vmware.html</loc></url>
   <url><loc>https://rmmguard.com/tools/xcmd.html</loc></url>
   <url><loc>https://rmmguard.com/tools/xeox.html</loc></url>
   <url><loc>https://rmmguard.com/tools/xpra.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/yandex-disk.html</loc></url>
   <url><loc>https://rmmguard.com/tools/zecurit.html</loc></url>
   <url><loc>https://rmmguard.com/tools/zero-rmm.html</loc></url>
   <url><loc>https://rmmguard.com/tools/zerotier.html</loc></url>
+  <url><loc>https://rmmguard.com/tools/zoc.html</loc></url>
   <url><loc>https://rmmguard.com/tools/zoho-assist-meeting.html</loc></url>
 </urlset>
