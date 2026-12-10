@@ -71,6 +71,8 @@
     <Deny ID="ID_DENY_A_B6D2FD4F1BBB72D4428E7F00FA1982FC" FriendlyName="Atera" FilePath="*\AgentPackageHeartbeat.exe" />
     <Deny ID="ID_DENY_A_69A3CE6C1579806251F45D85AA5C34BE" FriendlyName="Atera" FilePath="*\AgentPackageFileExplorer.exe" />
     <Deny ID="ID_DENY_A_05582B2949745EADC4EB37B998C7CFB1" FriendlyName="Atera" FilePath="*\AgentPackageRunCommandInteractive.exe" />
+    <Deny ID="ID_DENY_A_68D7DD91C36FB8B30833B95C1E665569" FriendlyName="Atera" FilePath="*\AgentPackageNetworkDiscovery.exe" />
+    <Deny ID="ID_DENY_A_6F67EC2E46E4C5E893700417D364F245" FriendlyName="Atera" FilePath="*\AgentPackageTaskScheduler.exe" />
     <Deny ID="ID_DENY_A_9A9793AF0E81EF47A4E91A7367D67AA6" FriendlyName="Auvik" FilePath="*\auvikagent.exe" />
     <Deny ID="ID_DENY_A_0C7AF6DB48C6330EBFCD72C16E352E0D" FriendlyName="Auvik" FilePath="*\auvik.agent.exe" />
     <Deny ID="ID_DENY_A_87830032B146E4C9C0BBEBC0EECCF1B6" FriendlyName="Auvik" FilePath="*\auvikservice.exe" />
@@ -167,13 +169,17 @@
     <Deny ID="ID_DENY_A_B8A6E3912344385B19504920D59C7C11" FriendlyName="Dameware" FilePath="*\SolarWinds-Dameware-DRS*.exe" />
     <Deny ID="ID_DENY_A_A23BDF893D213009239B00FF7CD48C2C" FriendlyName="Dameware" FilePath="*\DameWare Mini Remote Control*.exe" />
     <Deny ID="ID_DENY_A_ABABF9C5B5F58573B6D99C3E3541E84B" FriendlyName="Dameware" FilePath="*\SolarWinds-Dameware-MRC*.exe" />
+    <Deny ID="ID_DENY_A_A46982D17FE6B88241FF8A482D12045B" FriendlyName="Dameware" FilePath="*\dntus*.exe" />
     <Deny ID="ID_DENY_A_A1C6478D639FAA41B04BB3C580AE7C8E" FriendlyName="Datto RMM / Autotask" FilePath="*\centrastage\*" />
     <Deny ID="ID_DENY_A_92965DEE1F8173F17D64CC3CC9987DF8" FriendlyName="Datto RMM / Autotask" FilePath="*\AEMAgent.exe" />
     <Deny ID="ID_DENY_A_BAF96C464C2F9A382C5914D3EEE9E917" FriendlyName="Datto RMM / Autotask" FilePath="*\CagService.exe" />
+    <Deny ID="ID_DENY_A_49EE18D19D6EEFEDC71BF8D899DF5DBF" FriendlyName="DeskDay" FilePath="*\ultimate_*.exe" />
     <Deny ID="ID_DENY_A_B2F2E597D6A5443AA25A3369CDB9536D" FriendlyName="DeskRoll; SkyFex" FilePath="*\DeskRollUA.exe" />
     <Deny ID="ID_DENY_A_52E80D6F5C3BDF340BC331911B810EB2" FriendlyName="DeskRoll; SkyFex" FilePath="*\Deskroll.exe" />
+    <Deny ID="ID_DENY_A_41251C1EBE83C94D9570D2FC3171F842" FriendlyName="DeskShare" FilePath="*\DSGuest.exe" />
     <Deny ID="ID_DENY_A_9E5E567DCF1DDC794DBDFD9051293FB4" FriendlyName="DesktopNow" FilePath="*\nch software\desktopnow\*" />
     <Deny ID="ID_DENY_A_EA89DF478D60D0A9053575EDBF21F2E0" FriendlyName="DesktopNow" FilePath="*\desktopnow.exe" />
+    <Deny ID="ID_DENY_A_2DA138AF74E48D647B0F47CF6F2E8C97" FriendlyName="Devolutions Remote Desktop Manager" FilePath="*\RemoteDesktopManager.exe" />
     <Deny ID="ID_DENY_A_219B772F41DC643A7302B2419472C5BA" FriendlyName="Distant Desktop" FilePath="*\distant-desktop.exe" />
     <Deny ID="ID_DENY_A_716B01B913E2CF451CA90211FE547DE7" FriendlyName="Distant Desktop" FilePath="*\ddsystem.exe" />
     <Deny ID="ID_DENY_A_14DA6AA99B6B5539147EC432E19CAE0C" FriendlyName="DocConnect" FilePath="*\DocConnect.Agent.exe" />
@@ -186,10 +192,13 @@
     <Deny ID="ID_DENY_A_71AEAAFF3007D0622AE9CE7E6879C03F" FriendlyName="DragonDisk" FilePath="*\DragonDisk.exe" />
     <Deny ID="ID_DENY_A_861E74F0683537A255C12576E4846A6A" FriendlyName="Duet Display" FilePath="*\duetdisp*.exe" />
     <Deny ID="ID_DENY_A_E515DFE89D80291209D560869CDD87D9" FriendlyName="Duet Display" FilePath="*\duetsetup*.exe" />
+    <Deny ID="ID_DENY_A_A43F103ED0CF89AB53E6AF0A216C03E7" FriendlyName="Duet Display" FilePath="*\duet.exe" />
+    <Deny ID="ID_DENY_A_8B31363273ED6AFDA308B0057DEF48DA" FriendlyName="Duplicati" FilePath="*\Duplicati.Server.exe" />
     <Deny ID="ID_DENY_A_80891AF83B6709A42EB57D3D3561EF7A" FriendlyName="DWService" FilePath="*\dwagent\*" />
     <Deny ID="ID_DENY_A_1B888C30FE9473FA49A20B5737BE7B62" FriendlyName="DWService" FilePath="*\dwagent.exe" />
     <Deny ID="ID_DENY_A_D093C733E9369B3B894F5A17E2FA6369" FriendlyName="DWService" FilePath="*\dwagsvc.exe" />
     <Deny ID="ID_DENY_A_47607A23EE7E4D11FD3C6E1AC82E56A4" FriendlyName="DWService" FilePath="*\dwaglnc.exe" />
+    <Deny ID="ID_DENY_A_19248AD415C03F7D59583ABD046E0043" FriendlyName="Echoware" FilePath="*\echoserver*.exe" />
     <Deny ID="ID_DENY_A_0F14B6E8A3BEB5BFBA5E5213BA0296C0" FriendlyName="eHorus / Pandora RC" FilePath="*\ehorus_agent\*" />
     <Deny ID="ID_DENY_A_62FD5DC5361B849A262E95CC33E4DCD4" FriendlyName="eHorus / Pandora RC" FilePath="*\ehorus standalone.exe" />
     <Deny ID="ID_DENY_A_2A2225C7252259C8DCF5C6EA69B73F03" FriendlyName="eHorus / Pandora RC" FilePath="*\ehorus_cmd.exe" />
@@ -200,6 +209,7 @@
     <Deny ID="ID_DENY_A_F0D7D39703E9719C4F42663D3A1F2BCA" FriendlyName="eHorus / Pandora RC" FilePath="*\ehorus_launcher.exe" />
     <Deny ID="ID_DENY_A_4276D49970176F597D503B664E29F39C" FriendlyName="Electric AI (Kaseya); Kaseya VSA" FilePath="*\kaseya\*" />
     <Deny ID="ID_DENY_A_A5155721F6E6E89756C9496D9DDB678B" FriendlyName="Electric AI (Kaseya); Kaseya VSA" FilePath="*\kausrtsk.exe" />
+    <Deny ID="ID_DENY_A_4380234D8B6CF999579E5AFDD0073550" FriendlyName="EMCO Remote Console" FilePath="*\remoteconsole.exe" />
     <Deny ID="ID_DENY_A_6B932753E0C4BA4CD913F9A0B603F091" FriendlyName="EMCO Remote Installer" FilePath="*\emco\remote agents\remote installer\*" />
     <Deny ID="ID_DENY_A_FB7D5CE9906C9E2E951BF727EE03EFFD" FriendlyName="EMCO Remote Installer" FilePath="*\emco\remote installer\*" />
     <Deny ID="ID_DENY_A_157501D5542AD88D594077E8B30BA4C1" FriendlyName="Ericom" FilePath="*\ericom software\ericom access server\*" />
@@ -212,7 +222,9 @@
     <Deny ID="ID_DENY_A_63DC72350823F2F7326F37D4B746E31C" FriendlyName="ESET Remote Administrator" FilePath="*\eratool.exe" />
     <Deny ID="ID_DENY_A_472880497EFABBC4C0F0DAB845FFBE6B" FriendlyName="ESET Remote Administrator" FilePath="*\era.exe" />
     <Deny ID="ID_DENY_A_3AF2B7D6A6C09433027E19B981060D9B" FriendlyName="ESET Remote Administrator" FilePath="*\ERAAgent.exe" />
+    <Deny ID="ID_DENY_A_41DAD85EBC92446EBDB786D58CE20F4F" FriendlyName="ESET Remote Administrator" FilePath="*\einstaller.exe" />
     <Deny ID="ID_DENY_A_8298DEA104883115DE9AD1D302C7962D" FriendlyName="ESQ RMM" FilePath="*\esq sst\rmm agent\*" />
+    <Deny ID="ID_DENY_A_D867617F34A5A9992EB79166CB097D2A" FriendlyName="ExtraPuTTY" FilePath="*\ExtraPuTTY-0.30-2016-01-28-installer.exe" />
     <Deny ID="ID_DENY_A_DCB33AE7E2D424D270640EA9D0D68D74" FriendlyName="ezHelp" FilePath="*\ezhelp\server\*" />
     <Deny ID="ID_DENY_A_3461942CFD2B78A059C96B1FE9CDAA7A" FriendlyName="ezHelp" FilePath="*\ezhelp*.exe" />
     <Deny ID="ID_DENY_A_9CA0FFF30CD06AE901B89CC89072C70E" FriendlyName="Faronics Core" FilePath="*\FaronicsCoreAgent.exe" />
@@ -220,14 +232,31 @@
     <Deny ID="ID_DENY_A_807636C5325EC44390953D43ED60DA6B" FriendlyName="Faronics Deep Freeze" FilePath="*\DFServ.exe" />
     <Deny ID="ID_DENY_A_196DF470CA8E384A030E43C77BBB7F13" FriendlyName="Faronics Deep Freeze" FilePath="*\DFServEx.exe" />
     <Deny ID="ID_DENY_A_E9CE14FE59318137907A6533E3A11DAA" FriendlyName="Faronics Deep Freeze" FilePath="*\DFWks.exe" />
+    <Deny ID="ID_DENY_A_66B0ABB16620B256EE7E5C1A6FAA1FB8" FriendlyName="Faronics Deep Freeze" FilePath="*\DFC.exe" />
+    <Deny ID="ID_DENY_A_A930A71808DE6AC57C2F22B1BB671EF7" FriendlyName="Faronics Deep Freeze" FilePath="*\DFStd.exe" />
+    <Deny ID="ID_DENY_A_9B866377B5C6ED8EB24B17D4052BDC08" FriendlyName="Faronics Deep Freeze" FilePath="*\DFStdInstall.exe" />
+    <Deny ID="ID_DENY_A_C48B1A769E8A1FADEDA3D33536A4A819" FriendlyName="Faronics Deep Freeze" FilePath="*\DFInst.exe" />
     <Deny ID="ID_DENY_A_060DC1F553E16CD3B6CED102FEE5942A" FriendlyName="Faronics Deploy" FilePath="*\FaronicsDeployAgent.exe" />
     <Deny ID="ID_DENY_A_962B22A6839F8637100C26927A27F31C" FriendlyName="Faronics Deploy" FilePath="*\FWAService.exe" />
     <Deny ID="ID_DENY_A_E91B55F10868A77CA195167B87810027" FriendlyName="Faronics Deploy" FilePath="*\FWA_UI_Agent.exe" />
     <Deny ID="ID_DENY_A_6C09A9D443BB7DB016A6742234570942" FriendlyName="Faronics Deploy" FilePath="*\FRCServer.exe" />
+    <Deny ID="ID_DENY_A_D137F7D916A9BB305C41D7BD31CB9E62" FriendlyName="Faronics Deploy" FilePath="*\FaronicsSA.exe" />
+    <Deny ID="ID_DENY_A_A4D8E6D4FB3F414E7B4C3334CE5155B9" FriendlyName="Faronics Deploy" FilePath="*\FSSInstaller.exe" />
+    <Deny ID="ID_DENY_A_4AD0499CC70FE001915B02CFC2847E08" FriendlyName="Faronics Deploy" FilePath="*\ModulesUpgradeMgr.exe" />
+    <Deny ID="ID_DENY_A_F6ABE97D88D44CEB090B66F270C5E27C" FriendlyName="Faronics Deploy" FilePath="*\NotificationHelper.exe" />
+    <Deny ID="ID_DENY_A_00156717F6A36428206EF1C7206AAEC0" FriendlyName="Faronics Deploy" FilePath="*\UserNotificationHelper.exe" />
+    <Deny ID="ID_DENY_A_6B8AD5C998AFADABC8C87F52A1E2E30B" FriendlyName="Faronics Deploy" FilePath="*\MigrationHelper_32.exe" />
+    <Deny ID="ID_DENY_A_1BA11C348BA264D01266A45A87846CCF" FriendlyName="Faronics Deploy" FilePath="*\MigrationHelper_64.exe" />
+    <Deny ID="ID_DENY_A_4681C3C8045D460D850E3BCC8A108944" FriendlyName="Faronics Deploy" FilePath="*\FWAWebInstaller_*.exe" />
+    <Deny ID="ID_DENY_A_BDA7865ED7A0FD7A56A30843206DE948" FriendlyName="Faronics Deploy" FilePath="*\CloudWksInstall.exe" />
     <Deny ID="ID_DENY_A_4BDEE2485CDEE706EF277C3FF595E4F7" FriendlyName="Faronics Insight" FilePath="*\FIStudentSvc.exe" />
     <Deny ID="ID_DENY_A_A58BEE22EE64D6CD2C92391578CE7976" FriendlyName="Faronics Insight" FilePath="*\FIStudentAgent.exe" />
     <Deny ID="ID_DENY_A_F006447E8A908E71663444993FADC89A" FriendlyName="Faronics Insight" FilePath="*\FIStudentUI.exe" />
     <Deny ID="ID_DENY_A_185029A6E381CDBE64FD75FD23A016EE" FriendlyName="Faronics Insight" FilePath="*\STAHelper.exe" />
+    <Deny ID="ID_DENY_A_48893CD927106C8E10DC25152BFD2C08" FriendlyName="Faronics Insight" FilePath="*\StudentSvc.exe" />
+    <Deny ID="ID_DENY_A_04F614AF7361819C08F6D827AA3974EC" FriendlyName="Faronics Insight" FilePath="*\InsightInstaller.exe" />
+    <Deny ID="ID_DENY_A_2A13360741FFECE72176CD654BEE62EE" FriendlyName="Faronics Insight" FilePath="*\InsightInstallerStudent.exe" />
+    <Deny ID="ID_DENY_A_D056E78D6AE9FF7B39D852F4A64E8CEC" FriendlyName="Faronics Insight" FilePath="*\InsightInstallerTeacher.exe" />
     <Deny ID="ID_DENY_A_3A55D1F6EB5BBFFAD12D61868BFB9184" FriendlyName="FastViewer" FilePath="*\fastviewer remoted service\*" />
     <Deny ID="ID_DENY_A_6E57EA78A8D96AD61F1392193DD57181" FriendlyName="FastViewer" FilePath="*\FastViewer.exe" />
     <Deny ID="ID_DENY_A_AE9600EF182AFD42C503EB4CA74AC467" FriendlyName="FastViewer" FilePath="*\fastmaster.exe" />
@@ -321,6 +350,7 @@
     <Deny ID="ID_DENY_A_7BDAB03638869E000731E57A59CDEDF3" FriendlyName="GoToAssist" FilePath="*\g2ax_comm_customer.exe" />
     <Deny ID="ID_DENY_A_8A75006C9AD5561550CC3C8732ED6261" FriendlyName="GoToAssist" FilePath="*\g2ax_comm_expert.exe" />
     <Deny ID="ID_DENY_A_01A6CA144080A4813D21DB4DE14B40CF" FriendlyName="GoToAssist" FilePath="*\g2ax_service.exe" />
+    <Deny ID="ID_DENY_A_F96C3091B17DE13AA191AAE71B7FF1CE" FriendlyName="GoToAssist" FilePath="*\g2a*.exe" />
     <Deny ID="ID_DENY_A_E085846A8A044DC58A80FA9A21AED6FF" FriendlyName="GoToHTTP" FilePath="*\gotohttpremotecontrolfrombrowser\*" />
     <Deny ID="ID_DENY_A_98775DBACBC0F39A5271D9D434F91D3A" FriendlyName="GoToHTTP" FilePath="*\GotoHTTP_x64.exe" />
     <Deny ID="ID_DENY_A_A25167EA32B334A025BE38ACF1DD7B3B" FriendlyName="GoToHTTP" FilePath="*\gotohttp.exe" />
@@ -359,6 +389,7 @@
     <Deny ID="ID_DENY_A_28C6A00B4FCC95FE418532C573EAA1DA" FriendlyName="iDrive" FilePath="*\idrive\*" />
     <Deny ID="ID_DENY_A_B820819034E7DF8109D4CC7333F8F090" FriendlyName="iDrive" FilePath="*\IDriveWinSetup*.exe" />
     <Deny ID="ID_DENY_A_375E9C5B45682374710FC8F417C64B76" FriendlyName="iDrive" FilePath="*\IDriveEClassic*.exe" />
+    <Deny ID="ID_DENY_A_D8982478D8A1AE6AC19F68C1A4919BB9" FriendlyName="iDrive" FilePath="*\id_tray.exe" />
     <Deny ID="ID_DENY_A_109432A1259369479C250BBDCB187DB4" FriendlyName="ImmyBot" FilePath="*\ImmyAgent.exe" />
     <Deny ID="ID_DENY_A_36FB6C318A662AB783A9EBDF7853A45B" FriendlyName="ImmyBot" FilePath="*\ImmyUpdater.exe" />
     <Deny ID="ID_DENY_A_55DAE57405B072DE31E5D30514FEEEB5" FriendlyName="ImmyBot" FilePath="*\ImmyBot.Agent.Ephemeral.exe" />
@@ -369,9 +400,14 @@
     <Deny ID="ID_DENY_A_0482FEF1A9A71DE995132EC9DD5F2C37" FriendlyName="Instant Housecall" FilePath="*\instant housecall\*" />
     <Deny ID="ID_DENY_A_E90B8A9ED43ACD550D2DBA9CDF026D06" FriendlyName="Instant Housecall" FilePath="*\InstantHousecall.exe" />
     <Deny ID="ID_DENY_A_48E4DCE491470013FB9FD5DC9DD87930" FriendlyName="Instant Housecall" FilePath="*\ihcserver.exe" />
+    <Deny ID="ID_DENY_A_ED2625CFA7133DE04E4206ACD6C6AF05" FriendlyName="Instant Housecall" FilePath="*\hsloader.exe" />
+    <Deny ID="ID_DENY_A_ECC98C9E85C7B0ABDB5CF9875DF6E6E0" FriendlyName="Insync" FilePath="*\Insync.exe" />
     <Deny ID="ID_DENY_A_AAE89FE750FAD6517418AA6AF6B909A2" FriendlyName="IntelliAdmin" FilePath="*\iadmin.exe" />
     <Deny ID="ID_DENY_A_4216E41090AD196E63D8C38561CAFF5B" FriendlyName="IntelliAdmin" FilePath="*\iit.exe" />
     <Deny ID="ID_DENY_A_3680375FD66FB94B929E35A4AB6C5598" FriendlyName="IntelliAdmin" FilePath="*\intelliadmin.exe" />
+    <Deny ID="ID_DENY_A_AAD99183AD23CCA06305D51B1249A01B" FriendlyName="IntelliAdmin Remote Control" FilePath="*\agent32.exe" />
+    <Deny ID="ID_DENY_A_7FC1062AC2623DADC5BBC5CDCB375F2D" FriendlyName="IntelliAdmin Remote Control" FilePath="*\agent64.exe" />
+    <Deny ID="ID_DENY_A_C74550C50D323123CE97F0007ECA1B7B" FriendlyName="IntelliAdmin Remote Control" FilePath="*\agent_setup_5.exe" />
     <Deny ID="ID_DENY_A_5A6A8B26AF8DD80161E53222052D8E0D" FriendlyName="InvGate" FilePath="*\InvGate-ED.exe" />
     <Deny ID="ID_DENY_A_69F90A058825F7940AD3A008E0B57E90" FriendlyName="InvGate" FilePath="*\InvGateAssetsRD.exe" />
     <Deny ID="ID_DENY_A_18574ED70D395815D022EAE425421D65" FriendlyName="InvGate" FilePath="*\InvGateRD.exe" />
@@ -400,6 +436,8 @@
     <Deny ID="ID_DENY_A_E3E6F24ED6EF5E8EBE00D9FC8068A047" FriendlyName="ITarian / Comodo" FilePath="*\RMM.Agent.exe" />
     <Deny ID="ID_DENY_A_22FB71DCE3426CAC0A29361C61365476" FriendlyName="ITarian / Comodo" FilePath="*\RMM.WebRemote.exe" />
     <Deny ID="ID_DENY_A_912EE76FF165AFDA06042966B5FC004A" FriendlyName="ITarian / Comodo" FilePath="*\RMM.RTC.Proxy.exe" />
+    <Deny ID="ID_DENY_A_39716B83DD143C89CE5ADE82A155B77A" FriendlyName="ITarian / Comodo" FilePath="*\RAccess.exe" />
+    <Deny ID="ID_DENY_A_6B6077396B31C1E2B03477042857FA05" FriendlyName="ITSupport247 (ConnectWise)" FilePath="*\saazapsc.exe" />
     <Deny ID="ID_DENY_A_5FF2119F4AC3EAB58EC23AEF66B79334" FriendlyName="Ivanti / LANDesk" FilePath="*\LANDesk\*" />
     <Deny ID="ID_DENY_A_A7B962EE1EC5CEA571616C31D3AA142F" FriendlyName="Ivanti / LANDesk" FilePath="*\ldsensors.exe" />
     <Deny ID="ID_DENY_A_B097BC891069512E4A0FDC2F27FDBCDE" FriendlyName="Ivanti / LANDesk" FilePath="*\landeskagentbootstrap.exe" />
@@ -407,6 +445,9 @@
     <Deny ID="ID_DENY_A_1DBF8DCB35E389EAC6146EC5F8EF651E" FriendlyName="Ivanti / LANDesk" FilePath="*\IvantiRemoteControl.exe" />
     <Deny ID="ID_DENY_A_3098490EA35158894DDA20BFB3534017" FriendlyName="Ivanti / LANDesk" FilePath="*\issuser.exe" />
     <Deny ID="ID_DENY_A_57F048715C3D13504FB33451376257C4" FriendlyName="Ivanti / LANDesk" FilePath="*\ldinv32.exe" />
+    <Deny ID="ID_DENY_A_6D99EF2D77D00532C191870904297655" FriendlyName="Ivanti / LANDesk" FilePath="*\softmon.exe" />
+    <Deny ID="ID_DENY_A_3AB83BBA4F653C7F891F109C4B3DF0D9" FriendlyName="Ivanti / LANDesk" FilePath="*\tmcsvc.exe" />
+    <Deny ID="ID_DENY_A_9C0803A965F7333459F3363A01B2ED6D" FriendlyName="Ivanti Remote Control" FilePath="*\ArcUI.exe" />
     <Deny ID="ID_DENY_A_AF091F3136B724EF3F7FD4BB0CF1415C" FriendlyName="Jump Desktop" FilePath="*\phase five systems\jump desktop connect\*" />
     <Deny ID="ID_DENY_A_12D22DBA12E2FDFA6BB3E6CD48D91D5B" FriendlyName="Jump Desktop" FilePath="*\jumpconnect.exe" />
     <Deny ID="ID_DENY_A_D1136AA892FD3D96333096BEFA1DB20A" FriendlyName="Jump Desktop" FilePath="*\jumpdesktopconnect.exe" />
@@ -434,6 +475,7 @@
     <Deny ID="ID_DENY_A_C85E3BB3D9DD25E1B2F8655BD88007BE" FriendlyName="Laplink" FilePath="*\laplink-everywhere-setup*.exe" />
     <Deny ID="ID_DENY_A_6C3D5B9DBD8B7AADA3355CAC2391E1E6" FriendlyName="Laplink" FilePath="*\laplinkeverywhere.exe" />
     <Deny ID="ID_DENY_A_4A41414DA4403B291657B7A5A2E08E26" FriendlyName="Laplink" FilePath="*\llrcservice.exe" />
+    <Deny ID="ID_DENY_A_01BF3866A5694E9DD3D80A376FBBC024" FriendlyName="Laplink" FilePath="*\serverproxyservice.exe" />
     <Deny ID="ID_DENY_A_10A75C9115529316AE2870D4B6FDFC7E" FriendlyName="Lavawall" FilePath="*\LavawallWin.exe" />
     <Deny ID="ID_DENY_A_7FC69970D611817E9425B934E28D2412" FriendlyName="Lavawall" FilePath="*\remote-agent.exe" />
     <Deny ID="ID_DENY_A_96A2566A184D431C1CC1A658337E69DC" FriendlyName="Lavawall" FilePath="*\uihelper.exe" />
@@ -487,6 +529,9 @@
     <Deny ID="ID_DENY_A_9268163E4BF4EE091B84027CA6E2172D" FriendlyName="ManageEngine" FilePath="*\ManageEngine_Remote_Access_Plus.exe" />
     <Deny ID="ID_DENY_A_59A2573EEECF539537CBCA37D50A30DF" FriendlyName="ManageEngine" FilePath="*\ManageEngine_ServiceDesk_Plus.exe" />
     <Deny ID="ID_DENY_A_67DC65CDED93E8C765D6D61672032EFA" FriendlyName="ManageEngine" FilePath="*\ManageEngine\ServiceDesk\*" />
+    <Deny ID="ID_DENY_A_738B5592BEE4E576F8EA73B75C7609EC" FriendlyName="ManageEngine" FilePath="*\InstallShield Setup.exe" />
+    <Deny ID="ID_DENY_A_DC9A3EDEFF53F16D9EF032570F5FB244" FriendlyName="MEGAsync" FilePath="*\MEGAsyncSetup64.exe" />
+    <Deny ID="ID_DENY_A_1DE4D6E8512BE91B021224FA2423A62D" FriendlyName="MEGAsync" FilePath="*\MEGAupdater.exe" />
     <Deny ID="ID_DENY_A_9251B4E3451A3B1731E989A8BAC56A9D" FriendlyName="MeshCentral" FilePath="*\meshcentral agent\mesh agent\*" />
     <Deny ID="ID_DENY_A_FEE548EAE5B9BCFED14AEB798FBCA127" FriendlyName="MeshCentral" FilePath="*\MeshAgent.exe" />
     <Deny ID="ID_DENY_A_BD51D960214E0500515434531BCB049D" FriendlyName="MeshCentral" FilePath="*\meshagent*.exe" />
@@ -546,9 +591,19 @@
     <Deny ID="ID_DENY_A_4F33F95A5702CCF44A64954A06D72047" FriendlyName="N-able / SolarWinds" FilePath="*\ncstreamer.exe" />
     <Deny ID="ID_DENY_A_7E2717C681E64CD20E3C069F7948B2DF" FriendlyName="N-able / SolarWinds" FilePath="*\basupsrvcupdater.exe" />
     <Deny ID="ID_DENY_A_19615A79A5AB4A836F7B5ED487C75581" FriendlyName="N-able / SolarWinds" FilePath="*\winwvc.exe" />
+    <Deny ID="ID_DENY_A_1A60B9134738660C57D8B0885A0ACE57" FriendlyName="N-able / SolarWinds" FilePath="*\AgentMaint.exe" />
+    <Deny ID="ID_DENY_A_A94CBEB88695538EEB11CC6965F86E6D" FriendlyName="N-able / SolarWinds" FilePath="*\AgentMonitor.exe" />
+    <Deny ID="ID_DENY_A_5EC2FCE3E98CA0FF57C9C67D81301DFA" FriendlyName="N-able / SolarWinds" FilePath="*\Agent_*_RW.exe" />
     <Deny ID="ID_DENY_A_EF9DF1D62173FEA359C60895ACA8DC36" FriendlyName="NateOn" FilePath="*\nateon*.exe" />
     <Deny ID="ID_DENY_A_07569DBA0DA780D627CD4DF5191CB608" FriendlyName="Naverisk" FilePath="*\naverisk\*" />
+    <Deny ID="ID_DENY_A_3DE2A88FF9F1413DBBA2DD6519779A86" FriendlyName="Naverisk" FilePath="*\AgentSetup-*.exe" />
+    <Deny ID="ID_DENY_A_58D0A2C10C610F8C9E13E2D6A5838150" FriendlyName="Net Monitor for Employees" FilePath="*\nmep_agtconfig.exe" />
+    <Deny ID="ID_DENY_A_3745AAF74499AF1830F19BF665AC0A27" FriendlyName="Net Monitor for Employees" FilePath="*\nmep_ctrlagent.exe" />
+    <Deny ID="ID_DENY_A_CC94607B92ED6C43C6ECD20654B9C9DF" FriendlyName="Net Monitor for Employees" FilePath="*\nmep_ctrlagentsvc.exe" />
+    <Deny ID="ID_DENY_A_3D276CACB84B037761AA9591B204D827" FriendlyName="Net Monitor for Employees" FilePath="*\winpty-agent.exe" />
+    <Deny ID="ID_DENY_A_7E06EB23BC89BF53BD4EFF601A459C14" FriendlyName="Net Monitor for Employees" FilePath="*\winpty-agent64.exe" />
     <Deny ID="ID_DENY_A_C315A83B3E7AC68D6259F647C344C645" FriendlyName="NetBird" FilePath="*\netbird.exe" />
+    <Deny ID="ID_DENY_A_992F79E21F4011324417CB0F666AC889" FriendlyName="NetBird" FilePath="*\netbird-ui.exe" />
     <Deny ID="ID_DENY_A_3E27F0FB1345B1FF4CF353853982C8FA" FriendlyName="NetLock RMM" FilePath="*\NetLock_RMM_Agent_Installer.exe" />
     <Deny ID="ID_DENY_A_B041E377B1EF317967F764CFB5064759" FriendlyName="NetLock RMM" FilePath="*\NetLock_RMM_User_Process.exe" />
     <Deny ID="ID_DENY_A_1D426653CBEE1B33AB720DA0DADBABE0" FriendlyName="NetLock RMM" FilePath="*\NetLock_RMM_User_UAC.exe" />
@@ -562,6 +617,7 @@
     <Deny ID="ID_DENY_A_0DCA8270FABE94C0E11459A8C9C4CDA3" FriendlyName="Netop Remote Control" FilePath="*\nhostsvc.exe" />
     <Deny ID="ID_DENY_A_B5DBB4DFB2A62DA8354A10F25079646D" FriendlyName="Netop Remote Control" FilePath="*\Netop Remote Control\*" />
     <Deny ID="ID_DENY_A_5D105666423F0CD3762A37A8245AE60B" FriendlyName="Netop Remote Control" FilePath="*\Danware Data\NetOp Packn Deploy\*" />
+    <Deny ID="ID_DENY_A_86CBD6C034A62F65FC6AA04289087081" FriendlyName="Netop Remote Control (aka Impero Connect)" FilePath="*\rmserverconsolemediator.exe" />
     <Deny ID="ID_DENY_A_02FE210D61D65F0CA4725B8AC8DB10D0" FriendlyName="NetSarang Xshell / Xftp" FilePath="*\NetSarang\xShell\*" />
     <Deny ID="ID_DENY_A_6EBB9CDA589F0782B2777164E7C71A31" FriendlyName="NetSarang Xshell / Xftp" FilePath="*\xShell.exe" />
     <Deny ID="ID_DENY_A_8AE0666CC39A9FE208264A18DE3D94EA" FriendlyName="NetSarang Xshell / Xftp" FilePath="*\xftp.exe" />
@@ -573,6 +629,7 @@
     <Deny ID="ID_DENY_A_48BAD249C5BF30446A5D2F607E8B8236" FriendlyName="NetSupport Manager" FilePath="*\PCIVIDEO.EXE" />
     <Deny ID="ID_DENY_A_C3C9CC17B9E88F7978EF4D044CE4B68B" FriendlyName="NetSupport Manager" FilePath="*\client32.exe" />
     <Deny ID="ID_DENY_A_AD4228C22B7587B463C05A089E96AE11" FriendlyName="NetSupport Manager" FilePath="*\pcicfgui.exe" />
+    <Deny ID="ID_DENY_A_29A359435B2C3EEC21187AAAB5D31001" FriendlyName="NetSupport Manager" FilePath="*\remcmdstub.exe" />
     <Deny ID="ID_DENY_A_0810F293E082DC0A20CAF21299D58946" FriendlyName="Neturo" FilePath="*\neturo*.exe" />
     <Deny ID="ID_DENY_A_DCF6432BBEA1C8B9C5D470D4D384200B" FriendlyName="Netviewer" FilePath="*\kyocera\netviewer\*" />
     <Deny ID="ID_DENY_A_084535C8DF29FB760FB9591C837F3CA0" FriendlyName="Netviewer" FilePath="*\nvClient.exe" />
@@ -582,6 +639,7 @@
     <Deny ID="ID_DENY_A_E2449A6FCF9C32109D72295BF212EF64" FriendlyName="Nexus RMM" FilePath="*\nexusrmm.exe" />
     <Deny ID="ID_DENY_A_7A02CA1C7FB7778AB8AE6278B0F6E7E8" FriendlyName="Nezha" FilePath="*\nezha-agent.exe" />
     <Deny ID="ID_DENY_A_0389153C76E9D75D97E84EAE00A46E9C" FriendlyName="Nezha" FilePath="*\nezha\*" />
+    <Deny ID="ID_DENY_A_E340C72E0CD2D4E9F0821E818CD5EC88" FriendlyName="Nezha" FilePath="*\dashboard-windows-amd64.exe" />
     <Deny ID="ID_DENY_A_481E2CCD8F81FBD1570280260719A205" FriendlyName="ngrok" FilePath="*\ngrok.exe" />
     <Deny ID="ID_DENY_A_C31ED44A85EB37738E56DD86C49EA292" FriendlyName="NinjaOne / NinjaRMM" FilePath="*\ninjaone\*" />
     <Deny ID="ID_DENY_A_044E5CA5D961ECB870E1E9ACC7FA1447" FriendlyName="NinjaOne / NinjaRMM" FilePath="*\NinjaRMM LLC QC\*" />
@@ -617,6 +675,9 @@
     <Deny ID="ID_DENY_A_C279A18697452770E7753444C9FF16CA" FriendlyName="OptiTune" FilePath="*\OTService.exe" />
     <Deny ID="ID_DENY_A_5D45A6E86929BC8D66E19C2025B7472F" FriendlyName="Overlord" FilePath="*\AppData\Roaming\Overlord\agent.exe" />
     <Deny ID="ID_DENY_A_F6B25A460DC2071EBC633AD926FA4289" FriendlyName="Overlord" FilePath="*\AppData\Roaming\Microsoft\DeviceSync\ovd_*.exe" />
+    <Deny ID="ID_DENY_A_889924282DBBBC01704238455DAB9D01" FriendlyName="Overlord" FilePath="*\ovd_*.exe" />
+    <Deny ID="ID_DENY_A_2F3239EE288FEBE52F822016EC01DE4B" FriendlyName="Overlord" FilePath="*\svchost-windows-amd64-*.exe" />
+    <Deny ID="ID_DENY_A_AF5710F8058D626D3FCF5EC7505607EE" FriendlyName="Overlord" FilePath="*\agent-windows-amd64-*.exe" />
     <Deny ID="ID_DENY_A_5B64C51BF99AB1B68166D63C00DB7B0A" FriendlyName="PAExec" FilePath="*\paexec.exe" />
     <Deny ID="ID_DENY_A_34335D6FDE23922716038EA02D8FBE69" FriendlyName="PAExec" FilePath="*\PAExec-*.exe" />
     <Deny ID="ID_DENY_A_BA3CF62F53AB41B526BACE38FF6798D3" FriendlyName="Panorama9" FilePath="*\panorama9\*" />
@@ -627,6 +688,7 @@
     <Deny ID="ID_DENY_A_309D01848B33D13A8E689F2C5F72E920" FriendlyName="Parallels Access" FilePath="*\prl_pm_service.exe" />
     <Deny ID="ID_DENY_A_692C0B35FA104422FA56A020C618B04D" FriendlyName="Parallels Access" FilePath="*\parallelsaccess-*.exe" />
     <Deny ID="ID_DENY_A_B7D0A6F107BF93100BC76F8CF7E7F911" FriendlyName="Parallels Access" FilePath="*\prlsvcctl.exe" />
+    <Deny ID="ID_DENY_A_38FC30DF8F7BA0165862CC2753095551" FriendlyName="Parallels Access" FilePath="*\TSClient.exe" />
     <Deny ID="ID_DENY_A_586A3599640902BC72265E793C3C30E6" FriendlyName="Parsec" FilePath="*\Parsec*\*" />
     <Deny ID="ID_DENY_A_B8362800D8292AD78296B93E9C9E29FC" FriendlyName="Parsec" FilePath="*\parsecd.exe" />
     <Deny ID="ID_DENY_A_34DE3AD9A36D0E44D2FC6E2D487B83E3" FriendlyName="Parsec" FilePath="*\parsec.exe" />
@@ -636,6 +698,7 @@
     <Deny ID="ID_DENY_A_1C0DA486409F8389AAFE43E4BE05CB06" FriendlyName="pcAnywhere" FilePath="*\awrem32.exe" />
     <Deny ID="ID_DENY_A_A76B652E86808751409314C94972FA3D" FriendlyName="pcAnywhere" FilePath="*\winaw32.exe" />
     <Deny ID="ID_DENY_A_3EC881F3D23930674A67437B2E399109" FriendlyName="PcHelpWare" FilePath="*\PcHelpWare_viewer.exe" />
+    <Deny ID="ID_DENY_A_6847D5CB7AADB880D425248285143CD8" FriendlyName="Pcnow" FilePath="*\mwcliun.exe" />
     <Deny ID="ID_DENY_A_561A27C99C3FFDEC781153EAFAE00EDE" FriendlyName="pcvisit" FilePath="*\pcvisit_client.exe" />
     <Deny ID="ID_DENY_A_E6F99296F1D386F2929066401E4AF2F3" FriendlyName="pcvisit" FilePath="*\pcvisit_service_client.exe" />
     <Deny ID="ID_DENY_A_EC289FC449D9586191CD98FF82076F0D" FriendlyName="pcvisit" FilePath="*\pcvisit.exe" />
@@ -653,6 +716,7 @@
     <Deny ID="ID_DENY_A_1C0A1B2C00994C0D81D0C39AA0DEF5C6" FriendlyName="Ping32" FilePath="*\NSecDs.exe" />
     <Deny ID="ID_DENY_A_7B93700F250F5B55A9895F971F4C02E1" FriendlyName="Pixo IT" FilePath="*\PixoIT-agent.exe" />
     <Deny ID="ID_DENY_A_E998CB9A9F21D25C6F0235D38BC374A1" FriendlyName="Pocket Controller" FilePath="*\pocketcontroller.exe" />
+    <Deny ID="ID_DENY_A_E26EDFB92327F2A3A746AA2EF675F14D" FriendlyName="Pocket Controller" FilePath="*\XSightService.exe" />
     <Deny ID="ID_DENY_A_C9F8ADA132F4CD4309960C03DC02E935" FriendlyName="PocketCloud" FilePath="*\wyse\pocketcloud\*" />
     <Deny ID="ID_DENY_A_1DB30DDAFABBE12AD4B3B53BC97F9D7F" FriendlyName="PocketCloud" FilePath="*\wyseremoteaccess.exe" />
     <Deny ID="ID_DENY_A_03A5D166EEBF2C5249D990F2CC380D1A" FriendlyName="PocketCloud" FilePath="*\wysebrowser.exe" />
@@ -666,7 +730,9 @@
     <Deny ID="ID_DENY_A_705212A81FFBD2DC8CE6B6587800C0B3" FriendlyName="Pulseway" FilePath="*\pcmonitorsrv.exe" />
     <Deny ID="ID_DENY_A_2B2874376F9E73975B7A9AE936C21032" FriendlyName="Pulseway" FilePath="*\PCMonitorManager.exe" />
     <Deny ID="ID_DENY_A_E60F6D1AE6AB3FD80C239E4DB7F3074C" FriendlyName="Pulseway" FilePath="*\pcmontask.exe" />
+    <Deny ID="ID_DENY_A_2D493D361EBD68B70F1B0134F24B8EA4" FriendlyName="PuTTY" FilePath="*\putty.exe" />
     <Deny ID="ID_DENY_A_2BA8DE7199EAB2655CD954C49F53BA4D" FriendlyName="PuTTY Tray" FilePath="*\puttytray.exe" />
+    <Deny ID="ID_DENY_A_41834BD599275E4E15AF5C6CEABD3056" FriendlyName="Quest KACE Agent (formerly Dell KACE)" FilePath="*\konea.exe" />
     <Deny ID="ID_DENY_A_7105E6700CFCCAD64EB8415C2C8E6F1E" FriendlyName="Quick Assist" FilePath="*\QuickAssist.exe" />
     <Deny ID="ID_DENY_A_81F3D25A08B6BD71C325B1BC2202C728" FriendlyName="Radmin" FilePath="*\radmin\*" />
     <Deny ID="ID_DENY_A_7D54C625D7B6F7D4C18E1D0B3FBE5A1A" FriendlyName="Radmin" FilePath="*\Radmin Viewer 3\*" />
@@ -675,6 +741,9 @@
     <Deny ID="ID_DENY_A_EBD867BB16B3269478BBDEE134808DC1" FriendlyName="Rapid7 Insight" FilePath="*\rapid7_endpoint_broker.exe" />
     <Deny ID="ID_DENY_A_4448B7CC452EBF8251FE88F28421E566" FriendlyName="Rapid7 Insight" FilePath="*\ir_agent.exe" />
     <Deny ID="ID_DENY_A_2A76F40D47082C85758AF038B86853EC" FriendlyName="Rapid7 Insight" FilePath="*\rapid7_agent_core.exe" />
+    <Deny ID="ID_DENY_A_77131B89EC3184F430D90D00B51A30DE" FriendlyName="RdClient" FilePath="*\RdClientInstaller.exe" />
+    <Deny ID="ID_DENY_A_FA7DBB7E2D252C8611813538CD3D4D99" FriendlyName="RDCMan" FilePath="*\RDCMan.exe" />
+    <Deny ID="ID_DENY_A_5318C365C69CAD92D7DA81A2EC34F5A4" FriendlyName="RDCMan" FilePath="*\RDCMan-x86.exe" />
     <Deny ID="ID_DENY_A_B2DBB9F1BEA9D31A107D7CE346F393A6" FriendlyName="rdesktop" FilePath="*\RDesktop.exe" />
     <Deny ID="ID_DENY_A_6AF59B8A79B4432837DAEFFCBBE85BD5" FriendlyName="RDP Wrapper" FilePath="*\RDPConf.exe" />
     <Deny ID="ID_DENY_A_7EFBEAC95AD6F2EFE3EDB18C70A45F06" FriendlyName="RDP Wrapper" FilePath="*\RDPWInst.exe" />
@@ -727,12 +796,17 @@
     <Deny ID="ID_DENY_A_A0C93AF52427F72F657BFF223FFAA514" FriendlyName="RemSupp" FilePath="*\RemSupp_Setup_x64*.exe" />
     <Deny ID="ID_DENY_A_9F8AE8BF65278454DADB9927DCD07A22" FriendlyName="RemSupp" FilePath="*\RemSupp.exe" />
     <Deny ID="ID_DENY_A_A40FAAA56E8FB8C051573AB71EDDABF6" FriendlyName="RemSupp" FilePath="*\Uninstall RemSupp.exe" />
+    <Deny ID="ID_DENY_A_455FFC2B84824210FD31B787E5717EDB" FriendlyName="RES Automation Manager" FilePath="*\wisshell*.exe" />
+    <Deny ID="ID_DENY_A_0D1E24956001BFD81CD80145351F9445" FriendlyName="RES Automation Manager" FilePath="*\wmc.exe" />
+    <Deny ID="ID_DENY_A_61B830C1088E541D281BBF55632D70A4" FriendlyName="RES Automation Manager" FilePath="*\wmc_deployer.exe" />
+    <Deny ID="ID_DENY_A_094FC02D69223A552E3455CB5067B130" FriendlyName="RES Automation Manager" FilePath="*\wmcsvc.exe" />
     <Deny ID="ID_DENY_A_E5B699F567BEC39501668C4957D77D71" FriendlyName="RG Supervision" FilePath="*\RG_Supervision.exe" />
     <Deny ID="ID_DENY_A_0107F59ED1F37C216A751673F2D10D39" FriendlyName="RG Supervision" FilePath="*\RG-Supervision\*" />
     <Deny ID="ID_DENY_A_2FDC4A92F3823CA9299EA8FDFAD8C138" FriendlyName="RMMCRAT" FilePath="*\rmm.exe" />
     <Deny ID="ID_DENY_A_E5BB5FC886657AECEEB34E17BE4A38E0" FriendlyName="RMMmax" FilePath="*\RMMmaxAgentSetup.exe" />
     <Deny ID="ID_DENY_A_29EB7096324C98569B271863829BEB85" FriendlyName="RMMmax" FilePath="*\RMMmaxAgentService.exe" />
     <Deny ID="ID_DENY_A_2A48E32B795DD3D1954151A47C29C695" FriendlyName="Rocket Remote Desktop" FilePath="*\RocketRemoteDesktop_Setup.exe" />
+    <Deny ID="ID_DENY_A_CECE4BDD6902C3490C83635DE3466E73" FriendlyName="Rocket Remote Desktop" FilePath="*\RDConsole.exe" />
     <Deny ID="ID_DENY_A_4318546219F51268B36672FF2038167D" FriendlyName="Rodex" FilePath="*\RodexAgent.exe" />
     <Deny ID="ID_DENY_A_A5D6425D77327816BE8D2B811C3E5B7F" FriendlyName="Roster" FilePath="*\Roster\*" />
     <Deny ID="ID_DENY_A_1C5E963228E5C048836929949D9BC6AD" FriendlyName="Royal TS / Royal Server" FilePath="*\royalts.exe" />
@@ -750,6 +824,8 @@
     <Deny ID="ID_DENY_A_3278E7B1AEA23049811183D4A4DEE363" FriendlyName="Rsupport RemoteView / RemoteCall" FilePath="*\rcstartsupport.exe" />
     <Deny ID="ID_DENY_A_9CCEC4AE45B27AD32C55F26C3672DFEC" FriendlyName="Rsupport RemoteView / RemoteCall" FilePath="*\agentu.exe" />
     <Deny ID="ID_DENY_A_3149CCC7586B8F93308928F9B74ADEED" FriendlyName="Rsupport RemoteView / RemoteCall" FilePath="*\rcengmgru.exe" />
+    <Deny ID="ID_DENY_A_49A2D28188C3E3ED0D427E53B3C132EC" FriendlyName="Rsupport RemoteView / RemoteCall" FilePath="*\rcmgrsvc.exe" />
+    <Deny ID="ID_DENY_A_AF9CA4183C47EE0C2B36EA43823FE911" FriendlyName="Rsupport RemoteView / RemoteCall" FilePath="*\raautoup.exe" />
     <Deny ID="ID_DENY_A_B064653C849EF0D6DDC0D5A670A56490" FriendlyName="RuDesktop / RMS" FilePath="*\rviewer.exe" />
     <Deny ID="ID_DENY_A_1C35504DFE02D0A5C4495B5F578661D9" FriendlyName="RuDesktop / RMS" FilePath="*\RHost.exe" />
     <Deny ID="ID_DENY_A_CE87BA529E1EDCE87B17C377C8BE14B9" FriendlyName="RuDesktop / RMS" FilePath="*\rudesktop*.exe" />
@@ -769,8 +845,10 @@
     <Deny ID="ID_DENY_A_196F01E882BEFE00DD3AA74657B957CB" FriendlyName="Seetrol" FilePath="*\seetrolmyservice.exe" />
     <Deny ID="ID_DENY_A_B544B49860BFBA9D17EA818AFE55E9FC" FriendlyName="Senso" FilePath="*\SensoClient.exe" />
     <Deny ID="ID_DENY_A_1B03F09F14D69F974589E73633AD5537" FriendlyName="Senso" FilePath="*\SensoService.exe" />
+    <Deny ID="ID_DENY_A_CBE4C1071957E2F0FC9FD30EE0219A3A" FriendlyName="Senso" FilePath="*\aadg.exe" />
     <Deny ID="ID_DENY_A_6FF536AC96A4895500C24CFFEE581400" FriendlyName="Sentinel RMM Agent" FilePath="*\sentinel-agent.exe" />
     <Deny ID="ID_DENY_A_D993EC6A6F0F5CAAF517800BF0456383" FriendlyName="Server-Eye" FilePath="*\servereye*.exe" />
+    <Deny ID="ID_DENY_A_33174E2EBD242D81CBB8465DA27A036E" FriendlyName="Server-Eye" FilePath="*\ServiceProxyLocalSys.exe" />
     <Deny ID="ID_DENY_A_6D71FEF20CCA0226718D1DECC937ECE9" FriendlyName="SetMe" FilePath="*\SetMe_Client.exe" />
     <Deny ID="ID_DENY_A_93B8B5D5AC4D79B26A3C5E7188906060" FriendlyName="SetMe" FilePath="*\tinUnattendedModule.exe" />
     <Deny ID="ID_DENY_A_11A864D85DEEF4F4EF5A15604CAF37E1" FriendlyName="SetMe" FilePath="*\tinClientDesktopApplication.exe" />
@@ -783,12 +861,21 @@
     <Deny ID="ID_DENY_A_A846AE019BCC8E4CC1DEE0C9482BA552" FriendlyName="SimpleHelp" FilePath="*\simpleservice.exe" />
     <Deny ID="ID_DENY_A_A9A841868FCFF439C0F01591BE62196E" FriendlyName="SimpleHelp" FilePath="*\simplegatewayservice.exe" />
     <Deny ID="ID_DENY_A_C7E358693E2661841B2C413C1E6F86F2" FriendlyName="SimpleHelp" FilePath="*\JWrapper-Remote Access\*" />
+    <Deny ID="ID_DENY_A_D12057372D7355E9C71B1272167968FE" FriendlyName="SimpleHelp" FilePath="*\windowslauncher.exe" />
+    <Deny ID="ID_DENY_A_F7F2DDAD888B45E8A6DE5C40EB97D2AB" FriendlyName="SimpleHelp" FilePath="*\spsrv.exe" />
+    <Deny ID="ID_DENY_A_13DF0EC3694B5FF4DC195988C61501FF" FriendlyName="SimpleHelp" FilePath="*\vhost.exe" />
     <Deny ID="ID_DENY_A_145EAD440E6710ED4C65CB89AAC00FB3" FriendlyName="Site24x7" FilePath="*\site24x7\winagent\*" />
     <Deny ID="ID_DENY_A_8DBCED5565AAA7CC2ED27717744D8012" FriendlyName="Site24x7" FilePath="*\winagent.exe" />
     <Deny ID="ID_DENY_A_0587F6C589F69E5F37AFD6A2A88171D4" FriendlyName="Site24x7" FilePath="*\Site24x7PluginAgent.exe" />
     <Deny ID="ID_DENY_A_612540D342D462158ED032890557C67C" FriendlyName="Site24x7" FilePath="*\Site24x7WindowsAgentTrayIcon.exe" />
+    <Deny ID="ID_DENY_A_DE8F4A81985BAC776B9E51AE63F5A099" FriendlyName="Site24x7" FilePath="*\MonitoringAgent.exe" />
     <Deny ID="ID_DENY_A_3AA2435024350F39704752F5E94CA22D" FriendlyName="SmartFTP" FilePath="*\SmartFTP Client\*" />
     <Deny ID="ID_DENY_A_7D909E423FA74A4DAF0AD7401D024319" FriendlyName="SmartFTP" FilePath="*\smartftp.exe" />
+    <Deny ID="ID_DENY_A_C8A57F2EED77494D10B4D6520E048C88" FriendlyName="SmarTTY" FilePath="*\SmarTTY.exe" />
+    <Deny ID="ID_DENY_A_83B7F450DE4E5BDA000A5522D40E35BD" FriendlyName="Solar-PuTTY" FilePath="*\Solar-PuTTY.exe" />
+    <Deny ID="ID_DENY_A_B20DCBFD39C38FE4F4DEAB4B328E0A26" FriendlyName="Sophos-Remote Management System" FilePath="*\clientmrinit.exe" />
+    <Deny ID="ID_DENY_A_6872425F433A2C3CB54EDD48ADC1E161" FriendlyName="Sophos-Remote Management System" FilePath="*\mgntsvc.exe" />
+    <Deny ID="ID_DENY_A_7E7EF48AB9A7111FB7E19EAB493E05D2" FriendlyName="Sophos-Remote Management System" FilePath="*\routernt.exe" />
     <Deny ID="ID_DENY_A_2A90A3FB6978D755D72CC3EFBF7DD22A" FriendlyName="Sorillus" FilePath="*\Sorillus Launcher.exe" />
     <Deny ID="ID_DENY_A_F6A3D557459A8467F783A24F9923140A" FriendlyName="Sorillus" FilePath="*\Sorillus-Launcher*.exe" />
     <Deny ID="ID_DENY_A_250342A684D5FC899B42243802D78312" FriendlyName="Splashtop" FilePath="*\splashtop\splashtop remote\*" />
@@ -801,6 +888,8 @@
     <Deny ID="ID_DENY_A_A78DA8BD889717C948770D147E93CA4D" FriendlyName="Splashtop" FilePath="*\Splashtop\*" />
     <Deny ID="ID_DENY_A_39819B57C064F0C090154D845F215659" FriendlyName="Splashtop" FilePath="*\SRUtility.exe" />
     <Deny ID="ID_DENY_A_1CC0404C1CC3228242F54A664DC29FFB" FriendlyName="Splashtop" FilePath="*\SRFeature.exe" />
+    <Deny ID="ID_DENY_A_707211A5F71ACB75678560A3A0AEA211" FriendlyName="Splashtop" FilePath="*\strwinclt.exe" />
+    <Deny ID="ID_DENY_A_9179DA0C6946D0D6C64FE01577FF1704" FriendlyName="SpyAnywhere" FilePath="*\sysdiag.exe" />
     <Deny ID="ID_DENY_A_9E3CA5709906D371D79ACBDB2F199E95" FriendlyName="StifleR (2Pint Software)" FilePath="*\StifleR.ClientApp.exe" />
     <Deny ID="ID_DENY_A_3B6F0C2AE6CCEC32499529BD987AFF50" FriendlyName="StifleR (2Pint Software)" FilePath="*\TwoPint.ConfigEditor.Wpf.exe" />
     <Deny ID="ID_DENY_A_243EAAFFC229D256EDA2E71952A7E02A" FriendlyName="Sunlogin / Oray" FilePath="*\OrayRemoteService.exe" />
@@ -809,6 +898,7 @@
     <Deny ID="ID_DENY_A_0796EDD32F3CAEB183FC77A7391D5221" FriendlyName="SuperOps" FilePath="*\superopsticket.exe" />
     <Deny ID="ID_DENY_A_FC64C277F4D8C4091756114DA119A212" FriendlyName="SuperOps" FilePath="*\superops.exe" />
     <Deny ID="ID_DENY_A_D182C8B5EACEBCCFAC00082E5C899F63" FriendlyName="SuperOps" FilePath="*\SSUAgent.exe" />
+    <Deny ID="ID_DENY_A_6089E6498D175587F2C7258819D47E7B" FriendlyName="SuperPuTTY" FilePath="*\superputty.exe" />
     <Deny ID="ID_DENY_A_50103D5A7CD09A193CEF32240A7C4980" FriendlyName="Supremo" FilePath="*\supremo\*" />
     <Deny ID="ID_DENY_A_14A2DBDAA9E3BAC4B0E826EF136ED214" FriendlyName="Supremo" FilePath="*\supremoservice.exe" />
     <Deny ID="ID_DENY_A_6B47230366FD969959E7E232DE23F35D" FriendlyName="Supremo" FilePath="*\supremosystem.exe" />
@@ -822,12 +912,15 @@
     <Deny ID="ID_DENY_A_A74B0B66A7AE8AF2F28D3EE0BF582A1F" FriendlyName="Syncro" FilePath="*\Syncro.App.Runner.exe" />
     <Deny ID="ID_DENY_A_6F1F2CC3B7578F565CBEE1EEBC2F7378" FriendlyName="Syncro" FilePath="*\Syncro.Installer.exe" />
     <Deny ID="ID_DENY_A_D77EDCB8C3768647B763D67ABA115506" FriendlyName="Syncro" FilePath="*\SyncroLive.Service.exe" />
+    <Deny ID="ID_DENY_A_02C559933EA1E26BBF1E4855E72A12EF" FriendlyName="Syncthing" FilePath="*\Syncthing.exe" />
     <Deny ID="ID_DENY_A_C3BBD091B1523F4DB9555E75101CDFFC" FriendlyName="SysAid" FilePath="*\SysAidServer\*" />
     <Deny ID="ID_DENY_A_F908938739F0B39BAB84B129184BE82F" FriendlyName="SysAid" FilePath="*\SysAid\*" />
+    <Deny ID="ID_DENY_A_3CB641EE0F475B3CB7E3B5C192A80A62" FriendlyName="SysAid" FilePath="*\IliAS.exe" />
     <Deny ID="ID_DENY_A_00984B1F0C6326A63E7BC813076125E3" FriendlyName="Tactical RMM" FilePath="*\tacticalagent\*" />
     <Deny ID="ID_DENY_A_1EB9C910FABA76DF3F40F48780E45199" FriendlyName="Tactical RMM" FilePath="*\tacticalrmm.exe" />
     <Deny ID="ID_DENY_A_9DC0841B9A1805A3E1C516C6A1B2EAF4" FriendlyName="Tailscale" FilePath="*\tailscale-ipn.exe" />
     <Deny ID="ID_DENY_A_7E40BAED66067ECA470E7B39EC66039D" FriendlyName="Tailscale" FilePath="*\tailscaled.exe" />
+    <Deny ID="ID_DENY_A_3D4962B98ECB6E312972B8E995D5B5C4" FriendlyName="Tailscale" FilePath="*\tailscale-*.exe" />
     <Deny ID="ID_DENY_A_5E132D8DF4D9A80F0D97921C85C1DDB3" FriendlyName="Tanium" FilePath="*\TaniumCX.exe" />
     <Deny ID="ID_DENY_A_990971EEAD8B4A653D1C9A7005101337" FriendlyName="Tanium" FilePath="*\TaniumExecWrapper.exe" />
     <Deny ID="ID_DENY_A_061B762DB030C8C43A87E89A0C777459" FriendlyName="Tanium" FilePath="*\TPowerShell.exe" />
@@ -842,8 +935,10 @@
     <Deny ID="ID_DENY_A_D1859FDBB4C4B20E35648A940597E131" FriendlyName="TeamViewer" FilePath="*\teamviewer.exe" />
     <Deny ID="ID_DENY_A_3B79E23876881E8E703657C02E3CD322" FriendlyName="TeamViewer" FilePath="*\tv_w64.exe" />
     <Deny ID="ID_DENY_A_4B5D0FA10885A41B12DF43F9FC207EDD" FriendlyName="TeleDesktop" FilePath="*\ptdsk*.exe" />
+    <Deny ID="ID_DENY_A_C98F80FA85184937747B75D699FB1CA0" FriendlyName="TeleDesktop" FilePath="*\pstlaunch.exe" />
     <Deny ID="ID_DENY_A_200C275F9D3F8D6130260B143656B628" FriendlyName="Teleport Connect" FilePath="*\Teleport Connect.exe" />
     <Deny ID="ID_DENY_A_5A940F575A95381E26B5A2B9FBFF4CBC" FriendlyName="Teleport Connect" FilePath="*\tsh.exe" />
+    <Deny ID="ID_DENY_A_41C59EFC8C05A283ACD107E3D33BC506" FriendlyName="Teleport Connect" FilePath="*\Teleport Connect Setup-*.exe" />
     <Deny ID="ID_DENY_A_20504C91D4D4AB630F814F5342F0C1E3" FriendlyName="Tencent QQ" FilePath="*\QQProtect.exe" />
     <Deny ID="ID_DENY_A_134D20582785527950AA5DD6C7E93C50" FriendlyName="Tencent QQ" FilePath="*\Tencent\QQ\qq.exe" />
     <Deny ID="ID_DENY_A_38F53C0990DB95B98E8CA747DBE75441" FriendlyName="Tencent QQ" FilePath="*\Tencent\QQIntl\Bin\qq.exe" />
@@ -876,6 +971,7 @@
     <Deny ID="ID_DENY_A_E497D6E84BABA7EFBE63ACFDD7F75DE8" FriendlyName="TSIRC executable (unconfirmed tool)" FilePath="*\tsircusr.exe" />
     <Deny ID="ID_DENY_A_42E00192D096A09D6042BF664120139A" FriendlyName="TurboMeeting" FilePath="*\turbomeeting.exe" />
     <Deny ID="ID_DENY_A_093CFF074CAC8E36FDD0EDD708DA481B" FriendlyName="TurboMeeting" FilePath="*\turbomeetingstarter.exe" />
+    <Deny ID="ID_DENY_A_D0FAEAD3715A820C284A9D6F3F1DFBA6" FriendlyName="TurboMeeting" FilePath="*\pcstarter.exe" />
     <Deny ID="ID_DENY_A_E55087806999FAEBAB4ACDB47411E92C" FriendlyName="UltraViewer" FilePath="*\ultraviewer\*" />
     <Deny ID="ID_DENY_A_91D3E42B53FC9667B8910B700335689B" FriendlyName="UltraViewer" FilePath="*\UltraViewer_Desktop.exe" />
     <Deny ID="ID_DENY_A_66A653008E9CFDAF2187C79CA6051436" FriendlyName="UltraViewer" FilePath="*\UltraViewer_Service.exe" />
@@ -904,10 +1000,16 @@
     <Deny ID="ID_DENY_A_AC9C38D158CB7A5606EA1452ED0FC3EC" FriendlyName="Vector / LANutil" FilePath="*\MqMailIntegration.exe" />
     <Deny ID="ID_DENY_A_13954E56059A2A61BA47E0417B53E76D" FriendlyName="Vector / LANutil" FilePath="*\Vector\Asset Management Client\*" />
     <Deny ID="ID_DENY_A_30E9A0366B48ED2B113E45D0EDF28172" FriendlyName="Vector / LANutil" FilePath="*\Vector Networks Limited\LANutil32 Suite\*" />
+    <Deny ID="ID_DENY_A_688BC44DEF51AF59B4502D61C286B621" FriendlyName="Veyon" FilePath="*\veyon-wcli.exe" />
+    <Deny ID="ID_DENY_A_1485F2DBE49EDC3EB9C413DF8ADF62EF" FriendlyName="Veyon" FilePath="*\veyon-worker.exe" />
+    <Deny ID="ID_DENY_A_952928A64FFF199C2795836A42AD46E2" FriendlyName="Veyon" FilePath="*\veyon-server.exe" />
+    <Deny ID="ID_DENY_A_750FAF69157EF157CAD928A1EAF3E4DF" FriendlyName="Veyon" FilePath="*\veyon-service.exe" />
+    <Deny ID="ID_DENY_A_0AB35CFC82C8EAF509204E96D20894F7" FriendlyName="Veyon" FilePath="*\veyon-master.exe" />
     <Deny ID="ID_DENY_A_D5A6B486C2ED69AE7A988F69CDCB9397" FriendlyName="Vicarius Topia" FilePath="*\topiad.exe" />
     <Deny ID="ID_DENY_A_C6E17F4EFA01CD42987F03EDC73C8D34" FriendlyName="Vicarius Topia" FilePath="*\Vicarius\Topia\*" />
     <Deny ID="ID_DENY_A_167E52A8655CAC034F7C56830C061137" FriendlyName="VS Code Remote Tunnels" FilePath="*\code-insiders.exe" />
     <Deny ID="ID_DENY_A_C38100038CAFF104BED721CCEFF85B77" FriendlyName="Webex PCNow" FilePath="*\webexpcnow.exe" />
+    <Deny ID="ID_DENY_A_E86D18BE03F45B26AC7CD45C17FD6242" FriendlyName="WebRDP" FilePath="*\webrdp.exe" />
     <Deny ID="ID_DENY_A_6E831B123F03CD1D3AEE35ECB0AFB721" FriendlyName="Weezo" FilePath="*\weezohttpd.exe" />
     <Deny ID="ID_DENY_A_E3DBD4D71A42E26147DFACA2B28A7379" FriendlyName="Weezo" FilePath="*\weezo.exe" />
     <Deny ID="ID_DENY_A_F410AFF1004C5AA0657F95EAFCC2075D" FriendlyName="Weezo" FilePath="*\weezo setup*.exe" />
@@ -916,6 +1018,7 @@
     <Deny ID="ID_DENY_A_A1A2E7C226E24F9FB29C58138C99E9D9" FriendlyName="Weezo" FilePath="*\wemonc.exe" />
     <Deny ID="ID_DENY_A_A3F8E810A910F30671403C15DCCC22B1" FriendlyName="Weezo" FilePath="*\weInstSvc.exe" />
     <Deny ID="ID_DENY_A_161F109D578A80C1E004C343CC4B24D0" FriendlyName="Weezo" FilePath="*\weClipboardListener.exe" />
+    <Deny ID="ID_DENY_A_6F869425D065C68E769EC5AC7B6F2349" FriendlyName="WinSCP" FilePath="*\WinSCP.exe" />
     <Deny ID="ID_DENY_A_F79AF72C218BDD17DF96E666BB79C7A9" FriendlyName="Workspace ONE Assist (Omnissa / VMware)" FilePath="*\Workspace ONE Assist\*" />
     <Deny ID="ID_DENY_A_C6BB922640155210118405BF69D32E05" FriendlyName="Workspace ONE Assist (Omnissa / VMware)" FilePath="*\WorkspaceONE.Assist.Agent.exe" />
     <Deny ID="ID_DENY_A_BADA825EE08F0AA9394A6542CB3BCA96" FriendlyName="XCmd" FilePath="*\xcmd.exe" />
@@ -927,6 +1030,7 @@
     <Deny ID="ID_DENY_A_5A3E1C1D039193A44DD5007DD4E6D261" FriendlyName="Xpra" FilePath="*\Xpra-Launcher.exe" />
     <Deny ID="ID_DENY_A_3B6F800C32BD8E1D39C9CC91E5147B99" FriendlyName="Xpra" FilePath="*\Xpra-x86_64_Setup.exe" />
     <Deny ID="ID_DENY_A_149F2A4CF8658FCDEC251BE7AD43E536" FriendlyName="Xpra" FilePath="*\xpra.exe" />
+    <Deny ID="ID_DENY_A_9C62D2A324C57507DBE05448C22F5115" FriendlyName="Yandex.Disk" FilePath="*\YandexDisk2.exe" />
     <Deny ID="ID_DENY_A_CE04C9701D58B44ED5D2E50921474EC0" FriendlyName="Zecurit" FilePath="*\ZecuritAgentService.exe" />
     <Deny ID="ID_DENY_A_0BD5F6A624D54F283B4F1E0F23B79D32" FriendlyName="Zecurit" FilePath="*\ZecuritAgentRegister.exe" />
     <Deny ID="ID_DENY_A_AF83C428472A44518FE0C2C3820214BD" FriendlyName="Zecurit" FilePath="*\ZecuritAgentTray.exe" />
@@ -942,6 +1046,7 @@
     <Deny ID="ID_DENY_A_BA0FE92A90EC6F9D14BB028A29E15E47" FriendlyName="Zecurit" FilePath="*\zecurit_windows_agent.exe" />
     <Deny ID="ID_DENY_A_6B569A889BCD35CCB39944DA1A4F9A27" FriendlyName="Zero RMM" FilePath="*\zero-powershell.exe" />
     <Deny ID="ID_DENY_A_7E041B1C0730A4A788DE3E5329A98095" FriendlyName="ZeroTier" FilePath="*\zerotier*.exe" />
+    <Deny ID="ID_DENY_A_75F5FB1F3AF24DD99C1C0B1C8305749C" FriendlyName="ZOC" FilePath="*\zoc.exe" />
     <Deny ID="ID_DENY_A_3260DCADF95C991D9DDF335003A56973" FriendlyName="Zoho Assist / Meeting" FilePath="*\zoho-assist-desktop\*" />
     <Deny ID="ID_DENY_A_707D3A4A8FADEA8E261358998425ACC8" FriendlyName="Zoho Assist / Meeting" FilePath="*\za_connect.exe" />
     <Deny ID="ID_DENY_A_AAAFB42303AA88C6156D70EBAFF830FF" FriendlyName="Zoho Assist / Meeting" FilePath="*\Zohours.exe" />
@@ -1007,6 +1112,8 @@
           <FileRuleRef RuleID="ID_DENY_A_B6D2FD4F1BBB72D4428E7F00FA1982FC" />
           <FileRuleRef RuleID="ID_DENY_A_69A3CE6C1579806251F45D85AA5C34BE" />
           <FileRuleRef RuleID="ID_DENY_A_05582B2949745EADC4EB37B998C7CFB1" />
+          <FileRuleRef RuleID="ID_DENY_A_68D7DD91C36FB8B30833B95C1E665569" />
+          <FileRuleRef RuleID="ID_DENY_A_6F67EC2E46E4C5E893700417D364F245" />
           <FileRuleRef RuleID="ID_DENY_A_9A9793AF0E81EF47A4E91A7367D67AA6" />
           <FileRuleRef RuleID="ID_DENY_A_0C7AF6DB48C6330EBFCD72C16E352E0D" />
           <FileRuleRef RuleID="ID_DENY_A_87830032B146E4C9C0BBEBC0EECCF1B6" />
@@ -1103,13 +1210,17 @@
           <FileRuleRef RuleID="ID_DENY_A_B8A6E3912344385B19504920D59C7C11" />
           <FileRuleRef RuleID="ID_DENY_A_A23BDF893D213009239B00FF7CD48C2C" />
           <FileRuleRef RuleID="ID_DENY_A_ABABF9C5B5F58573B6D99C3E3541E84B" />
+          <FileRuleRef RuleID="ID_DENY_A_A46982D17FE6B88241FF8A482D12045B" />
           <FileRuleRef RuleID="ID_DENY_A_A1C6478D639FAA41B04BB3C580AE7C8E" />
           <FileRuleRef RuleID="ID_DENY_A_92965DEE1F8173F17D64CC3CC9987DF8" />
           <FileRuleRef RuleID="ID_DENY_A_BAF96C464C2F9A382C5914D3EEE9E917" />
+          <FileRuleRef RuleID="ID_DENY_A_49EE18D19D6EEFEDC71BF8D899DF5DBF" />
           <FileRuleRef RuleID="ID_DENY_A_B2F2E597D6A5443AA25A3369CDB9536D" />
           <FileRuleRef RuleID="ID_DENY_A_52E80D6F5C3BDF340BC331911B810EB2" />
+          <FileRuleRef RuleID="ID_DENY_A_41251C1EBE83C94D9570D2FC3171F842" />
           <FileRuleRef RuleID="ID_DENY_A_9E5E567DCF1DDC794DBDFD9051293FB4" />
           <FileRuleRef RuleID="ID_DENY_A_EA89DF478D60D0A9053575EDBF21F2E0" />
+          <FileRuleRef RuleID="ID_DENY_A_2DA138AF74E48D647B0F47CF6F2E8C97" />
           <FileRuleRef RuleID="ID_DENY_A_219B772F41DC643A7302B2419472C5BA" />
           <FileRuleRef RuleID="ID_DENY_A_716B01B913E2CF451CA90211FE547DE7" />
           <FileRuleRef RuleID="ID_DENY_A_14DA6AA99B6B5539147EC432E19CAE0C" />
@@ -1122,10 +1233,13 @@
           <FileRuleRef RuleID="ID_DENY_A_71AEAAFF3007D0622AE9CE7E6879C03F" />
           <FileRuleRef RuleID="ID_DENY_A_861E74F0683537A255C12576E4846A6A" />
           <FileRuleRef RuleID="ID_DENY_A_E515DFE89D80291209D560869CDD87D9" />
+          <FileRuleRef RuleID="ID_DENY_A_A43F103ED0CF89AB53E6AF0A216C03E7" />
+          <FileRuleRef RuleID="ID_DENY_A_8B31363273ED6AFDA308B0057DEF48DA" />
           <FileRuleRef RuleID="ID_DENY_A_80891AF83B6709A42EB57D3D3561EF7A" />
           <FileRuleRef RuleID="ID_DENY_A_1B888C30FE9473FA49A20B5737BE7B62" />
           <FileRuleRef RuleID="ID_DENY_A_D093C733E9369B3B894F5A17E2FA6369" />
           <FileRuleRef RuleID="ID_DENY_A_47607A23EE7E4D11FD3C6E1AC82E56A4" />
+          <FileRuleRef RuleID="ID_DENY_A_19248AD415C03F7D59583ABD046E0043" />
           <FileRuleRef RuleID="ID_DENY_A_0F14B6E8A3BEB5BFBA5E5213BA0296C0" />
           <FileRuleRef RuleID="ID_DENY_A_62FD5DC5361B849A262E95CC33E4DCD4" />
           <FileRuleRef RuleID="ID_DENY_A_2A2225C7252259C8DCF5C6EA69B73F03" />
@@ -1136,6 +1250,7 @@
           <FileRuleRef RuleID="ID_DENY_A_F0D7D39703E9719C4F42663D3A1F2BCA" />
           <FileRuleRef RuleID="ID_DENY_A_4276D49970176F597D503B664E29F39C" />
           <FileRuleRef RuleID="ID_DENY_A_A5155721F6E6E89756C9496D9DDB678B" />
+          <FileRuleRef RuleID="ID_DENY_A_4380234D8B6CF999579E5AFDD0073550" />
           <FileRuleRef RuleID="ID_DENY_A_6B932753E0C4BA4CD913F9A0B603F091" />
           <FileRuleRef RuleID="ID_DENY_A_FB7D5CE9906C9E2E951BF727EE03EFFD" />
           <FileRuleRef RuleID="ID_DENY_A_157501D5542AD88D594077E8B30BA4C1" />
@@ -1148,7 +1263,9 @@
           <FileRuleRef RuleID="ID_DENY_A_63DC72350823F2F7326F37D4B746E31C" />
           <FileRuleRef RuleID="ID_DENY_A_472880497EFABBC4C0F0DAB845FFBE6B" />
           <FileRuleRef RuleID="ID_DENY_A_3AF2B7D6A6C09433027E19B981060D9B" />
+          <FileRuleRef RuleID="ID_DENY_A_41DAD85EBC92446EBDB786D58CE20F4F" />
           <FileRuleRef RuleID="ID_DENY_A_8298DEA104883115DE9AD1D302C7962D" />
+          <FileRuleRef RuleID="ID_DENY_A_D867617F34A5A9992EB79166CB097D2A" />
           <FileRuleRef RuleID="ID_DENY_A_DCB33AE7E2D424D270640EA9D0D68D74" />
           <FileRuleRef RuleID="ID_DENY_A_3461942CFD2B78A059C96B1FE9CDAA7A" />
           <FileRuleRef RuleID="ID_DENY_A_9CA0FFF30CD06AE901B89CC89072C70E" />
@@ -1156,14 +1273,31 @@
           <FileRuleRef RuleID="ID_DENY_A_807636C5325EC44390953D43ED60DA6B" />
           <FileRuleRef RuleID="ID_DENY_A_196DF470CA8E384A030E43C77BBB7F13" />
           <FileRuleRef RuleID="ID_DENY_A_E9CE14FE59318137907A6533E3A11DAA" />
+          <FileRuleRef RuleID="ID_DENY_A_66B0ABB16620B256EE7E5C1A6FAA1FB8" />
+          <FileRuleRef RuleID="ID_DENY_A_A930A71808DE6AC57C2F22B1BB671EF7" />
+          <FileRuleRef RuleID="ID_DENY_A_9B866377B5C6ED8EB24B17D4052BDC08" />
+          <FileRuleRef RuleID="ID_DENY_A_C48B1A769E8A1FADEDA3D33536A4A819" />
           <FileRuleRef RuleID="ID_DENY_A_060DC1F553E16CD3B6CED102FEE5942A" />
           <FileRuleRef RuleID="ID_DENY_A_962B22A6839F8637100C26927A27F31C" />
           <FileRuleRef RuleID="ID_DENY_A_E91B55F10868A77CA195167B87810027" />
           <FileRuleRef RuleID="ID_DENY_A_6C09A9D443BB7DB016A6742234570942" />
+          <FileRuleRef RuleID="ID_DENY_A_D137F7D916A9BB305C41D7BD31CB9E62" />
+          <FileRuleRef RuleID="ID_DENY_A_A4D8E6D4FB3F414E7B4C3334CE5155B9" />
+          <FileRuleRef RuleID="ID_DENY_A_4AD0499CC70FE001915B02CFC2847E08" />
+          <FileRuleRef RuleID="ID_DENY_A_F6ABE97D88D44CEB090B66F270C5E27C" />
+          <FileRuleRef RuleID="ID_DENY_A_00156717F6A36428206EF1C7206AAEC0" />
+          <FileRuleRef RuleID="ID_DENY_A_6B8AD5C998AFADABC8C87F52A1E2E30B" />
+          <FileRuleRef RuleID="ID_DENY_A_1BA11C348BA264D01266A45A87846CCF" />
+          <FileRuleRef RuleID="ID_DENY_A_4681C3C8045D460D850E3BCC8A108944" />
+          <FileRuleRef RuleID="ID_DENY_A_BDA7865ED7A0FD7A56A30843206DE948" />
           <FileRuleRef RuleID="ID_DENY_A_4BDEE2485CDEE706EF277C3FF595E4F7" />
           <FileRuleRef RuleID="ID_DENY_A_A58BEE22EE64D6CD2C92391578CE7976" />
           <FileRuleRef RuleID="ID_DENY_A_F006447E8A908E71663444993FADC89A" />
           <FileRuleRef RuleID="ID_DENY_A_185029A6E381CDBE64FD75FD23A016EE" />
+          <FileRuleRef RuleID="ID_DENY_A_48893CD927106C8E10DC25152BFD2C08" />
+          <FileRuleRef RuleID="ID_DENY_A_04F614AF7361819C08F6D827AA3974EC" />
+          <FileRuleRef RuleID="ID_DENY_A_2A13360741FFECE72176CD654BEE62EE" />
+          <FileRuleRef RuleID="ID_DENY_A_D056E78D6AE9FF7B39D852F4A64E8CEC" />
           <FileRuleRef RuleID="ID_DENY_A_3A55D1F6EB5BBFFAD12D61868BFB9184" />
           <FileRuleRef RuleID="ID_DENY_A_6E57EA78A8D96AD61F1392193DD57181" />
           <FileRuleRef RuleID="ID_DENY_A_AE9600EF182AFD42C503EB4CA74AC467" />
@@ -1257,6 +1391,7 @@
           <FileRuleRef RuleID="ID_DENY_A_7BDAB03638869E000731E57A59CDEDF3" />
           <FileRuleRef RuleID="ID_DENY_A_8A75006C9AD5561550CC3C8732ED6261" />
           <FileRuleRef RuleID="ID_DENY_A_01A6CA144080A4813D21DB4DE14B40CF" />
+          <FileRuleRef RuleID="ID_DENY_A_F96C3091B17DE13AA191AAE71B7FF1CE" />
           <FileRuleRef RuleID="ID_DENY_A_E085846A8A044DC58A80FA9A21AED6FF" />
           <FileRuleRef RuleID="ID_DENY_A_98775DBACBC0F39A5271D9D434F91D3A" />
           <FileRuleRef RuleID="ID_DENY_A_A25167EA32B334A025BE38ACF1DD7B3B" />
@@ -1295,6 +1430,7 @@
           <FileRuleRef RuleID="ID_DENY_A_28C6A00B4FCC95FE418532C573EAA1DA" />
           <FileRuleRef RuleID="ID_DENY_A_B820819034E7DF8109D4CC7333F8F090" />
           <FileRuleRef RuleID="ID_DENY_A_375E9C5B45682374710FC8F417C64B76" />
+          <FileRuleRef RuleID="ID_DENY_A_D8982478D8A1AE6AC19F68C1A4919BB9" />
           <FileRuleRef RuleID="ID_DENY_A_109432A1259369479C250BBDCB187DB4" />
           <FileRuleRef RuleID="ID_DENY_A_36FB6C318A662AB783A9EBDF7853A45B" />
           <FileRuleRef RuleID="ID_DENY_A_55DAE57405B072DE31E5D30514FEEEB5" />
@@ -1305,9 +1441,14 @@
           <FileRuleRef RuleID="ID_DENY_A_0482FEF1A9A71DE995132EC9DD5F2C37" />
           <FileRuleRef RuleID="ID_DENY_A_E90B8A9ED43ACD550D2DBA9CDF026D06" />
           <FileRuleRef RuleID="ID_DENY_A_48E4DCE491470013FB9FD5DC9DD87930" />
+          <FileRuleRef RuleID="ID_DENY_A_ED2625CFA7133DE04E4206ACD6C6AF05" />
+          <FileRuleRef RuleID="ID_DENY_A_ECC98C9E85C7B0ABDB5CF9875DF6E6E0" />
           <FileRuleRef RuleID="ID_DENY_A_AAE89FE750FAD6517418AA6AF6B909A2" />
           <FileRuleRef RuleID="ID_DENY_A_4216E41090AD196E63D8C38561CAFF5B" />
           <FileRuleRef RuleID="ID_DENY_A_3680375FD66FB94B929E35A4AB6C5598" />
+          <FileRuleRef RuleID="ID_DENY_A_AAD99183AD23CCA06305D51B1249A01B" />
+          <FileRuleRef RuleID="ID_DENY_A_7FC1062AC2623DADC5BBC5CDCB375F2D" />
+          <FileRuleRef RuleID="ID_DENY_A_C74550C50D323123CE97F0007ECA1B7B" />
           <FileRuleRef RuleID="ID_DENY_A_5A6A8B26AF8DD80161E53222052D8E0D" />
           <FileRuleRef RuleID="ID_DENY_A_69F90A058825F7940AD3A008E0B57E90" />
           <FileRuleRef RuleID="ID_DENY_A_18574ED70D395815D022EAE425421D65" />
@@ -1336,6 +1477,8 @@
           <FileRuleRef RuleID="ID_DENY_A_E3E6F24ED6EF5E8EBE00D9FC8068A047" />
           <FileRuleRef RuleID="ID_DENY_A_22FB71DCE3426CAC0A29361C61365476" />
           <FileRuleRef RuleID="ID_DENY_A_912EE76FF165AFDA06042966B5FC004A" />
+          <FileRuleRef RuleID="ID_DENY_A_39716B83DD143C89CE5ADE82A155B77A" />
+          <FileRuleRef RuleID="ID_DENY_A_6B6077396B31C1E2B03477042857FA05" />
           <FileRuleRef RuleID="ID_DENY_A_5FF2119F4AC3EAB58EC23AEF66B79334" />
           <FileRuleRef RuleID="ID_DENY_A_A7B962EE1EC5CEA571616C31D3AA142F" />
           <FileRuleRef RuleID="ID_DENY_A_B097BC891069512E4A0FDC2F27FDBCDE" />
@@ -1343,6 +1486,9 @@
           <FileRuleRef RuleID="ID_DENY_A_1DBF8DCB35E389EAC6146EC5F8EF651E" />
           <FileRuleRef RuleID="ID_DENY_A_3098490EA35158894DDA20BFB3534017" />
           <FileRuleRef RuleID="ID_DENY_A_57F048715C3D13504FB33451376257C4" />
+          <FileRuleRef RuleID="ID_DENY_A_6D99EF2D77D00532C191870904297655" />
+          <FileRuleRef RuleID="ID_DENY_A_3AB83BBA4F653C7F891F109C4B3DF0D9" />
+          <FileRuleRef RuleID="ID_DENY_A_9C0803A965F7333459F3363A01B2ED6D" />
           <FileRuleRef RuleID="ID_DENY_A_AF091F3136B724EF3F7FD4BB0CF1415C" />
           <FileRuleRef RuleID="ID_DENY_A_12D22DBA12E2FDFA6BB3E6CD48D91D5B" />
           <FileRuleRef RuleID="ID_DENY_A_D1136AA892FD3D96333096BEFA1DB20A" />
@@ -1370,6 +1516,7 @@
           <FileRuleRef RuleID="ID_DENY_A_C85E3BB3D9DD25E1B2F8655BD88007BE" />
           <FileRuleRef RuleID="ID_DENY_A_6C3D5B9DBD8B7AADA3355CAC2391E1E6" />
           <FileRuleRef RuleID="ID_DENY_A_4A41414DA4403B291657B7A5A2E08E26" />
+          <FileRuleRef RuleID="ID_DENY_A_01BF3866A5694E9DD3D80A376FBBC024" />
           <FileRuleRef RuleID="ID_DENY_A_10A75C9115529316AE2870D4B6FDFC7E" />
           <FileRuleRef RuleID="ID_DENY_A_7FC69970D611817E9425B934E28D2412" />
           <FileRuleRef RuleID="ID_DENY_A_96A2566A184D431C1CC1A658337E69DC" />
@@ -1423,6 +1570,9 @@
           <FileRuleRef RuleID="ID_DENY_A_9268163E4BF4EE091B84027CA6E2172D" />
           <FileRuleRef RuleID="ID_DENY_A_59A2573EEECF539537CBCA37D50A30DF" />
           <FileRuleRef RuleID="ID_DENY_A_67DC65CDED93E8C765D6D61672032EFA" />
+          <FileRuleRef RuleID="ID_DENY_A_738B5592BEE4E576F8EA73B75C7609EC" />
+          <FileRuleRef RuleID="ID_DENY_A_DC9A3EDEFF53F16D9EF032570F5FB244" />
+          <FileRuleRef RuleID="ID_DENY_A_1DE4D6E8512BE91B021224FA2423A62D" />
           <FileRuleRef RuleID="ID_DENY_A_9251B4E3451A3B1731E989A8BAC56A9D" />
           <FileRuleRef RuleID="ID_DENY_A_FEE548EAE5B9BCFED14AEB798FBCA127" />
           <FileRuleRef RuleID="ID_DENY_A_BD51D960214E0500515434531BCB049D" />
@@ -1482,9 +1632,19 @@
           <FileRuleRef RuleID="ID_DENY_A_4F33F95A5702CCF44A64954A06D72047" />
           <FileRuleRef RuleID="ID_DENY_A_7E2717C681E64CD20E3C069F7948B2DF" />
           <FileRuleRef RuleID="ID_DENY_A_19615A79A5AB4A836F7B5ED487C75581" />
+          <FileRuleRef RuleID="ID_DENY_A_1A60B9134738660C57D8B0885A0ACE57" />
+          <FileRuleRef RuleID="ID_DENY_A_A94CBEB88695538EEB11CC6965F86E6D" />
+          <FileRuleRef RuleID="ID_DENY_A_5EC2FCE3E98CA0FF57C9C67D81301DFA" />
           <FileRuleRef RuleID="ID_DENY_A_EF9DF1D62173FEA359C60895ACA8DC36" />
           <FileRuleRef RuleID="ID_DENY_A_07569DBA0DA780D627CD4DF5191CB608" />
+          <FileRuleRef RuleID="ID_DENY_A_3DE2A88FF9F1413DBBA2DD6519779A86" />
+          <FileRuleRef RuleID="ID_DENY_A_58D0A2C10C610F8C9E13E2D6A5838150" />
+          <FileRuleRef RuleID="ID_DENY_A_3745AAF74499AF1830F19BF665AC0A27" />
+          <FileRuleRef RuleID="ID_DENY_A_CC94607B92ED6C43C6ECD20654B9C9DF" />
+          <FileRuleRef RuleID="ID_DENY_A_3D276CACB84B037761AA9591B204D827" />
+          <FileRuleRef RuleID="ID_DENY_A_7E06EB23BC89BF53BD4EFF601A459C14" />
           <FileRuleRef RuleID="ID_DENY_A_C315A83B3E7AC68D6259F647C344C645" />
+          <FileRuleRef RuleID="ID_DENY_A_992F79E21F4011324417CB0F666AC889" />
           <FileRuleRef RuleID="ID_DENY_A_3E27F0FB1345B1FF4CF353853982C8FA" />
           <FileRuleRef RuleID="ID_DENY_A_B041E377B1EF317967F764CFB5064759" />
           <FileRuleRef RuleID="ID_DENY_A_1D426653CBEE1B33AB720DA0DADBABE0" />
@@ -1498,6 +1658,7 @@
           <FileRuleRef RuleID="ID_DENY_A_0DCA8270FABE94C0E11459A8C9C4CDA3" />
           <FileRuleRef RuleID="ID_DENY_A_B5DBB4DFB2A62DA8354A10F25079646D" />
           <FileRuleRef RuleID="ID_DENY_A_5D105666423F0CD3762A37A8245AE60B" />
+          <FileRuleRef RuleID="ID_DENY_A_86CBD6C034A62F65FC6AA04289087081" />
           <FileRuleRef RuleID="ID_DENY_A_02FE210D61D65F0CA4725B8AC8DB10D0" />
           <FileRuleRef RuleID="ID_DENY_A_6EBB9CDA589F0782B2777164E7C71A31" />
           <FileRuleRef RuleID="ID_DENY_A_8AE0666CC39A9FE208264A18DE3D94EA" />
@@ -1509,6 +1670,7 @@
           <FileRuleRef RuleID="ID_DENY_A_48BAD249C5BF30446A5D2F607E8B8236" />
           <FileRuleRef RuleID="ID_DENY_A_C3C9CC17B9E88F7978EF4D044CE4B68B" />
           <FileRuleRef RuleID="ID_DENY_A_AD4228C22B7587B463C05A089E96AE11" />
+          <FileRuleRef RuleID="ID_DENY_A_29A359435B2C3EEC21187AAAB5D31001" />
           <FileRuleRef RuleID="ID_DENY_A_0810F293E082DC0A20CAF21299D58946" />
           <FileRuleRef RuleID="ID_DENY_A_DCF6432BBEA1C8B9C5D470D4D384200B" />
           <FileRuleRef RuleID="ID_DENY_A_084535C8DF29FB760FB9591C837F3CA0" />
@@ -1518,6 +1680,7 @@
           <FileRuleRef RuleID="ID_DENY_A_E2449A6FCF9C32109D72295BF212EF64" />
           <FileRuleRef RuleID="ID_DENY_A_7A02CA1C7FB7778AB8AE6278B0F6E7E8" />
           <FileRuleRef RuleID="ID_DENY_A_0389153C76E9D75D97E84EAE00A46E9C" />
+          <FileRuleRef RuleID="ID_DENY_A_E340C72E0CD2D4E9F0821E818CD5EC88" />
           <FileRuleRef RuleID="ID_DENY_A_481E2CCD8F81FBD1570280260719A205" />
           <FileRuleRef RuleID="ID_DENY_A_C31ED44A85EB37738E56DD86C49EA292" />
           <FileRuleRef RuleID="ID_DENY_A_044E5CA5D961ECB870E1E9ACC7FA1447" />
@@ -1553,6 +1716,9 @@
           <FileRuleRef RuleID="ID_DENY_A_C279A18697452770E7753444C9FF16CA" />
           <FileRuleRef RuleID="ID_DENY_A_5D45A6E86929BC8D66E19C2025B7472F" />
           <FileRuleRef RuleID="ID_DENY_A_F6B25A460DC2071EBC633AD926FA4289" />
+          <FileRuleRef RuleID="ID_DENY_A_889924282DBBBC01704238455DAB9D01" />
+          <FileRuleRef RuleID="ID_DENY_A_2F3239EE288FEBE52F822016EC01DE4B" />
+          <FileRuleRef RuleID="ID_DENY_A_AF5710F8058D626D3FCF5EC7505607EE" />
           <FileRuleRef RuleID="ID_DENY_A_5B64C51BF99AB1B68166D63C00DB7B0A" />
           <FileRuleRef RuleID="ID_DENY_A_34335D6FDE23922716038EA02D8FBE69" />
           <FileRuleRef RuleID="ID_DENY_A_BA3CF62F53AB41B526BACE38FF6798D3" />
@@ -1563,6 +1729,7 @@
           <FileRuleRef RuleID="ID_DENY_A_309D01848B33D13A8E689F2C5F72E920" />
           <FileRuleRef RuleID="ID_DENY_A_692C0B35FA104422FA56A020C618B04D" />
           <FileRuleRef RuleID="ID_DENY_A_B7D0A6F107BF93100BC76F8CF7E7F911" />
+          <FileRuleRef RuleID="ID_DENY_A_38FC30DF8F7BA0165862CC2753095551" />
           <FileRuleRef RuleID="ID_DENY_A_586A3599640902BC72265E793C3C30E6" />
           <FileRuleRef RuleID="ID_DENY_A_B8362800D8292AD78296B93E9C9E29FC" />
           <FileRuleRef RuleID="ID_DENY_A_34DE3AD9A36D0E44D2FC6E2D487B83E3" />
@@ -1572,6 +1739,7 @@
           <FileRuleRef RuleID="ID_DENY_A_1C0DA486409F8389AAFE43E4BE05CB06" />
           <FileRuleRef RuleID="ID_DENY_A_A76B652E86808751409314C94972FA3D" />
           <FileRuleRef RuleID="ID_DENY_A_3EC881F3D23930674A67437B2E399109" />
+          <FileRuleRef RuleID="ID_DENY_A_6847D5CB7AADB880D425248285143CD8" />
           <FileRuleRef RuleID="ID_DENY_A_561A27C99C3FFDEC781153EAFAE00EDE" />
           <FileRuleRef RuleID="ID_DENY_A_E6F99296F1D386F2929066401E4AF2F3" />
           <FileRuleRef RuleID="ID_DENY_A_EC289FC449D9586191CD98FF82076F0D" />
@@ -1589,6 +1757,7 @@
           <FileRuleRef RuleID="ID_DENY_A_1C0A1B2C00994C0D81D0C39AA0DEF5C6" />
           <FileRuleRef RuleID="ID_DENY_A_7B93700F250F5B55A9895F971F4C02E1" />
           <FileRuleRef RuleID="ID_DENY_A_E998CB9A9F21D25C6F0235D38BC374A1" />
+          <FileRuleRef RuleID="ID_DENY_A_E26EDFB92327F2A3A746AA2EF675F14D" />
           <FileRuleRef RuleID="ID_DENY_A_C9F8ADA132F4CD4309960C03DC02E935" />
           <FileRuleRef RuleID="ID_DENY_A_1DB30DDAFABBE12AD4B3B53BC97F9D7F" />
           <FileRuleRef RuleID="ID_DENY_A_03A5D166EEBF2C5249D990F2CC380D1A" />
@@ -1602,7 +1771,9 @@
           <FileRuleRef RuleID="ID_DENY_A_705212A81FFBD2DC8CE6B6587800C0B3" />
           <FileRuleRef RuleID="ID_DENY_A_2B2874376F9E73975B7A9AE936C21032" />
           <FileRuleRef RuleID="ID_DENY_A_E60F6D1AE6AB3FD80C239E4DB7F3074C" />
+          <FileRuleRef RuleID="ID_DENY_A_2D493D361EBD68B70F1B0134F24B8EA4" />
           <FileRuleRef RuleID="ID_DENY_A_2BA8DE7199EAB2655CD954C49F53BA4D" />
+          <FileRuleRef RuleID="ID_DENY_A_41834BD599275E4E15AF5C6CEABD3056" />
           <FileRuleRef RuleID="ID_DENY_A_7105E6700CFCCAD64EB8415C2C8E6F1E" />
           <FileRuleRef RuleID="ID_DENY_A_81F3D25A08B6BD71C325B1BC2202C728" />
           <FileRuleRef RuleID="ID_DENY_A_7D54C625D7B6F7D4C18E1D0B3FBE5A1A" />
@@ -1611,6 +1782,9 @@
           <FileRuleRef RuleID="ID_DENY_A_EBD867BB16B3269478BBDEE134808DC1" />
           <FileRuleRef RuleID="ID_DENY_A_4448B7CC452EBF8251FE88F28421E566" />
           <FileRuleRef RuleID="ID_DENY_A_2A76F40D47082C85758AF038B86853EC" />
+          <FileRuleRef RuleID="ID_DENY_A_77131B89EC3184F430D90D00B51A30DE" />
+          <FileRuleRef RuleID="ID_DENY_A_FA7DBB7E2D252C8611813538CD3D4D99" />
+          <FileRuleRef RuleID="ID_DENY_A_5318C365C69CAD92D7DA81A2EC34F5A4" />
           <FileRuleRef RuleID="ID_DENY_A_B2DBB9F1BEA9D31A107D7CE346F393A6" />
           <FileRuleRef RuleID="ID_DENY_A_6AF59B8A79B4432837DAEFFCBBE85BD5" />
           <FileRuleRef RuleID="ID_DENY_A_7EFBEAC95AD6F2EFE3EDB18C70A45F06" />
@@ -1663,12 +1837,17 @@
           <FileRuleRef RuleID="ID_DENY_A_A0C93AF52427F72F657BFF223FFAA514" />
           <FileRuleRef RuleID="ID_DENY_A_9F8AE8BF65278454DADB9927DCD07A22" />
           <FileRuleRef RuleID="ID_DENY_A_A40FAAA56E8FB8C051573AB71EDDABF6" />
+          <FileRuleRef RuleID="ID_DENY_A_455FFC2B84824210FD31B787E5717EDB" />
+          <FileRuleRef RuleID="ID_DENY_A_0D1E24956001BFD81CD80145351F9445" />
+          <FileRuleRef RuleID="ID_DENY_A_61B830C1088E541D281BBF55632D70A4" />
+          <FileRuleRef RuleID="ID_DENY_A_094FC02D69223A552E3455CB5067B130" />
           <FileRuleRef RuleID="ID_DENY_A_E5B699F567BEC39501668C4957D77D71" />
           <FileRuleRef RuleID="ID_DENY_A_0107F59ED1F37C216A751673F2D10D39" />
           <FileRuleRef RuleID="ID_DENY_A_2FDC4A92F3823CA9299EA8FDFAD8C138" />
           <FileRuleRef RuleID="ID_DENY_A_E5BB5FC886657AECEEB34E17BE4A38E0" />
           <FileRuleRef RuleID="ID_DENY_A_29EB7096324C98569B271863829BEB85" />
           <FileRuleRef RuleID="ID_DENY_A_2A48E32B795DD3D1954151A47C29C695" />
+          <FileRuleRef RuleID="ID_DENY_A_CECE4BDD6902C3490C83635DE3466E73" />
           <FileRuleRef RuleID="ID_DENY_A_4318546219F51268B36672FF2038167D" />
           <FileRuleRef RuleID="ID_DENY_A_A5D6425D77327816BE8D2B811C3E5B7F" />
           <FileRuleRef RuleID="ID_DENY_A_1C5E963228E5C048836929949D9BC6AD" />
@@ -1686,6 +1865,8 @@
           <FileRuleRef RuleID="ID_DENY_A_3278E7B1AEA23049811183D4A4DEE363" />
           <FileRuleRef RuleID="ID_DENY_A_9CCEC4AE45B27AD32C55F26C3672DFEC" />
           <FileRuleRef RuleID="ID_DENY_A_3149CCC7586B8F93308928F9B74ADEED" />
+          <FileRuleRef RuleID="ID_DENY_A_49A2D28188C3E3ED0D427E53B3C132EC" />
+          <FileRuleRef RuleID="ID_DENY_A_AF9CA4183C47EE0C2B36EA43823FE911" />
           <FileRuleRef RuleID="ID_DENY_A_B064653C849EF0D6DDC0D5A670A56490" />
           <FileRuleRef RuleID="ID_DENY_A_1C35504DFE02D0A5C4495B5F578661D9" />
           <FileRuleRef RuleID="ID_DENY_A_CE87BA529E1EDCE87B17C377C8BE14B9" />
@@ -1705,8 +1886,10 @@
           <FileRuleRef RuleID="ID_DENY_A_196F01E882BEFE00DD3AA74657B957CB" />
           <FileRuleRef RuleID="ID_DENY_A_B544B49860BFBA9D17EA818AFE55E9FC" />
           <FileRuleRef RuleID="ID_DENY_A_1B03F09F14D69F974589E73633AD5537" />
+          <FileRuleRef RuleID="ID_DENY_A_CBE4C1071957E2F0FC9FD30EE0219A3A" />
           <FileRuleRef RuleID="ID_DENY_A_6FF536AC96A4895500C24CFFEE581400" />
           <FileRuleRef RuleID="ID_DENY_A_D993EC6A6F0F5CAAF517800BF0456383" />
+          <FileRuleRef RuleID="ID_DENY_A_33174E2EBD242D81CBB8465DA27A036E" />
           <FileRuleRef RuleID="ID_DENY_A_6D71FEF20CCA0226718D1DECC937ECE9" />
           <FileRuleRef RuleID="ID_DENY_A_93B8B5D5AC4D79B26A3C5E7188906060" />
           <FileRuleRef RuleID="ID_DENY_A_11A864D85DEEF4F4EF5A15604CAF37E1" />
@@ -1719,12 +1902,21 @@
           <FileRuleRef RuleID="ID_DENY_A_A846AE019BCC8E4CC1DEE0C9482BA552" />
           <FileRuleRef RuleID="ID_DENY_A_A9A841868FCFF439C0F01591BE62196E" />
           <FileRuleRef RuleID="ID_DENY_A_C7E358693E2661841B2C413C1E6F86F2" />
+          <FileRuleRef RuleID="ID_DENY_A_D12057372D7355E9C71B1272167968FE" />
+          <FileRuleRef RuleID="ID_DENY_A_F7F2DDAD888B45E8A6DE5C40EB97D2AB" />
+          <FileRuleRef RuleID="ID_DENY_A_13DF0EC3694B5FF4DC195988C61501FF" />
           <FileRuleRef RuleID="ID_DENY_A_145EAD440E6710ED4C65CB89AAC00FB3" />
           <FileRuleRef RuleID="ID_DENY_A_8DBCED5565AAA7CC2ED27717744D8012" />
           <FileRuleRef RuleID="ID_DENY_A_0587F6C589F69E5F37AFD6A2A88171D4" />
           <FileRuleRef RuleID="ID_DENY_A_612540D342D462158ED032890557C67C" />
+          <FileRuleRef RuleID="ID_DENY_A_DE8F4A81985BAC776B9E51AE63F5A099" />
           <FileRuleRef RuleID="ID_DENY_A_3AA2435024350F39704752F5E94CA22D" />
           <FileRuleRef RuleID="ID_DENY_A_7D909E423FA74A4DAF0AD7401D024319" />
+          <FileRuleRef RuleID="ID_DENY_A_C8A57F2EED77494D10B4D6520E048C88" />
+          <FileRuleRef RuleID="ID_DENY_A_83B7F450DE4E5BDA000A5522D40E35BD" />
+          <FileRuleRef RuleID="ID_DENY_A_B20DCBFD39C38FE4F4DEAB4B328E0A26" />
+          <FileRuleRef RuleID="ID_DENY_A_6872425F433A2C3CB54EDD48ADC1E161" />
+          <FileRuleRef RuleID="ID_DENY_A_7E7EF48AB9A7111FB7E19EAB493E05D2" />
           <FileRuleRef RuleID="ID_DENY_A_2A90A3FB6978D755D72CC3EFBF7DD22A" />
           <FileRuleRef RuleID="ID_DENY_A_F6A3D557459A8467F783A24F9923140A" />
           <FileRuleRef RuleID="ID_DENY_A_250342A684D5FC899B42243802D78312" />
@@ -1737,6 +1929,8 @@
           <FileRuleRef RuleID="ID_DENY_A_A78DA8BD889717C948770D147E93CA4D" />
           <FileRuleRef RuleID="ID_DENY_A_39819B57C064F0C090154D845F215659" />
           <FileRuleRef RuleID="ID_DENY_A_1CC0404C1CC3228242F54A664DC29FFB" />
+          <FileRuleRef RuleID="ID_DENY_A_707211A5F71ACB75678560A3A0AEA211" />
+          <FileRuleRef RuleID="ID_DENY_A_9179DA0C6946D0D6C64FE01577FF1704" />
           <FileRuleRef RuleID="ID_DENY_A_9E3CA5709906D371D79ACBDB2F199E95" />
           <FileRuleRef RuleID="ID_DENY_A_3B6F0C2AE6CCEC32499529BD987AFF50" />
           <FileRuleRef RuleID="ID_DENY_A_243EAAFFC229D256EDA2E71952A7E02A" />
@@ -1745,6 +1939,7 @@
           <FileRuleRef RuleID="ID_DENY_A_0796EDD32F3CAEB183FC77A7391D5221" />
           <FileRuleRef RuleID="ID_DENY_A_FC64C277F4D8C4091756114DA119A212" />
           <FileRuleRef RuleID="ID_DENY_A_D182C8B5EACEBCCFAC00082E5C899F63" />
+          <FileRuleRef RuleID="ID_DENY_A_6089E6498D175587F2C7258819D47E7B" />
           <FileRuleRef RuleID="ID_DENY_A_50103D5A7CD09A193CEF32240A7C4980" />
           <FileRuleRef RuleID="ID_DENY_A_14A2DBDAA9E3BAC4B0E826EF136ED214" />
           <FileRuleRef RuleID="ID_DENY_A_6B47230366FD969959E7E232DE23F35D" />
@@ -1758,12 +1953,15 @@
           <FileRuleRef RuleID="ID_DENY_A_A74B0B66A7AE8AF2F28D3EE0BF582A1F" />
           <FileRuleRef RuleID="ID_DENY_A_6F1F2CC3B7578F565CBEE1EEBC2F7378" />
           <FileRuleRef RuleID="ID_DENY_A_D77EDCB8C3768647B763D67ABA115506" />
+          <FileRuleRef RuleID="ID_DENY_A_02C559933EA1E26BBF1E4855E72A12EF" />
           <FileRuleRef RuleID="ID_DENY_A_C3BBD091B1523F4DB9555E75101CDFFC" />
           <FileRuleRef RuleID="ID_DENY_A_F908938739F0B39BAB84B129184BE82F" />
+          <FileRuleRef RuleID="ID_DENY_A_3CB641EE0F475B3CB7E3B5C192A80A62" />
           <FileRuleRef RuleID="ID_DENY_A_00984B1F0C6326A63E7BC813076125E3" />
           <FileRuleRef RuleID="ID_DENY_A_1EB9C910FABA76DF3F40F48780E45199" />
           <FileRuleRef RuleID="ID_DENY_A_9DC0841B9A1805A3E1C516C6A1B2EAF4" />
           <FileRuleRef RuleID="ID_DENY_A_7E40BAED66067ECA470E7B39EC66039D" />
+          <FileRuleRef RuleID="ID_DENY_A_3D4962B98ECB6E312972B8E995D5B5C4" />
           <FileRuleRef RuleID="ID_DENY_A_5E132D8DF4D9A80F0D97921C85C1DDB3" />
           <FileRuleRef RuleID="ID_DENY_A_990971EEAD8B4A653D1C9A7005101337" />
           <FileRuleRef RuleID="ID_DENY_A_061B762DB030C8C43A87E89A0C777459" />
@@ -1778,8 +1976,10 @@
           <FileRuleRef RuleID="ID_DENY_A_D1859FDBB4C4B20E35648A940597E131" />
           <FileRuleRef RuleID="ID_DENY_A_3B79E23876881E8E703657C02E3CD322" />
           <FileRuleRef RuleID="ID_DENY_A_4B5D0FA10885A41B12DF43F9FC207EDD" />
+          <FileRuleRef RuleID="ID_DENY_A_C98F80FA85184937747B75D699FB1CA0" />
           <FileRuleRef RuleID="ID_DENY_A_200C275F9D3F8D6130260B143656B628" />
           <FileRuleRef RuleID="ID_DENY_A_5A940F575A95381E26B5A2B9FBFF4CBC" />
+          <FileRuleRef RuleID="ID_DENY_A_41C59EFC8C05A283ACD107E3D33BC506" />
           <FileRuleRef RuleID="ID_DENY_A_20504C91D4D4AB630F814F5342F0C1E3" />
           <FileRuleRef RuleID="ID_DENY_A_134D20582785527950AA5DD6C7E93C50" />
           <FileRuleRef RuleID="ID_DENY_A_38F53C0990DB95B98E8CA747DBE75441" />
@@ -1812,6 +2012,7 @@
           <FileRuleRef RuleID="ID_DENY_A_E497D6E84BABA7EFBE63ACFDD7F75DE8" />
           <FileRuleRef RuleID="ID_DENY_A_42E00192D096A09D6042BF664120139A" />
           <FileRuleRef RuleID="ID_DENY_A_093CFF074CAC8E36FDD0EDD708DA481B" />
+          <FileRuleRef RuleID="ID_DENY_A_D0FAEAD3715A820C284A9D6F3F1DFBA6" />
           <FileRuleRef RuleID="ID_DENY_A_E55087806999FAEBAB4ACDB47411E92C" />
           <FileRuleRef RuleID="ID_DENY_A_91D3E42B53FC9667B8910B700335689B" />
           <FileRuleRef RuleID="ID_DENY_A_66A653008E9CFDAF2187C79CA6051436" />
@@ -1840,10 +2041,16 @@
           <FileRuleRef RuleID="ID_DENY_A_AC9C38D158CB7A5606EA1452ED0FC3EC" />
           <FileRuleRef RuleID="ID_DENY_A_13954E56059A2A61BA47E0417B53E76D" />
           <FileRuleRef RuleID="ID_DENY_A_30E9A0366B48ED2B113E45D0EDF28172" />
+          <FileRuleRef RuleID="ID_DENY_A_688BC44DEF51AF59B4502D61C286B621" />
+          <FileRuleRef RuleID="ID_DENY_A_1485F2DBE49EDC3EB9C413DF8ADF62EF" />
+          <FileRuleRef RuleID="ID_DENY_A_952928A64FFF199C2795836A42AD46E2" />
+          <FileRuleRef RuleID="ID_DENY_A_750FAF69157EF157CAD928A1EAF3E4DF" />
+          <FileRuleRef RuleID="ID_DENY_A_0AB35CFC82C8EAF509204E96D20894F7" />
           <FileRuleRef RuleID="ID_DENY_A_D5A6B486C2ED69AE7A988F69CDCB9397" />
           <FileRuleRef RuleID="ID_DENY_A_C6E17F4EFA01CD42987F03EDC73C8D34" />
           <FileRuleRef RuleID="ID_DENY_A_167E52A8655CAC034F7C56830C061137" />
           <FileRuleRef RuleID="ID_DENY_A_C38100038CAFF104BED721CCEFF85B77" />
+          <FileRuleRef RuleID="ID_DENY_A_E86D18BE03F45B26AC7CD45C17FD6242" />
           <FileRuleRef RuleID="ID_DENY_A_6E831B123F03CD1D3AEE35ECB0AFB721" />
           <FileRuleRef RuleID="ID_DENY_A_E3DBD4D71A42E26147DFACA2B28A7379" />
           <FileRuleRef RuleID="ID_DENY_A_F410AFF1004C5AA0657F95EAFCC2075D" />
@@ -1852,6 +2059,7 @@
           <FileRuleRef RuleID="ID_DENY_A_A1A2E7C226E24F9FB29C58138C99E9D9" />
           <FileRuleRef RuleID="ID_DENY_A_A3F8E810A910F30671403C15DCCC22B1" />
           <FileRuleRef RuleID="ID_DENY_A_161F109D578A80C1E004C343CC4B24D0" />
+          <FileRuleRef RuleID="ID_DENY_A_6F869425D065C68E769EC5AC7B6F2349" />
           <FileRuleRef RuleID="ID_DENY_A_F79AF72C218BDD17DF96E666BB79C7A9" />
           <FileRuleRef RuleID="ID_DENY_A_C6BB922640155210118405BF69D32E05" />
           <FileRuleRef RuleID="ID_DENY_A_BADA825EE08F0AA9394A6542CB3BCA96" />
@@ -1863,6 +2071,7 @@
           <FileRuleRef RuleID="ID_DENY_A_5A3E1C1D039193A44DD5007DD4E6D261" />
           <FileRuleRef RuleID="ID_DENY_A_3B6F800C32BD8E1D39C9CC91E5147B99" />
           <FileRuleRef RuleID="ID_DENY_A_149F2A4CF8658FCDEC251BE7AD43E536" />
+          <FileRuleRef RuleID="ID_DENY_A_9C62D2A324C57507DBE05448C22F5115" />
           <FileRuleRef RuleID="ID_DENY_A_CE04C9701D58B44ED5D2E50921474EC0" />
           <FileRuleRef RuleID="ID_DENY_A_0BD5F6A624D54F283B4F1E0F23B79D32" />
           <FileRuleRef RuleID="ID_DENY_A_AF83C428472A44518FE0C2C3820214BD" />
@@ -1878,6 +2087,7 @@
           <FileRuleRef RuleID="ID_DENY_A_BA0FE92A90EC6F9D14BB028A29E15E47" />
           <FileRuleRef RuleID="ID_DENY_A_6B569A889BCD35CCB39944DA1A4F9A27" />
           <FileRuleRef RuleID="ID_DENY_A_7E041B1C0730A4A788DE3E5329A98095" />
+          <FileRuleRef RuleID="ID_DENY_A_75F5FB1F3AF24DD99C1C0B1C8305749C" />
           <FileRuleRef RuleID="ID_DENY_A_3260DCADF95C991D9DDF335003A56973" />
           <FileRuleRef RuleID="ID_DENY_A_707D3A4A8FADEA8E261358998425ACC8" />
           <FileRuleRef RuleID="ID_DENY_A_AAAFB42303AA88C6156D70EBAFF830FF" />

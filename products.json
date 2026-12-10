@@ -199,7 +199,9 @@
         "*\\AgentPackageMonitoring.exe",
         "*\\AgentPackageHeartbeat.exe",
         "*\\AgentPackageFileExplorer.exe",
-        "*\\AgentPackageRunCommandInteractive.exe"
+        "*\\AgentPackageRunCommandInteractive.exe",
+        "*\\AgentPackageNetworkDiscovery.exe",
+        "*\\AgentPackageTaskScheduler.exe"
       ],
       "domains": [
         "agent-api.atera.com",
@@ -549,7 +551,8 @@
         "*\\dwrcc.exe",
         "*\\SolarWinds-Dameware-DRS*.exe",
         "*\\DameWare Mini Remote Control*.exe",
-        "*\\SolarWinds-Dameware-MRC*.exe"
+        "*\\SolarWinds-Dameware-MRC*.exe",
+        "*\\dntus*.exe"
       ],
       "domains": [
         "dameware.com"
@@ -694,12 +697,20 @@
       "domains": [
         "deskday.ai",
         "app.deskday.ai"
+      ],
+      "paths": [
+        "*\\ultimate_*.exe"
       ]
     },
     "DeskRoll": {
       "paths": [
         "*\\DeskRollUA.exe",
         "*\\Deskroll.exe"
+      ]
+    },
+    "DeskShare": {
+      "paths": [
+        "*\\DSGuest.exe"
       ]
     },
     "DesktopNow": {
@@ -709,6 +720,11 @@
       ],
       "domains": [
         "nchuser.com"
+      ]
+    },
+    "Devolutions Remote Desktop Manager": {
+      "paths": [
+        "*\\RemoteDesktopManager.exe"
       ]
     },
     "Distant Desktop": {
@@ -749,7 +765,8 @@
     "Duet Display": {
       "paths": [
         "*\\duetdisp*.exe",
-        "*\\duetsetup*.exe"
+        "*\\duetsetup*.exe",
+        "*\\duet.exe"
       ],
       "domains": [
         "rdp.duetdisplay.com",
@@ -767,6 +784,11 @@
         "verified": "2026-12-02"
       }
     },
+    "Duplicati": {
+      "paths": [
+        "*\\Duplicati.Server.exe"
+      ]
+    },
     "DWService": {
       "paths": [
         "*\\dwagent\\*",
@@ -776,6 +798,11 @@
       ],
       "domains": [
         "dwservice.net"
+      ]
+    },
+    "Echoware": {
+      "paths": [
+        "*\\echoserver*.exe"
       ]
     },
     "eHorus / Pandora RC": {
@@ -806,6 +833,9 @@
     "EMCO Remote Console": {
       "domains": [
         "emcosoftware.com"
+      ],
+      "paths": [
+        "*\\remoteconsole.exe"
       ]
     },
     "EMCO Remote Installer": {
@@ -837,12 +867,18 @@
       "paths": [
         "*\\eratool.exe",
         "*\\era.exe",
-        "*\\ERAAgent.exe"
+        "*\\ERAAgent.exe",
+        "*\\einstaller.exe"
       ]
     },
     "ESQ RMM": {
       "paths": [
         "*\\esq sst\\rmm agent\\*"
+      ]
+    },
+    "ExtraPuTTY": {
+      "paths": [
+        "*\\ExtraPuTTY-0.30-2016-01-28-installer.exe"
       ]
     },
     "ezHelp": {
@@ -867,7 +903,11 @@
       "paths": [
         "*\\DFServ.exe",
         "*\\DFServEx.exe",
-        "*\\DFWks.exe"
+        "*\\DFWks.exe",
+        "*\\DFC.exe",
+        "*\\DFStd.exe",
+        "*\\DFStdInstall.exe",
+        "*\\DFInst.exe"
       ],
       "domains": [
         "deepfreeze.com",
@@ -879,7 +919,16 @@
         "*\\FaronicsDeployAgent.exe",
         "*\\FWAService.exe",
         "*\\FWA_UI_Agent.exe",
-        "*\\FRCServer.exe"
+        "*\\FRCServer.exe",
+        "*\\FaronicsSA.exe",
+        "*\\FSSInstaller.exe",
+        "*\\ModulesUpgradeMgr.exe",
+        "*\\NotificationHelper.exe",
+        "*\\UserNotificationHelper.exe",
+        "*\\MigrationHelper_32.exe",
+        "*\\MigrationHelper_64.exe",
+        "*\\FWAWebInstaller_*.exe",
+        "*\\CloudWksInstall.exe"
       ],
       "domains": [
         "deploy.faronics.com",
@@ -898,7 +947,11 @@
         "*\\FIStudentSvc.exe",
         "*\\FIStudentAgent.exe",
         "*\\FIStudentUI.exe",
-        "*\\STAHelper.exe"
+        "*\\STAHelper.exe",
+        "*\\StudentSvc.exe",
+        "*\\InsightInstaller.exe",
+        "*\\InsightInstallerStudent.exe",
+        "*\\InsightInstallerTeacher.exe"
       ],
       "domains": [
         "faronics.com",
@@ -1091,7 +1144,8 @@
         "*\\GoTo Assist Opener.exe",
         "*\\g2ax_comm_customer.exe",
         "*\\g2ax_comm_expert.exe",
-        "*\\g2ax_service.exe"
+        "*\\g2ax_service.exe",
+        "*\\g2a*.exe"
       ],
       "domains": [
         "cdn.getgo.com",
@@ -1237,7 +1291,8 @@
       "paths": [
         "*\\idrive\\*",
         "*\\IDriveWinSetup*.exe",
-        "*\\IDriveEClassic*.exe"
+        "*\\IDriveEClassic*.exe",
+        "*\\id_tray.exe"
       ],
       "domains": [
         "idrive.com",
@@ -1276,12 +1331,18 @@
       "paths": [
         "*\\instant housecall\\*",
         "*\\InstantHousecall.exe",
-        "*\\ihcserver.exe"
+        "*\\ihcserver.exe",
+        "*\\hsloader.exe"
       ],
       "domains": [
         "instanthousecall.com",
         "instanthousecall.net",
         "secure.instanthousecall.com"
+      ]
+    },
+    "Insync": {
+      "paths": [
+        "*\\Insync.exe"
       ]
     },
     "IntelliAdmin": {
@@ -1292,6 +1353,13 @@
       ],
       "domains": [
         "intelliadmin.com"
+      ]
+    },
+    "IntelliAdmin Remote Control": {
+      "paths": [
+        "*\\agent32.exe",
+        "*\\agent64.exe",
+        "*\\agent_setup_5.exe"
       ]
     },
     "InvGate": {
@@ -1360,7 +1428,8 @@
         "*\\ItsmRsp.exe",
         "*\\RMM.Agent.exe",
         "*\\RMM.WebRemote.exe",
-        "*\\RMM.RTC.Proxy.exe"
+        "*\\RMM.RTC.Proxy.exe",
+        "*\\RAccess.exe"
       ],
       "domains": [
         "cmdm.comodo.com",
@@ -1371,6 +1440,11 @@
         "servicedesk.itarian.com"
       ]
     },
+    "ITSupport247 (ConnectWise)": {
+      "paths": [
+        "*\\saazapsc.exe"
+      ]
+    },
     "Ivanti / LANDesk": {
       "paths": [
         "*\\LANDesk\\*",
@@ -1379,11 +1453,18 @@
         "*\\LANDeskPortalManager.exe",
         "*\\IvantiRemoteControl.exe",
         "*\\issuser.exe",
-        "*\\ldinv32.exe"
+        "*\\ldinv32.exe",
+        "*\\softmon.exe",
+        "*\\tmcsvc.exe"
       ],
       "vendorDomains": [
         "ivanti.com",
         "ivanticloud.com"
+      ]
+    },
+    "Ivanti Remote Control": {
+      "paths": [
+        "*\\ArcUI.exe"
       ]
     },
     "Jump Desktop": {
@@ -1486,7 +1567,8 @@
         "*\\laplink.exe",
         "*\\laplink-everywhere-setup*.exe",
         "*\\laplinkeverywhere.exe",
-        "*\\llrcservice.exe"
+        "*\\llrcservice.exe",
+        "*\\serverproxyservice.exe"
       ],
       "domains": [
         "atled.syspectr.com",
@@ -1645,7 +1727,8 @@
         "*\\dcagentservice.exe",
         "*\\ManageEngine_Remote_Access_Plus.exe",
         "*\\ManageEngine_ServiceDesk_Plus.exe",
-        "*\\ManageEngine\\ServiceDesk\\*"
+        "*\\ManageEngine\\ServiceDesk\\*",
+        "*\\InstallShield Setup.exe"
       ],
       "domains": [
         "desktopcentral.manageengine.cn",
@@ -1656,6 +1739,12 @@
       ],
       "vendorDomains": [
         "manageengine.com"
+      ]
+    },
+    "MEGAsync": {
+      "paths": [
+        "*\\MEGAsyncSetup64.exe",
+        "*\\MEGAupdater.exe"
       ]
     },
     "MeshCentral": {
@@ -1818,7 +1907,10 @@
         "*\\tcintegratorcommhelper.exe",
         "*\\ncstreamer.exe",
         "*\\basupsrvcupdater.exe",
-        "*\\winwvc.exe"
+        "*\\winwvc.exe",
+        "*\\AgentMaint.exe",
+        "*\\AgentMonitor.exe",
+        "*\\Agent_*_RW.exe"
       ],
       "domains": [
         "a33d8yamkwy4nx-ats.iot.ap-southeast-2.amazonaws.com",
@@ -1859,15 +1951,26 @@
     },
     "Naverisk": {
       "paths": [
-        "*\\naverisk\\*"
+        "*\\naverisk\\*",
+        "*\\AgentSetup-*.exe"
       ],
       "domains": [
         "naverisk.com"
       ]
     },
+    "Net Monitor for Employees": {
+      "paths": [
+        "*\\nmep_agtconfig.exe",
+        "*\\nmep_ctrlagent.exe",
+        "*\\nmep_ctrlagentsvc.exe",
+        "*\\winpty-agent.exe",
+        "*\\winpty-agent64.exe"
+      ]
+    },
     "NetBird": {
       "paths": [
-        "*\\netbird.exe"
+        "*\\netbird.exe",
+        "*\\netbird-ui.exe"
       ],
       "domains": [
         "netbird.io",
@@ -1915,6 +2018,11 @@
         "netop.com"
       ]
     },
+    "Netop Remote Control (aka Impero Connect)": {
+      "paths": [
+        "*\\rmserverconsolemediator.exe"
+      ]
+    },
     "Netreo": {
       "domains": [
         "charon.netreo.net",
@@ -1938,7 +2046,8 @@
         "*\\pcnmgr.exe",
         "*\\PCIVIDEO.EXE",
         "*\\client32.exe",
-        "*\\pcicfgui.exe"
+        "*\\pcicfgui.exe",
+        "*\\remcmdstub.exe"
       ],
       "domains": [
         "geo.netsupportsoftware.com",
@@ -1974,7 +2083,8 @@
     "Nezha": {
       "paths": [
         "*\\nezha-agent.exe",
-        "*\\nezha\\*"
+        "*\\nezha\\*",
+        "*\\dashboard-windows-amd64.exe"
       ],
       "domains": [
         "c.mid.al",
@@ -2141,7 +2251,10 @@
     "Overlord": {
       "paths": [
         "*\\AppData\\Roaming\\Overlord\\agent.exe",
-        "*\\AppData\\Roaming\\Microsoft\\DeviceSync\\ovd_*.exe"
+        "*\\AppData\\Roaming\\Microsoft\\DeviceSync\\ovd_*.exe",
+        "*\\ovd_*.exe",
+        "*\\svchost-windows-amd64-*.exe",
+        "*\\agent-windows-amd64-*.exe"
       ],
       "domains": [
         "pandoramods.top"
@@ -2171,7 +2284,8 @@
         "*\\prl_deskctl_wizard.exe",
         "*\\prl_pm_service.exe",
         "*\\parallelsaccess-*.exe",
-        "*\\prlsvcctl.exe"
+        "*\\prlsvcctl.exe",
+        "*\\TSClient.exe"
       ],
       "vendorDomains": [
         "parallels.com"
@@ -2210,6 +2324,11 @@
     "PcHelpWare": {
       "paths": [
         "*\\PcHelpWare_viewer.exe"
+      ]
+    },
+    "Pcnow": {
+      "paths": [
+        "*\\mwcliun.exe"
       ]
     },
     "pcvisit": {
@@ -2269,7 +2388,8 @@
     },
     "Pocket Controller": {
       "paths": [
-        "*\\pocketcontroller.exe"
+        "*\\pocketcontroller.exe",
+        "*\\XSightService.exe"
       ],
       "vendorDomains": [
         "soti.net"
@@ -2307,9 +2427,19 @@
         "pulseway.com"
       ]
     },
+    "PuTTY": {
+      "paths": [
+        "*\\putty.exe"
+      ]
+    },
     "PuTTY Tray": {
       "paths": [
         "*\\puttytray.exe"
+      ]
+    },
+    "Quest KACE Agent (formerly Dell KACE)": {
+      "paths": [
+        "*\\konea.exe"
       ]
     },
     "Quick Assist": {
@@ -2340,6 +2470,17 @@
       "domains": [
         "analytics.insight.rapid7.com",
         "endpoint.ingress.rapid7.com"
+      ]
+    },
+    "RdClient": {
+      "paths": [
+        "*\\RdClientInstaller.exe"
+      ]
+    },
+    "RDCMan": {
+      "paths": [
+        "*\\RDCMan.exe",
+        "*\\RDCMan-x86.exe"
       ]
     },
     "rdesktop": {
@@ -2525,6 +2666,14 @@
         "download.remsupp.com"
       ]
     },
+    "RES Automation Manager": {
+      "paths": [
+        "*\\wisshell*.exe",
+        "*\\wmc.exe",
+        "*\\wmc_deployer.exe",
+        "*\\wmcsvc.exe"
+      ]
+    },
     "RG Supervision": {
       "paths": [
         "*\\RG_Supervision.exe",
@@ -2555,7 +2704,8 @@
     },
     "Rocket Remote Desktop": {
       "paths": [
-        "*\\RocketRemoteDesktop_Setup.exe"
+        "*\\RocketRemoteDesktop_Setup.exe",
+        "*\\RDConsole.exe"
       ]
     },
     "Rodex": {
@@ -2601,7 +2751,9 @@
         "*\\rvagent.exe",
         "*\\rcstartsupport.exe",
         "*\\agentu.exe",
-        "*\\rcengmgru.exe"
+        "*\\rcengmgru.exe",
+        "*\\rcmgrsvc.exe",
+        "*\\raautoup.exe"
       ],
       "domains": [
         "content.rview.com",
@@ -2685,7 +2837,8 @@
     "Senso": {
       "paths": [
         "*\\SensoClient.exe",
-        "*\\SensoService.exe"
+        "*\\SensoService.exe",
+        "*\\aadg.exe"
       ],
       "domains": [
         "senso.cloud"
@@ -2698,7 +2851,8 @@
     },
     "Server-Eye": {
       "paths": [
-        "*\\servereye*.exe"
+        "*\\servereye*.exe",
+        "*\\ServiceProxyLocalSys.exe"
       ],
       "domains": [
         "server-eye.de"
@@ -2737,7 +2891,10 @@
         "*\\simplehelpcustomer.exe",
         "*\\simpleservice.exe",
         "*\\simplegatewayservice.exe",
-        "*\\JWrapper-Remote Access\\*"
+        "*\\JWrapper-Remote Access\\*",
+        "*\\windowslauncher.exe",
+        "*\\spsrv.exe",
+        "*\\vhost.exe"
       ],
       "domains": [
         "dronemaker.org",
@@ -2757,7 +2914,8 @@
         "*\\site24x7\\winagent\\*",
         "*\\winagent.exe",
         "*\\Site24x7PluginAgent.exe",
-        "*\\Site24x7WindowsAgentTrayIcon.exe"
+        "*\\Site24x7WindowsAgentTrayIcon.exe",
+        "*\\MonitoringAgent.exe"
       ],
       "vendorDomains": [
         "site24x7.cn",
@@ -2783,6 +2941,23 @@
         "*\\smartftp.exe"
       ]
     },
+    "SmarTTY": {
+      "paths": [
+        "*\\SmarTTY.exe"
+      ]
+    },
+    "Solar-PuTTY": {
+      "paths": [
+        "*\\Solar-PuTTY.exe"
+      ]
+    },
+    "Sophos-Remote Management System": {
+      "paths": [
+        "*\\clientmrinit.exe",
+        "*\\mgntsvc.exe",
+        "*\\routernt.exe"
+      ]
+    },
     "Sorillus": {
       "paths": [
         "*\\Sorillus Launcher.exe",
@@ -2803,7 +2978,8 @@
         "*\\Splashtop_Streamer_Windows*.exe",
         "*\\Splashtop\\*",
         "*\\SRUtility.exe",
-        "*\\SRFeature.exe"
+        "*\\SRFeature.exe",
+        "*\\strwinclt.exe"
       ],
       "domains": [
         "api.splashtop.com",
@@ -2825,6 +3001,9 @@
     "SpyAnywhere": {
       "domains": [
         "spyanywhere.com"
+      ],
+      "paths": [
+        "*\\sysdiag.exe"
       ]
     },
     "StifleR (2Pint Software)": {
@@ -2855,6 +3034,11 @@
         "superops.ai",
         "superopsalpha.com",
         "superopsbeta.com"
+      ]
+    },
+    "SuperPuTTY": {
+      "paths": [
+        "*\\superputty.exe"
       ]
     },
     "Supremo": {
@@ -2902,10 +3086,16 @@
         "syncromsp.com"
       ]
     },
+    "Syncthing": {
+      "paths": [
+        "*\\Syncthing.exe"
+      ]
+    },
     "SysAid": {
       "paths": [
         "*\\SysAidServer\\*",
-        "*\\SysAid\\*"
+        "*\\SysAid\\*",
+        "*\\IliAS.exe"
       ]
     },
     "Tactical RMM": {
@@ -2920,7 +3110,8 @@
     "Tailscale": {
       "paths": [
         "*\\tailscale-ipn.exe",
-        "*\\tailscaled.exe"
+        "*\\tailscaled.exe",
+        "*\\tailscale-*.exe"
       ],
       "vendorDomains": [
         "tailscale.com",
@@ -2979,7 +3170,8 @@
     },
     "TeleDesktop": {
       "paths": [
-        "*\\ptdsk*.exe"
+        "*\\ptdsk*.exe",
+        "*\\pstlaunch.exe"
       ],
       "domains": [
         "tele-desk.com"
@@ -2988,7 +3180,8 @@
     "Teleport Connect": {
       "paths": [
         "*\\Teleport Connect.exe",
-        "*\\tsh.exe"
+        "*\\tsh.exe",
+        "*\\Teleport Connect Setup-*.exe"
       ],
       "domains": [
         "cdn.teleport.dev",
@@ -3128,7 +3321,8 @@
     "TurboMeeting": {
       "paths": [
         "*\\turbomeeting.exe",
-        "*\\turbomeetingstarter.exe"
+        "*\\turbomeetingstarter.exe",
+        "*\\pcstarter.exe"
       ]
     },
     "UltraViewer": {
@@ -3189,6 +3383,15 @@
         "metaquest.com"
       ]
     },
+    "Veyon": {
+      "paths": [
+        "*\\veyon-wcli.exe",
+        "*\\veyon-worker.exe",
+        "*\\veyon-server.exe",
+        "*\\veyon-service.exe",
+        "*\\veyon-master.exe"
+      ]
+    },
     "Vicarius Topia": {
       "paths": [
         "*\\topiad.exe",
@@ -3225,6 +3428,11 @@
         "*\\webexpcnow.exe"
       ]
     },
+    "WebRDP": {
+      "paths": [
+        "*\\webrdp.exe"
+      ]
+    },
     "Weezo": {
       "paths": [
         "*\\weezohttpd.exe",
@@ -3240,6 +3448,11 @@
         "weezo.en.softonic.com",
         "weezo.me",
         "weezo.net"
+      ]
+    },
+    "WinSCP": {
+      "paths": [
+        "*\\WinSCP.exe"
       ]
     },
     "Workspace ONE Assist (Omnissa / VMware)": {
@@ -3270,6 +3483,11 @@
         "*\\Xpra-Launcher.exe",
         "*\\Xpra-x86_64_Setup.exe",
         "*\\xpra.exe"
+      ]
+    },
+    "Yandex.Disk": {
+      "paths": [
+        "*\\YandexDisk2.exe"
       ]
     },
     "Zecurit": {
@@ -3316,6 +3534,11 @@
         "source": "https://download.zerotier.com/RELEASES/1.16.2/dist/ZeroTier%20One.pkg",
         "verified": "2026-12-02"
       }
+    },
+    "ZOC": {
+      "paths": [
+        "*\\zoc.exe"
+      ]
     },
     "Zoho Assist / Meeting": {
       "paths": [
