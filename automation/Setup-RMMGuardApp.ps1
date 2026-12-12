@@ -203,9 +203,17 @@ try {
                     key  = [Convert]::ToBase64String($certificate.RawData)
                 })
             } | Out-Null
-            [System.IO.File]::WriteAllBytes($CertificatePath,
-                $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Pfx, $pfxPassword))
-            if (-not $IsWindows) { [System.IO.File]::SetUnixFileMode($CertificatePath, [System.IO.UnixFileMode]'UserRead, UserWrite') }
+            $pfxBytes = $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Pfx, $pfxPassword)
+            if ($IsWindows) {
+                [System.IO.File]::WriteAllBytes($CertificatePath, $pfxBytes)
+            } else {
+                $options = [System.IO.FileStreamOptions]::new()
+                $options.Mode = [System.IO.FileMode]::CreateNew
+                $options.Access = [System.IO.FileAccess]::Write
+                $options.UnixCreateMode = [System.IO.UnixFileMode]'UserRead, UserWrite'
+                $stream = [System.IO.FileStream]::new($CertificatePath, $options)
+                try { $stream.Write($pfxBytes, 0, $pfxBytes.Length) } finally { $stream.Dispose() }
+            }
         }
         'Secret' {
             $secret = Invoke-Graph POST "/applications/$($app.id)/addPassword" @{

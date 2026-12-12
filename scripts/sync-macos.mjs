@@ -3,7 +3,7 @@
 // Each product is joined to exactly one Homebrew cask by website domain and name; brew verifies the installer's
 // sha256; codesign reads every Mach-O; a rule is written only when all binaries share one Team ID. Products with
 // existing rules are re-read, and a changed Team ID fails the run. Prints a Markdown summary for the pull request.
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -64,7 +64,7 @@ export function matchCasks(products, tools, casks, ignore = new Set()) {
 }
 
 // Pure: turns one cask's signatures into a rule, or a reason to skip. signatures = [{ teamId, identifier, path }].
-export function decide(name, signatures, products) {
+export function decide(name, signatures, products, accepted = []) {
   if (!signatures.length) return { skip: "no Mach-O binaries found in the installer" };
   const counts = new Map();
   for (const sig of signatures) counts.set(sig.teamId, (counts.get(sig.teamId) || 0) + 1);
@@ -72,8 +72,9 @@ export function decide(name, signatures, products) {
   const teamId = signatures[0].teamId;
   if (!/^[A-Z0-9]{10}$/.test(teamId)) return { skip: "unsigned or ad-hoc signed; no Team ID to match" };
   if (broadTeamIds.has(teamId)) return { skip: `Team ID belongs to ${broadTeamIds.get(teamId)} and signs unrelated software` };
-  const owner = Object.entries(products).find(([other, product]) => other !== name && product.macos?.rules.some(rule => rule.teamId === teamId));
-  if (owner) return { skip: `Team ID already used by ${owner[0]}` };
+  const owner = Object.entries(products).find(([other, product]) => other !== name && product.macos?.rules.some(rule => rule.teamId === teamId))?.[0]
+    || accepted.find(entry => entry.name !== name && entry.teamId === teamId)?.name;
+  if (owner) return { skip: `Team ID already used by ${owner}` };
   const identifiers = [...new Set(signatures.filter(sig => /\.app\/Contents\/MacOS\/|PrivilegedHelperTools|LaunchServices/.test(sig.path)).map(sig => sig.identifier))].sort();
   return { teamId, binaries: signatures.length, identifiers };
 }
@@ -103,25 +104,45 @@ export function summary(accepted, skipped, verified) {
 }
 
 // --- macOS side effects: brew download (sha256 checked by brew) and codesign ---
-const sh = (command, options = {}) => execFileSync("/bin/zsh", ["-c", command], { encoding: "utf8", maxBuffer: 64 << 20, ...options });
+const run = (command, args, options = {}) => execFileSync(command, args, { encoding: "utf8", maxBuffer: 64 << 20, ...options });
 
-export function readSignatures(token) {
-  sh(`brew fetch --cask ${JSON.stringify(token)} >/dev/null`);
-  const file = sh(`brew --cache --cask ${JSON.stringify(token)}`).trim();
+function readSignatures(token) {
+  if (!/^[a-z0-9@.+-]+$/.test(token)) throw new Error(`invalid cask token: ${token}`);
+  run("brew", ["fetch", "--cask", "--", token], { stdio: ["ignore", "ignore", "pipe"] });
+  const file = run("brew", ["--cache", "--cask", "--", token]).trim();
   const work = mkdtempSync(join(tmpdir(), "rmm-mac-"));
+  let mounted = false;
   try {
-    const type = sh(`file -b ${JSON.stringify(file)}`);
-    const extract = /xar archive/.test(type) ? `pkgutil --expand-full "$F" "$W/pkg"`
-      : /Zip archive/.test(type) ? `ditto -x -k "$F" "$W/zip" && find "$W/zip" -name "*.pkg" -exec sh -c 'pkgutil --expand-full "$1" "$W/pkg_$(basename "$1")"' _ {} \\;`
-      : /gzip compressed/.test(type) ? `mkdir -p "$W/tgz" && tar -xzf "$F" -C "$W/tgz"`
-      : `mkdir -p "$W/mnt" && hdiutil attach -nobrowse -readonly -noverify -mountpoint "$W/mnt" "$F" >/dev/null && find "$W/mnt" -maxdepth 3 -name "*.pkg" -exec sh -c 'pkgutil --expand-full "$1" "$W/pkg_$(basename "$1")"' _ {} \\; ; true`;
-    // F and W are exported because the nested sh -c in find -exec reads them.
-    const output = sh(`export F=${JSON.stringify(file)} W=${JSON.stringify(work)}; ${extract}
-      find "$W" -type f -perm +111 2>/dev/null | while read -r b; do file -b "$b" | grep -q "Mach-O" || continue
-        codesign -dvvv "$b" 2>&1 | awk -v p="$b" -F= '/^Identifier=/{id=$2} /^TeamIdentifier=/{t=$2} /^Signature=adhoc/{t="ADHOC"} END{print (t==""?"NONE":t) "|" id "|" p}'; done
-      hdiutil detach "$W/mnt" -quiet -force 2>/dev/null; true`);
+    const type = run("file", ["-b", file]);
+    const expandPkgs = dir => run("/bin/zsh", ["-c",
+      'find "$1" -maxdepth 3 -name "*.pkg" -print0 | while IFS= read -r -d "" pkg; do i=$((i+1)); pkgutil --expand-full "$pkg" "$2/pkg_$i"; done',
+      "_", dir, work]);
+    if (/xar archive/.test(type)) {
+      run("pkgutil", ["--expand-full", file, join(work, "pkg")]);
+    } else if (/Zip archive/.test(type)) {
+      const zipDir = join(work, "zip");
+      run("ditto", ["-x", "-k", file, zipDir]);
+      expandPkgs(zipDir);
+    } else if (/gzip compressed/.test(type)) {
+      const tgzDir = join(work, "tgz");
+      mkdirSync(tgzDir, { recursive: true });
+      run("tar", ["-xzf", file, "-C", tgzDir]);
+    } else {
+      const mntDir = join(work, "mnt");
+      mkdirSync(mntDir, { recursive: true });
+      run("hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify", "-mountpoint", mntDir, file], { stdio: ["ignore", "ignore", "pipe"] });
+      mounted = true;
+      expandPkgs(mntDir);
+    }
+    const output = run("/bin/zsh", ["-c",
+      'find "$1" -type f -perm +111 2>/dev/null | while IFS= read -r b; do file -b "$b" | grep -q "Mach-O" || continue\n' +
+      '  codesign -dvvv "$b" 2>&1 | awk -v p="$b" -F= \'/^Identifier=/{id=$2} /^TeamIdentifier=/{t=$2} /^Signature=adhoc/{t="ADHOC"} END{print (t==""?"NONE":t) "|" id "|" p}\'; done',
+      "_", work]);
     return output.split("\n").filter(Boolean).map(line => { const [teamId, identifier, path] = line.split("|"); return { teamId, identifier, path }; });
   } finally {
+    if (mounted) {
+      try { run("hdiutil", ["detach", join(work, "mnt"), "-quiet", "-force"], { stdio: "ignore" }); } catch {}
+    }
     rmSync(work, { recursive: true, force: true });
   }
 }
@@ -153,7 +174,7 @@ async function main() {
   for (const match of matchCasks(data.products, tools, casks, ignore)) {
     if (match.skip) { skipped.push(match); continue; }
     let decision;
-    try { decision = decide(match.name, readSignatures(match.cask.token), data.products); } catch (error) { decision = { skip: `download or extraction failed: ${error.message.split("\n")[0]}` }; }
+    try { decision = decide(match.name, readSignatures(match.cask.token), data.products, accepted); } catch (error) { decision = { skip: `download or extraction failed: ${error.message.split("\n")[0]}` }; }
     if (decision.skip) skipped.push({ name: match.name, skip: decision.skip });
     else accepted.push({ name: match.name, cask: match.cask, ...decision });
   }

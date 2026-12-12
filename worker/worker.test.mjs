@@ -51,9 +51,14 @@ test("macOS JSON drops the excluded tool's rules", async () => {
   assert.ok(await count("AnyDesk") < await count());
 });
 
-test("unknown tool names and paths are refused", async () => {
+test("unknown tool names, empty macOS policies and unknown paths are refused", async () => {
   const response = await get("wdac.xml", "No Such Tool");
   assert.equal(response.status, 400);
   assert.match(await response.text(), /No Such Tool/);
+  const { products } = JSON.parse(await readFile(join(root, "products.json"), "utf8"));
+  const macTools = Object.entries(products).filter(([, product]) => product.macos).map(([name]) => name);
+  const emptyMac = await get("macos.json", ...macTools);
+  assert.equal(emptyMac.status, 400);
+  assert.match(await emptyMac.text(), /deny nothing/);
   assert.equal((await get("nope.txt")).status, 404);
 });

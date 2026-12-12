@@ -431,6 +431,15 @@ async function testBuilder(policy, iocs) {
     byId("kql-open").click();
     await waitFor(() => byId("kql-modal").open && byId("kql-code").textContent.includes("DeviceNetworkEvents"),
       "KQL modal did not populate");
+    test("Help dropdown closes on outside click and Escape", () => {
+      const menu = document.querySelector(".nav-menu");
+      menu.open = true;
+      document.body.click();
+      assert(!menu.open, "Help dropdown did not close on outside click");
+      menu.open = true;
+      document.dispatchEvent(new frame.contentWindow.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      assert(!menu.open, "Help dropdown did not close on Escape");
+    });
     test("KQL modal renders the highlighted network query and closes", () => {
       assert(byId("kql-modal").matches(":modal"), "Popup is not a native modal dialog");
       assert(!byId("kql-copy").disabled, "Copy disabled after the query loaded");

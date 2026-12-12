@@ -9,34 +9,43 @@ import { pathToFileURL } from "node:url";
 const root = join(import.meta.dirname, "..");
 const lower = value => value.toLowerCase();
 
-// Pure: returns the data with the product's additions from the latest release removed.
+// Pure: returns the data with the product's additions from the latest unreleased sync removed.
 // mainVersion is the version on main, which a release left empty goes back to.
 export function reject(data, log, name, mainVersion) {
   const products = { ...data.products };
-  const latest = log[0];
+  // Skip newer non-product entries (such as a macOS sync entry on the same PR) without crossing into main.
+  let entryIndex = -1;
+  for (let i = 0; i < log.length; i++) {
+    if (log[i].version === mainVersion) break;
+    if (log[i].products?.length) { entryIndex = i; break; }
+  }
+  if (entryIndex === -1) return { removed: 0, tools: [], data, log };
+  const latest = log[entryIndex];
   const hits = latest.products.filter(change => lower(change.name) === lower(name));
-  for (const change of hits) {
-    if (change.new) {
-      delete products[change.name];
-      continue;
+  if (hits.some(change => change.new)) {
+    delete products[hits[0].name];
+  } else {
+    for (const change of hits) {
+      const current = products[change.name] || {};
+      const next = {
+        ...current,
+        paths: (current.paths || []).filter(path => !change.paths.includes(path)),
+        domains: (current.domains || []).filter(domain => !change.domains.includes(domain)),
+      };
+      for (const field of ["paths", "domains"]) if (!next[field].length) delete next[field];
+      products[change.name] = next;
     }
-    const current = products[change.name] || {};
-    const next = {
-      ...current,
-      paths: (current.paths || []).filter(path => !change.paths.includes(path)),
-      domains: (current.domains || []).filter(domain => !change.domains.includes(domain)),
-    };
-    for (const field of ["paths", "domains"]) if (!next[field].length) delete next[field];
-    products[change.name] = next;
   }
   const rest = { ...latest, products: latest.products.filter(change => lower(change.name) !== lower(name)) };
-  // An empty release is dropped, and the version goes back to the one on main.
+  // An empty release is dropped, and when it was the top entry the version goes back to the one on main.
   // The changelog can't supply it: releases bumped before bump-version.mjs wrote entries are missing from it.
   const kept = rest.products.length > 0;
-  const log2 = kept ? [rest, ...log.slice(1)] : log.slice(1);
+  const log2 = kept
+    ? [...log.slice(0, entryIndex), rest, ...log.slice(entryIndex + 1)]
+    : [...log.slice(0, entryIndex), ...log.slice(entryIndex + 1)];
   // The sync ignores by lolRMM tool name, which differs from the product name when a tool joined an existing product.
   const tools = [...new Set(hits.map(change => change.tool).filter(Boolean))];
-  return { removed: hits.length, tools, data: { ...data, version: kept ? data.version : mainVersion, products }, log: log2 };
+  return { removed: hits.length, tools, data: { ...data, version: kept || entryIndex > 0 ? data.version : mainVersion, products }, log: log2 };
 }
 
 function main() {

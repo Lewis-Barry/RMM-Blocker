@@ -11,8 +11,9 @@ const match = workflow.match(/- name: Work on the sync branch when it exists\n  
 assert.ok(match, "macOS branch setup step must exist");
 const setup = match[1].replace(/^          /gm, "");
 
-test("both sync jobs run script test files with Node 22", () => {
-  assert.equal((workflow.match(/node --test scripts\/\*\.test\.mjs/g) || []).length, 2);
+test("both sync jobs run script, worker and Pester tests", () => {
+  assert.equal((workflow.match(/node --test scripts\/\*\.test\.mjs worker\/\*\.test\.mjs/g) || []).length, 2);
+  assert.equal((workflow.match(/Invoke-Pester -Path automation -CI/g) || []).length, 2);
 });
 
 test("macOS does not run after a failed sync", () => {

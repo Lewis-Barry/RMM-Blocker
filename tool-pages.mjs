@@ -89,12 +89,14 @@ const toolPage = (name, tool, version) => {
   const steps = [
     windows && `deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its ${plural(windows, "file path")}`,
     network.length && `import its <strong>${sentence(network)}</strong> as Microsoft Defender block indicators`,
-    mac && `on macOS deny Apple Team ID <strong>${teamIds.join(", ")}</strong>`,
+    mac && (signingIds.length
+      ? `on macOS deny its ${plural(signingIds.length, "Signing ID")} under Apple Team ID <strong>${teamIds.join(", ")}</strong>`
+      : `on macOS deny Apple Team ID <strong>${teamIds.join(", ")}</strong>`),
   ].filter(Boolean);
   const summary = [
     windows && plural(windows, "Windows App Control (WDAC) deny rule"),
     network.length && `${plural(domains.length + ips.length, "Defender network indicator")}`,
-    mac && "a macOS Team ID",
+    mac && (signingIds.length ? plural(signingIds.length, "macOS Signing ID") : "a macOS Team ID"),
   ].filter(Boolean);
   const networkWords = sentence([domains.length && "domains", ips.length && "IP addresses"].filter(Boolean));
   return shell({
@@ -118,7 +120,7 @@ const toolPage = (name, tool, version) => {
     </section>` : ""}${mac ? `
     <section class="help-step">
       <h2>How do I block ${n} on a Mac?</h2>
-      <p>Deny its code signature in the Intune settings catalog. Needs macOS 27 and a supervised Mac. <a href="./help-macos.html">macOS guide</a>.</p>
+      <p>Deny its code signature in the Intune settings catalog.${signingIds.length ? " Include both the Team ID and each Signing ID so other software from this vendor is not blocked." : ""} Needs macOS 27 and a supervised Mac. <a href="./help-macos.html">macOS guide</a>.</p>
       <table class="facts"><tr><th>Apple Team ID</th><td><code>${teamIds.join("</code><br><code>")}</code></td></tr>${signingIds.length ? `<tr><th>Signing ID</th><td><code>${signingIds.map(escape).join("</code><br><code>")}</code></td></tr>` : ""}<tr><th>Read from</th><td>${escape(mac.source)}</td></tr><tr><th>Last verified</th><td>${mac.verified}</td></tr></table>
     </section>` : ""}
     <section class="help-step">

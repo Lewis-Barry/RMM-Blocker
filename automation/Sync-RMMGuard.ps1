@@ -132,11 +132,9 @@ $script:IocFirstPartyAllowed = @('agentreportingstore.blob.core.windows.net', 'a
 $script:IocIpCanaries = @('0.0.0.0/8', '10.0.0.0/8', '127.0.0.0/8', '169.254.0.0/16', '172.16.0.0/12', '192.168.0.0/16', '224.0.0.0/4', '240.0.0.0/4', '100.64.0.0/10',
     '20.20.32.0/19', '20.190.128.0/18', '20.231.128.0/19', '40.126.0.0/18', '13.107.0.0/16', '52.96.0.0/14', '40.96.0.0/13',
     # Microsoft 365 IPv4 Optimize and Allow ranges, from https://endpoints.office.com/endpoints/worldwide (2026-11-16).
-    '104.146.128.0/17', '104.47.0.0/17', '13.107.128.0/22', '13.107.136.0/22', '13.107.140.6/32', '13.107.18.10/31', '13.107.18.15/32', '13.107.6.152/31',
-    '13.107.6.171/32', '13.107.6.192/32', '13.107.9.192/32', '131.253.33.215/32', '132.245.0.0/16', '150.171.32.0/22', '150.171.40.0/22', '20.190.128.0/18',
-    '20.20.32.0/19', '20.231.128.0/19', '204.79.197.215/32', '23.103.160.0/20', '40.104.0.0/15', '40.107.0.0/16', '40.108.128.0/17', '40.126.0.0/18',
-    '40.92.0.0/15', '40.96.0.0/13', '52.100.0.0/14', '52.104.0.0/14', '52.108.0.0/14', '52.112.0.0/14', '52.122.0.0/15', '52.238.78.88/32',
-    '52.244.37.168/32', '52.96.0.0/14')
+    '104.146.128.0/17', '104.47.0.0/17', '131.253.33.215/32', '132.245.0.0/16', '150.171.32.0/22', '150.171.40.0/22', '204.79.197.215/32',
+    '23.103.160.0/20', '40.104.0.0/15', '40.107.0.0/16', '40.108.128.0/17', '40.92.0.0/15', '52.100.0.0/14', '52.104.0.0/14', '52.108.0.0/14',
+    '52.112.0.0/14', '52.122.0.0/15', '52.238.78.88/32', '52.244.37.168/32')
 # Mirrors broadTeamIds in macos.js; Sync-RMMGuard.Tests.ps1 fails when the two differ.
 $script:BroadTeamIds = @{ UBF8T346G9 = 'Microsoft'; EQHXZ8M8AV = 'Google'; JQ525L2MZD = 'Adobe'; '2BUA8C4S2C' = '1Password'; '68WVV388M8' = 'Cloudflare' }
 $script:MacDescriptionPrefix = 'RMM Guard macOS deny list'
@@ -620,7 +618,7 @@ function Sync-Wdac {
     if (-not $policy) {
         $other = Get-RMMGuardWdacPolicy | Select-Object -First 1
         if ($other) { throw "WDAC: the RMM Guard policy already exists as '$($other.name)'. Pass -WdacPolicyName '$($other.name)'." }
-        if ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays (Get-Date)) { return "skipped, $reason" }
+        if ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays ([datetime]::UtcNow)) { return "skipped, $reason" }
         if (-not $script:Cmdlet.ShouldProcess($WdacPolicyName, "Create App Control for Business policy v$($desired.Version) with $($desired.Rules.Count) deny rules")) { return 'would be created' }
         $created = Invoke-Graph POST '/deviceManagement/configurationPolicies' (New-WdacBody $WdacPolicyName "RMM Guard WDAC policy, created by Sync-RMMGuard.ps1." $xml)
         Set-Assignment $created.id
@@ -643,7 +641,7 @@ function Sync-Wdac {
     if ((ConvertTo-NormalizedXml $currentXml) -ceq (ConvertTo-NormalizedXml $xml)) { Set-Assignment $policy.id; return "unchanged v$($desired.Version)" }
     $change = Measure-SetChange $deployed.Rules $desired.Rules
     # Removing rules cannot block anything new, so only an addition waits for the release age.
-    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays (Get-Date))) { return "skipped, $reason" }
+    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays ([datetime]::UtcNow))) { return "skipped, $reason" }
     $summary = "v$($deployed.Version) -> v$($desired.Version), +$($change.Added)/-$($change.Removed) deny rules"
     # Declined at a -Confirm prompt, the old rules stay, so no inclusion may follow; -WhatIf only previews it.
     if (-not $script:Cmdlet.ShouldProcess($WdacPolicyName, "Update $summary")) { if ($WhatIfPreference) { Set-Assignment $policy.id }; return "would be updated: $summary" }
@@ -663,7 +661,7 @@ function Sync-Macos {
     $keys = @($rules | ForEach-Object { "$($_.TeamId)|$($_.SigningId)" })
     $policy = Find-Policy $MacosPolicyName
     if (-not $policy) {
-        if ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays (Get-Date)) { return "skipped, $reason" }
+        if ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays ([datetime]::UtcNow)) { return "skipped, $reason" }
         if (-not $script:Cmdlet.ShouldProcess($MacosPolicyName, "Create macOS deny list v$version with $($keys.Count) entries")) { return 'would be created' }
         $created = Invoke-Graph POST '/deviceManagement/configurationPolicies' $body
         Set-Assignment $created.id
@@ -681,7 +679,7 @@ function Sync-Macos {
     $deployedVersion = Get-MacVersion $policy.description
     if (-not $change.Added -and -not $change.Removed) { Set-Assignment $policy.id; return "unchanged v$deployedVersion" }
     # Removing entries cannot block anything new, so only an addition waits for the release age.
-    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays (Get-Date))) { return "skipped, $reason" }
+    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays ([datetime]::UtcNow))) { return "skipped, $reason" }
     $summary = "v$deployedVersion -> v$version, +$($change.Added)/-$($change.Removed) entries"
     # Declined at a -Confirm prompt, the old rules stay, so no inclusion may follow; -WhatIf only previews it.
     if (-not $script:Cmdlet.ShouldProcess($MacosPolicyName, "Update $summary")) { if ($WhatIfPreference) { Set-Assignment $policy.id }; return "would be updated: $summary" }
@@ -712,7 +710,7 @@ function Sync-Ioc {
     # Deleting indicators cannot block anything new, so only imports (new or changed indicators) wait for the release age.
     if ($diff.Upsert.Count -and $MinimumReleaseAgeDays -gt 0) {
         $version = (Get-WdacFacts (Get-RMMGuardFile 'wdac.xml' 'xml' -Fresh)).Version
-        if ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays (Get-Date)) { return "skipped, $reason" }
+        if ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays ([datetime]::UtcNow)) { return "skipped, $reason" }
     }
     $summary = "$($diff.Upsert.Count) to import ($($diff.Added) new), $($diff.Remove.Count) to delete, $($desired.Count) wanted"
     if (-not $script:Cmdlet.ShouldProcess('Defender indicators', $summary)) { return "would be updated: $summary" }
@@ -747,15 +745,17 @@ function Invoke-Sync {
         throw '-WdacPolicyName and -MacosPolicyName must differ: they are two separate Intune policies.'
     }
     $script:Auth = Resolve-Auth
-    if (-not (Get-Module -ListAvailable -Name Microsoft.Graph.Authentication)) { Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force -WhatIf:$false }
-    Import-Module Microsoft.Graph.Authentication
     # Both tokens up front: a federated token from a pipeline is short-lived.
     # A tenant without Defender for Endpoint cannot get this token; that fails the indicators only, not WDAC and macOS.
     $defenderError = $null
     if ($targets -contains 'Ioc' -and $script:Auth.Mode -ne 'Interactive') {
         try { $script:DefenderToken = Get-AccessToken 'https://api.securitycenter.microsoft.com' } catch { $defenderError = $_.Exception.Message }
     }
-    if ($targets -contains 'Wdac' -or $targets -contains 'Macos') { Connect-RMMGuardGraph }
+    if ($targets -contains 'Wdac' -or $targets -contains 'Macos') {
+        if (-not (Get-Module -ListAvailable -Name Microsoft.Graph.Authentication)) { Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force -WhatIf:$false }
+        Import-Module Microsoft.Graph.Authentication
+        Connect-RMMGuardGraph
+    }
     $script:Changelog = $MinimumReleaseAgeDays -gt 0 ? (Invoke-RestMethod "$script:Site/changelog.json") : @()
     $failed = 0
     foreach ($name in $targets) {

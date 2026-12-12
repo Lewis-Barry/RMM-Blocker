@@ -6,17 +6,15 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { bumpVersion } from "./sync-lolrmm.mjs";
 
-// Deny paths and macOS rules across all products, for the removed count in the changelog.
-const pathSet = data => JSON.stringify(Object.values(data.products).flatMap(product => [
-  ...(product.paths || []).map(path => path.toLowerCase()),
-  ...(product.macos?.rules || []).map(rule => JSON.stringify(rule)),
-]).sort());
+const winPaths = data => Object.values(data.products).flatMap(product => (product.paths || []).map(path => path.toLowerCase()));
+const macRules = data => Object.entries(data.products).flatMap(([name, product]) =>
+  (product.macos?.rules || []).map(rule => `${name}|${rule.teamId}|${rule.signingId || ""}`));
 
 // Everything that blocks, per product: the indicator CSV is built from domains and IPs, and -Exclude works per product,
 // so a value moving to another product changes what an excluding tenant blocks and needs its own version (and release date).
 const blockSet = data => JSON.stringify(Object.entries(data.products).flatMap(([name, product]) => [
   ...(product.paths || []).map(path => `path:${path.toLowerCase()}`),
-  ...(product.macos?.rules || []).map(rule => `macos:${JSON.stringify(rule)}`),
+  ...(product.macos?.rules || []).map(rule => `macos:${rule.teamId}|${rule.signingId || ""}`),
   ...[...(product.domains || []), ...(product.vendorDomains || [])].map(domain => `domain:${domain.toLowerCase()}`),
   ...(product.ips || []).map(ip => `ip:${ip}`),
 ].map(value => `${name}|${value}`)).sort());
@@ -29,7 +27,7 @@ export function bump(before, after) {
 // Domains and IPs as one lowercased list per product: they all end up as Defender indicators.
 const indicators = product => [...(product?.domains || []), ...(product?.vendorDomains || []), ...(product?.ips || [])].map(value => value.toLowerCase());
 
-// The changelog.json entry for a bump: what each product gained, plus a count of deny paths and indicators that went away.
+// The changelog.json entry for a bump: what each product gained, plus counts of removed paths/indicators and macOS rule changes.
 export function changelogEntry(before, after, version, date) {
   const lowered = (product, field) => new Set((product?.[field] || []).map(value => value.toLowerCase()));
   const products = Object.entries(after.products).map(([name, product]) => {
@@ -41,13 +39,19 @@ export function changelogEntry(before, after, version, date) {
       .filter(value => !seen.has(value.toLowerCase()) && seen.add(value.toLowerCase()));
     return { name, new: !old, paths: added("paths"), domains };
   }).filter(change => change.paths.length || change.domains.length);
-  const afterPaths = new Set(JSON.parse(pathSet(after)));
-  const removed = JSON.parse(pathSet(before)).filter(path => !afterPaths.has(path)).length;
+  const afterPaths = new Set(winPaths(after));
+  const removed = winPaths(before).filter(path => !afterPaths.has(path)).length;
   const afterIndicators = new Set(Object.values(after.products).flatMap(indicators));
   const removedIndicators = new Set(Object.values(before.products).flatMap(indicators).filter(value => !afterIndicators.has(value))).size;
+  const beforeMac = new Set(macRules(before));
+  const afterMac = new Set(macRules(after));
+  const addedMac = [...afterMac].filter(rule => !beforeMac.has(rule)).length;
+  const removedMac = [...beforeMac].filter(rule => !afterMac.has(rule)).length;
   const note = [
     removed && `${removed} deny path${removed === 1 ? "" : "s"} removed.`,
     removedIndicators && `${removedIndicators} indicator${removedIndicators === 1 ? "" : "s"} removed.`,
+    addedMac && `${addedMac} macOS rule${addedMac === 1 ? "" : "s"} added.`,
+    removedMac && `${removedMac} macOS rule${removedMac === 1 ? "" : "s"} removed.`,
   ].filter(Boolean).join(" ");
   return { version, date, source: "Manual edit", ...(note && { note }), products };
 }

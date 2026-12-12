@@ -47,6 +47,7 @@ const routes = {
     const data = parseMacProducts(JSON.parse(await load("products.json")));
     const covered = new Set(data.tools.map(tool => tool.name));
     const { retained } = filterMacRules(data, new Set([...excluded].filter(name => covered.has(name))));
+    if (!retained.length) throw new BadRequest("Every macOS tool is excluded; the policy would deny nothing.");
     return buildIntunePolicy(retained, data.version);
   }],
 };

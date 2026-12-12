@@ -192,3 +192,38 @@ test("bump also raises the version when a macOS rule is added or refined without
   const refined = { ...added, products: { Acme: { paths: ["*\\acme.exe"], macos: { ...macos, rules: [{ teamId: "ABCDEFGHIJ", signingId: "com.acme.agent" }] } } } };
   assert.equal(bump(added, refined).version, "1.0.0.10");
 });
+
+test("reject finds the lolRMM entry behind a newer macOS sync entry and stops at mainVersion", () => {
+  const data = { version: "1.0.0.11", products: { Beta: { paths: ["*\\Beta.exe"] }, Existing: { paths: ["*\\ex.exe"] } } };
+  const log = [
+    { version: "1.0.0.11", source: "Homebrew installers, codesign", note: "macOS rules added.", products: [] },
+    { version: "1.0.0.10", source: "lolrmm.io", products: [{ name: "Beta", tool: "Beta", new: true, paths: ["*\\Beta.exe"], domains: [] }] },
+    { version: "1.0.0.9", source: "lolrmm.io", products: [{ name: "Existing", tool: "Existing", new: true, paths: ["*\\ex.exe"], domains: [] }] },
+  ];
+  const result = reject(data, log, "Beta", "1.0.0.9");
+  assert.equal(result.removed, 1);
+  assert.equal(result.data.products.Beta, undefined);
+  assert.equal(result.data.version, "1.0.0.11");
+  assert.deepEqual(result.log.map(entry => entry.version), ["1.0.0.11", "1.0.0.9"]);
+  assert.equal(reject(result.data, result.log, "Existing", "1.0.0.9").removed, 0);
+});
+
+test("reject deletes a new product once even when two sync hits share its name", () => {
+  const data = { version: "1.0.0.10", products: { Dupe: { paths: ["*\\a.exe", "*\\b.exe"] } } };
+  const log = [{ version: "1.0.0.10", products: [
+    { name: "Dupe", tool: "Dupe1", new: true, paths: ["*\\a.exe"], domains: [] },
+    { name: "Dupe", tool: "Dupe2", new: false, paths: ["*\\b.exe"], domains: [] },
+  ] }];
+  const result = reject(data, log, "Dupe", "1.0.0.9");
+  assert.equal(result.removed, 2);
+  assert.deepEqual(result.tools, ["Dupe1", "Dupe2"]);
+  assert.equal("Dupe" in result.data.products, false);
+});
+
+test("changelogEntry records macOS rule additions and removals without counting them as Windows deny paths", () => {
+  const macos = { rules: [{ teamId: "ABCDEFGHIJ" }], source: "https://example.com/a.dmg", verified: "2026-01-01" };
+  const before = { version: "1.0.0.9", products: { Acme: { paths: ["*\\acme.exe"] } } };
+  const added = { version: "1.0.0.10", products: { Acme: { paths: ["*\\acme.exe"], macos } } };
+  assert.equal(changelogEntry(before, added, "1.0.0.10", "2026-01-01").note, "1 macOS rule added.");
+  assert.equal(changelogEntry(added, before, "1.0.0.11", "2026-01-02").note, "1 macOS rule removed.");
+});

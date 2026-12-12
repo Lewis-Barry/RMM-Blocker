@@ -1,5 +1,6 @@
 // Runs tests.html in headless Chrome/Edge with no dependencies: node run-tests.mjs [browser path]
 import { createServer } from "node:http";
+import { rmSync } from "node:fs";
 import { readFile, mkdtemp } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -19,11 +20,13 @@ const server = createServer(async (request, response) => {
 await new Promise(resolve => server.once("listening", resolve));
 
 const browserPath = process.argv[2] || process.env.BROWSER || "google-chrome";
+const userDataDir = await mkdtemp(join(tmpdir(), "rmm-tests-"));
 const browser = spawn(browserPath, [
   "--headless=new", "--disable-extensions", "--disable-features=msSmartScreenProtection", "--disable-gpu", "--no-first-run", "--no-sandbox", "--remote-debugging-port=0",
-  `--user-data-dir=${await mkdtemp(join(tmpdir(), "rmm-tests-"))}`, "--window-size=1400,900",
+  `--user-data-dir=${userDataDir}`, "--window-size=1400,900",
   `http://127.0.0.1:${server.address().port}/tests.html`,
 ], { stdio: ["ignore", "ignore", "pipe"] });
+const cleanup = () => { try { rmSync(userDataDir, { recursive: true, force: true }); } catch {} };
 const endpoint = await new Promise((resolve, reject) => {
   let log = "";
   browser.stderr.on("data", chunk => {
@@ -31,10 +34,19 @@ const endpoint = await new Promise((resolve, reject) => {
     const match = log.match(/DevTools listening on (ws:\/\/\S+)/);
     if (match) resolve(match[1]);
   });
-  browser.once("exit", () => reject(new Error(`Browser exited before DevTools was ready:\n${log}`)));
+  browser.once("exit", () => { cleanup(); reject(new Error(`Browser exited before DevTools was ready:\n${log}`)); });
 });
 
-const finish = code => { browser.kill(); server.close(); process.exit(code); };
+const finish = code => {
+  server.close();
+  const done = () => { cleanup(); process.exit(code); };
+  if (browser.exitCode !== null) done();
+  else {
+    browser.once("exit", done);
+    browser.kill();
+    setTimeout(done, 2000).unref();
+  }
+};
 setTimeout(() => { console.error("Timed out waiting for tests."); finish(1); }, 120000).unref();
 
 const pages = await (await fetch(endpoint.replace(/^ws(:\/\/[^/]+).*/, "http$1/json/list"))).json();

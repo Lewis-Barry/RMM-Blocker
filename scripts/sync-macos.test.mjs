@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registrable, matchCasks, decide, apply, summary } from "./sync-macos.mjs";
+import { toolPages } from "../tool-pages.mjs";
 
 const cask = (token, homepage, name = token) => ({ token, name: [name], homepage, url: `https://dl.example/${token}.pkg`, sha256: "x", version: "1.0" });
 const tool = (Name, Website) => ({ Name, Details: { Website } });
@@ -56,7 +57,17 @@ test("decide skips mixed signers, ad-hoc signatures, broad vendors and Team IDs 
   assert.match(decide("A", [sig("NONE", "a")], {}).skip, /ad-hoc/);
   assert.match(decide("A", [sig("UBF8T346G9", "a")], {}).skip, /Microsoft/);
   assert.match(decide("A", [sig("ABCDEFGHIJ", "a")], { B: { macos: { rules: [{ teamId: "ABCDEFGHIJ" }] } } }).skip, /already used by B/);
+  assert.match(decide("A", [sig("ABCDEFGHIJ", "a")], {}, [{ name: "B", teamId: "ABCDEFGHIJ" }]).skip, /already used by B/);
   assert.match(decide("A", [], {}).skip, /no Mach-O/);
+});
+
+test("toolPages names Signing IDs when a broad Team ID requires them", () => {
+  const pages = toolPages({
+    Cloudflare: { paths: ["*\\cloudflared.exe"], macos: { rules: [{ teamId: "68WVV388M8", signingId: "cloudflared" }], source: "https://x", verified: "2026-01-01" } },
+  }, "1.0.0.1");
+  const html = pages["tools/cloudflare.html"];
+  assert.match(html, /deny its 1 Signing ID under Apple Team ID <strong>68WVV388M8<\/strong>/);
+  assert.match(html, /Include both the Team ID and each Signing ID/);
 });
 
 test("apply writes the rule with cask, source and date and bumps the version once", () => {

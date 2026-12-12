@@ -438,9 +438,11 @@ for (const [id, [build, extension, type]] of Object.entries(macDownloads)) {
 async function copyWith(button, text, restore) {
   let state = "copied";
   try { await navigator.clipboard.writeText(text); } catch (error) { console.error(error); state = "copy-failed"; }
+  button.classList.remove("copied", "copy-failed");
   button.classList.add(state);
   if (restore) button.textContent = state === "copied" ? "Copied" : "Copy failed";
-  setTimeout(() => { button.classList.remove(state); if (restore) button.textContent = restore; }, 1500);
+  clearTimeout(button._copyTimer);
+  button._copyTimer = setTimeout(() => { button.classList.remove(state); if (restore) button.textContent = restore; }, 1500);
 }
 
 // A value shown as a button that copies itself.
@@ -492,6 +494,7 @@ byId("links-modal")?.addEventListener("click", event => {
 
 // The portal route: one block per tool with its Team ID and Signing IDs, each value a click-to-copy chip.
 let macListText = "";
+let macCopyLabel = "";
 byId("mac-rules-open")?.addEventListener("click", () => {
   const retained = macRetained();
   macListText = ["Team ID\tSigning ID\tTools", ...retained.map(rule => `${rule.teamId}\t${rule.signingId || ""}\t${rule.names.join("; ")}`)].join("\n");
@@ -519,14 +522,15 @@ byId("mac-rules-open")?.addEventListener("click", () => {
     if (signingIds.length) item.append(...line(signingIds.length === 1 ? "Signing ID" : "Signing IDs", signingIds));
     return item;
   }));
-  byId("mac-copy").textContent = `Copy ${retained.length} rule${retained.length === 1 ? "" : "s"}`;
+  macCopyLabel = `Copy ${retained.length} rule${retained.length === 1 ? "" : "s"}`;
+  byId("mac-copy").textContent = macCopyLabel;
   byId("mac-modal").showModal();
 });
 byId("mac-close")?.addEventListener("click", () => byId("mac-modal").close());
 byId("mac-modal")?.addEventListener("click", event => {
   if (event.target === byId("mac-modal")) byId("mac-modal").close();
 });
-byId("mac-copy")?.addEventListener("click", () => copyWith(byId("mac-copy"), macListText, byId("mac-copy").textContent));
+byId("mac-copy")?.addEventListener("click", () => copyWith(byId("mac-copy"), macListText, macCopyLabel));
 
 byId("search").addEventListener("input", () => update());
 byId("filter").addEventListener("change", () => update());
@@ -589,17 +593,7 @@ byId("kql-modal")?.addEventListener("click", event => {
   if (event.target === byId("kql-modal")) byId("kql-modal").close();
 });
 
-byId("kql-copy")?.addEventListener("click", async () => {
-  const button = byId("kql-copy");
-  try {
-    await navigator.clipboard.writeText(kqlText);
-  } catch (error) {
-    console.error(error);
-    return;
-  }
-  button.textContent = "Copied";
-  setTimeout(() => { button.textContent = "Copy query"; }, 1500);
-});
+byId("kql-copy")?.addEventListener("click", () => copyWith(byId("kql-copy"), kqlText, "Copy query"));
 
 async function initialize() {
   try {

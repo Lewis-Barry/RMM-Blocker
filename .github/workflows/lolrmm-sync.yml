@@ -32,16 +32,25 @@ jobs:
         run: |
           node scripts/sync-lolrmm.mjs > "$RUNNER_TEMP/summary.md"
           if git diff --quiet -- products.json changelog.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Regenerate, verify and open pull request
+      - name: Regenerate and verify
         if: steps.sync.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           # Pull requests opened with the default token do not start other workflows, so verify here.
           node build.mjs
           node build.mjs --check
-          node --test scripts/*.test.mjs
+          node --test scripts/*.test.mjs worker/*.test.mjs
           node run-tests.mjs google-chrome
+      - name: Pester (automation)
+        if: steps.sync.outputs.changed == 'true'
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force
+          Invoke-Pester -Path automation -CI
+      - name: Open or update pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           VERSION=$(node -p "require('./products.json').version")
           BRANCH=lolrmm-sync
           git config user.name "github-actions[bot]"
@@ -89,15 +98,24 @@ jobs:
           node scripts/sync-macos.mjs > "$RUNNER_TEMP/macos.md"
           cat "$RUNNER_TEMP/macos.md"
           if git diff --quiet -- products.json changelog.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Regenerate, verify and update the pull request
+      - name: Regenerate and verify
+        if: steps.macos.outputs.changed == 'true'
+        run: |
+          node build.mjs
+          node build.mjs --check
+          node --test scripts/*.test.mjs worker/*.test.mjs
+          node run-tests.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+      - name: Pester (automation)
+        if: steps.macos.outputs.changed == 'true'
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force
+          Invoke-Pester -Path automation -CI
+      - name: Commit and update pull request
         if: steps.macos.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node build.mjs
-          node build.mjs --check
-          node --test scripts/*.test.mjs
-          node run-tests.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
           VERSION=$(node -p "require('./products.json').version")
           BRANCH=lolrmm-sync
           git config user.name "github-actions[bot]"

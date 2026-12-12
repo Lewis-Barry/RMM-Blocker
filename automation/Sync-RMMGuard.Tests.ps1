@@ -833,7 +833,7 @@ Describe 'Second review' {
     Context 'release age only for additions (I1)' {
         BeforeEach {
             $MinimumReleaseAgeDays = 7
-            $script:Changelog = @([pscustomobject]@{ version = $script:Version; date = (Get-Date).AddDays(-1).ToString('yyyy-MM-dd') })
+            $script:Changelog = @([pscustomobject]@{ version = $script:Version; date = [datetime]::UtcNow.AddDays(-1).ToString('yyyy-MM-dd') })
             Confirm $false
         }
         Context 'WDAC' {
@@ -1008,7 +1008,7 @@ Describe 'Third review' {
         function WdacSettings([string]$Xml) { [pscustomobject]@{ value = @((New-WdacBody 'n' 'd' $Xml).settings | ConvertTo-Json -Depth 32 | ConvertFrom-Json) } }
         function Confirm([bool]$Answer) { $script:Cmdlet = [pscustomobject]@{ Answer = $Answer } | Add-Member ScriptMethod ShouldProcess { $this.Answer } -PassThru }
         $script:P = 'aaaaaaaa-0000-0000-0000-000000000001'
-        $script:Young = @([pscustomobject]@{ version = $script:Version; date = (Get-Date).AddDays(-1).ToString('yyyy-MM-dd') })
+        $script:Young = @([pscustomobject]@{ version = $script:Version; date = [datetime]::UtcNow.AddDays(-1).ToString('yyyy-MM-dd') })
     }
     BeforeEach {
         $WdacPolicyName = 'RMM Guard - WDAC'; $MacosPolicyName = 'Block RMM tools (macOS)'; $Exclude = @()
@@ -1196,6 +1196,15 @@ Describe 'Third review' {
             Should -Invoke Sync-Macos -Times 1 -Exactly
             Should -Invoke Sync-Ioc -Times 0 -Exactly
             Should -Invoke Write-Host -ParameterFilter { "$Object" -like 'Ioc: FAILED*AADSTS500011*' }
+        }
+        It 'skips the Graph module when only syncing Defender indicators' {
+            $Target = @('Ioc')
+            Mock Resolve-Auth { @{ Mode = 'Secret' } }
+            Mock Get-AccessToken { 'tok' }
+            Invoke-Sync
+            Should -Invoke Import-Module -Times 0 -Exactly
+            Should -Invoke Connect-RMMGuardGraph -Times 0 -Exactly
+            Should -Invoke Sync-Ioc -Times 1 -Exactly
         }
     }
 

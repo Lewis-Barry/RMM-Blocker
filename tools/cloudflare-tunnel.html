@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and a macOS Team ID. Free policy builder.">
+  <meta name="description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and 1 macOS Signing ID. Free policy builder.">
   <meta name="theme-color" content="#1b1b1f">
   <title>How to Block Cloudflare Tunnel with Intune and Defender | RMM Guard</title>
   <meta name="author" content="Lewis Barry, Microsoft MVP for Intune">
   <link rel="canonical" href="https://rmmguard.com/tools/cloudflare-tunnel.html">
   <meta property="og:title" content="How to Block Cloudflare Tunnel with Intune and Defender | RMM Guard">
-  <meta property="og:description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and a macOS Team ID. Free policy builder.">
+  <meta property="og:description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and 1 macOS Signing ID. Free policy builder.">
   <meta property="og:url" content="https://rmmguard.com/tools/cloudflare-tunnel.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rmmguard.com/social-card.png">
   <meta property="og:site_name" content="RMM Guard">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Block Cloudflare Tunnel with Intune and Defender | RMM Guard">
-  <meta name="twitter:description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and a macOS Team ID. Free policy builder.">
+  <meta name="twitter:description" content="Block Cloudflare Tunnel with Intune and Defender: 1 Windows App Control (WDAC) deny rule, 10 Defender network indicators and 1 macOS Signing ID. Free policy builder.">
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://conditionalaccess.uk/#author","name":"Lewis Barry","url":"https://conditionalaccess.uk/about/","jobTitle":"Principal Security Architect, Microsoft MVP for Intune","description":"Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.","image":{"@type":"ImageObject","url":"https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"},"sameAs":["https://www.linkedin.com/in/lewis-barry/","https://inforcer.com/"]},{"@type":"WebSite","@id":"https://rmmguard.com/#website","name":"RMM Guard","url":"https://rmmguard.com/","author":{"@id":"https://conditionalaccess.uk/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RMM Guard","item":"https://rmmguard.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rmmguard.com/tools/"},{"@type":"ListItem","position":3,"name":"Cloudflare Tunnel","item":"https://rmmguard.com/tools/cloudflare-tunnel.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
@@ -46,7 +46,7 @@
   <main id="main" class="container tool-main" tabindex="-1">
     <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / Cloudflare Tunnel</p>
     <h1>How to block Cloudflare Tunnel with Intune and Defender</h1>
-    <p class="lead">To block Cloudflare Tunnel, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 1 file path, import its <strong>10 domains</strong> as Microsoft Defender block indicators and on macOS deny Apple Team ID <strong>68WVV388M8</strong>. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.23.</p>
+    <p class="lead">To block Cloudflare Tunnel, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 1 file path, import its <strong>10 domains</strong> as Microsoft Defender block indicators and on macOS deny its 1 Signing ID under Apple Team ID <strong>68WVV388M8</strong>. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.23.</p>
     <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks Cloudflare Tunnel</a></div>
     <section class="help-step">
       <h2>Which files does Cloudflare Tunnel run from on Windows?</h2>
@@ -60,7 +60,7 @@
     </section>
     <section class="help-step">
       <h2>How do I block Cloudflare Tunnel on a Mac?</h2>
-      <p>Deny its code signature in the Intune settings catalog. Needs macOS 27 and a supervised Mac. <a href="./help-macos.html">macOS guide</a>.</p>
+      <p>Deny its code signature in the Intune settings catalog. Include both the Team ID and each Signing ID so other software from this vendor is not blocked. Needs macOS 27 and a supervised Mac. <a href="./help-macos.html">macOS guide</a>.</p>
       <table class="facts"><tr><th>Apple Team ID</th><td><code>68WVV388M8</code></td></tr><tr><th>Signing ID</th><td><code>cloudflared</code></td></tr><tr><th>Read from</th><td>https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-darwin-amd64.tgz</td></tr><tr><th>Last verified</th><td>2026-11-08</td></tr></table>
     </section>
     <section class="help-step">
