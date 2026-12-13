@@ -46,12 +46,12 @@
   <main id="main" class="container tool-main" tabindex="-1">
     <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / LogMeIn / GoToMyPC / Rescue</p>
     <h1>How to block LogMeIn / GoToMyPC / Rescue with Intune and Defender</h1>
-    <p class="lead">To block LogMeIn / GoToMyPC / Rescue, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 19 file paths, import its <strong>8 domains</strong> as Microsoft Defender block indicators and on macOS deny Apple Team ID <strong>GFNFVT632V</strong>. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.23.</p>
+    <p class="lead">To block LogMeIn / GoToMyPC / Rescue, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 19 file paths, import its <strong>8 domains</strong> as Microsoft Defender block indicators and on macOS deny Apple Team ID <strong>GFNFVT632V</strong>. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.24.</p>
     <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks LogMeIn / GoToMyPC / Rescue</a></div>
     <section class="help-step">
       <h2>Which files does LogMeIn / GoToMyPC / Rescue run from on Windows?</h2>
       <p>The policy denies these paths. Deploy it in Intune under <strong>Endpoint security → App Control for Business</strong>. <a href="./help.html">Step-by-step guide</a>.</p>
-      <ul class="mono-list"><li>*\logmein\*</li><li>*\gotomypc\*</li><li>*\gotomypc*.exe</li><li>*\lmi_rescue*.exe</li><li>*\support-logmeinrescue*.exe</li><li>*\g2host*.exe</li><li>*\g2comm*.exe</li><li>*\g2file*.exe</li><li>*\g2fileh*.exe</li><li>*\g2mainh*.exe</li><li>*\g2printh*.exe</li><li>*\g2quick*.exe</li><li>*\g2tray*.exe</li><li>*\gopcsrv*.exe</li><li>*\lmiguardiansvc*.exe</li><li>*\lmiignition*.exe</li><li>*\logmeinsystray*.exe</li><li>*\logmein*.exe</li><li>*\G2M.exe</li></ul>
+      <ul class="mono-list"><li>*\logmein\*</li><li>*\gotomypc\*</li><li>*\gotomypc*.exe</li><li>*\lmi_rescue.exe</li><li>*\lmi_rescue_srv.exe</li><li>*\support-logmeinrescue*.exe</li><li>*\g2host.exe</li><li>*\g2comm.exe</li><li>*\g2file.exe</li><li>*\g2fileh.exe</li><li>*\g2mainh.exe</li><li>*\g2printh.exe</li><li>*\g2quick.exe</li><li>*\g2tray.exe</li><li>*\gopcsrv.exe</li><li>*\lmiguardiansvc.exe</li><li>*\lmiignition.exe</li><li>*\logmein*.exe</li><li>*\G2M.exe</li></ul>
     </section>
     <section class="help-step">
       <h2>Which domains does LogMeIn / GoToMyPC / Rescue connect to?</h2>

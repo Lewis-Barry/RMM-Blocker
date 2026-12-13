@@ -32,8 +32,8 @@ const SYSTEM = new Set([
 
 const lower = value => value.toLowerCase();
 const normalize = name => lower(name).replace(/[^a-z0-9]/g, "");
-// Matches WDAC wildcards (*) against stored paths, case-insensitively.
-const globToRegExp = pattern => new RegExp(`^${pattern.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`, "i");
+// Matches WDAC wildcards (*) against stored paths, case-insensitively. Like App Control, * also matches across \.
+export const globToRegExp = pattern => new RegExp(`^${pattern.split("*").map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`, "i");
 export const bumpVersion = version => version.replace(/(\d+)$/, number => String(Number(number) + 1));
 // Words that describe a product type rather than a vendor, so they never link two products.
 const GENERIC_WORDS = new Set(["access", "agent", "client", "connect", "console", "control", "core", "cloud", "deploy", "desktop",
@@ -45,17 +45,27 @@ const words = text => tokens(text).filter(word => !GENERIC_WORDS.has(word));
 const rootLabel = domain => { const labels = lower(domain).replace(/^\*\./, "").split("."); return normalize(labels[labels.length - 2] || labels[0]); };
 
 // The Windows executables and network domains one lolRMM tool contributes, ignoring anything in the ignore set.
+// File names come from Artifacts.Disk (Windows entries) and Details.InstallationPaths (any entry naming an .exe).
+// A * that lolRMM writes in a file name (rustdesk*.exe) is kept as written; no wildcard is ever added. App Control lets
+// a * in the path match across folders, so *\agentu*.exe would block every .exe under a folder starting with "agentu".
 export function candidates(tool, ignore) {
   const paths = new Set();
   const domains = new Set();
   // lolRMM sometimes lists one file in two spellings; build.mjs rejects the same path twice under a product.
   const seen = new Set();
   if (ignore.has(lower(tool.Name))) return { paths, domains };
-  for (const disk of tool.Artifacts?.Disk || []) {
-    if (!/^Windows$/i.test(disk.OS) || typeof disk.File !== "string") continue;
-    const name = disk.File.split(/[\\/]/).pop();
-    const stem = lower(name.replace(/\.exe$/i, ""));
-    if (!/^[^*?<>]+\.exe$/i.test(name) || stem.length < 3 || GENERIC.has(stem) || SYSTEM.has(stem) || ignore.has(lower(name)) || seen.has(lower(name))) continue;
+  const files = [
+    ...(tool.Artifacts?.Disk || []).filter(disk => /^Windows$/i.test(disk.OS)).map(disk => disk.File),
+    ...(tool.Details?.InstallationPaths || []),
+  ];
+  for (const file of files) {
+    if (typeof file !== "string") continue;
+    const name = file.trim().split(/[\\/]/).pop();
+    // Only * survives: ?, [a-Z0-9], <random> and similar are regex or placeholder syntax App Control cannot express.
+    if (!/^[^?<>[\]{}|"^$]+\.exe$/i.test(name)) continue;
+    // The checks run on the name without its wildcards, so *agent*.exe is as generic as agent.exe.
+    const stem = lower(name.replace(/\.exe$/i, "").replace(/\*/g, ""));
+    if (stem.length < 3 || GENERIC.has(stem) || SYSTEM.has(stem) || ignore.has(lower(name)) || seen.has(lower(name))) continue;
     seen.add(lower(name));
     paths.add(`*\\${name}`);
   }

@@ -46,12 +46,12 @@
   <main id="main" class="container tool-main" tabindex="-1">
     <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / Syncro</p>
     <h1>How to block Syncro with Intune and Defender</h1>
-    <p class="lead">To block Syncro, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 8 file paths and import its <strong>9 domains</strong> as Microsoft Defender block indicators. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.23.</p>
+    <p class="lead">To block Syncro, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 8 file paths and import its <strong>9 domains</strong> as Microsoft Defender block indicators. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.24.</p>
     <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks Syncro</a></div>
     <section class="help-step">
       <h2>Which files does Syncro run from on Windows?</h2>
       <p>The policy denies these paths. Deploy it in Intune under <strong>Endpoint security → App Control for Business</strong>. <a href="./help.html">Step-by-step guide</a>.</p>
-      <ul class="mono-list"><li>*\repairtech\syncro\*</li><li>*\syncrosetup*.exe</li><li>*\Syncro.Service*.exe</li><li>*\SyncroLive.Agent*.exe</li><li>*\Syncro.Overmind.Service*.exe</li><li>*\Syncro.App.Runner*.exe</li><li>*\Syncro.Installer*.exe</li><li>*\SyncroLive.Service*.exe</li></ul>
+      <ul class="mono-list"><li>*\repairtech\syncro\*</li><li>*\syncrosetup.exe</li><li>*\Syncro.Service.exe</li><li>*\SyncroLive.Agent.exe</li><li>*\Syncro.Overmind.Service.exe</li><li>*\Syncro.App.Runner.exe</li><li>*\Syncro.Installer.exe</li><li>*\SyncroLive.Service.exe</li></ul>
     </section>
     <section class="help-step">
       <h2>Which domains does Syncro connect to?</h2>
