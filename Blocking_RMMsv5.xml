@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <SiPolicy PolicyType="Base Policy" xmlns="urn:schemas-microsoft-com:sipolicy">
-  <VersionEx>1.0.0.24</VersionEx>
+  <VersionEx>1.0.0.25</VersionEx>
   <PolicyID>{01A11AD0-7091-7896-89DD-447C515BCB5D}</PolicyID>
   <BasePolicyID>{01A11AD0-7091-7896-89DD-447C515BCB5D}</BasePolicyID>
   <PlatformID>{2E07F7E4-194C-4D20-B7C9-6F44A6C5A234}</PlatformID>
@@ -588,7 +588,7 @@
     <Deny ID="ID_DENY_A_A0B094493B818E3B335152CB75CDBEEE" FriendlyName="N-able / SolarWinds" FilePath="*\BASupApp.exe" />
     <Deny ID="ID_DENY_A_3CC0611BE578AE3FE4F42365308EB973" FriendlyName="N-able / SolarWinds" FilePath="*\BASupAppSrvc.exe" />
     <Deny ID="ID_DENY_A_DB77A819AA717D315F7B4393AB59ED98" FriendlyName="N-able / SolarWinds" FilePath="*\tcintegratorcommhelper.exe" />
-    <Deny ID="ID_DENY_A_4F33F95A5702CCF44A64954A06D72047" FriendlyName="N-able / SolarWinds" FilePath="*\ncstreamer.exe" />
+    <Deny ID="ID_DENY_A_4F33F95A5702CCF44A64954A06D72047" FriendlyName="N-able / SolarWinds; NinjaOne / NinjaRMM" FilePath="*\ncstreamer.exe" />
     <Deny ID="ID_DENY_A_7E2717C681E64CD20E3C069F7948B2DF" FriendlyName="N-able / SolarWinds" FilePath="*\basupsrvcupdater.exe" />
     <Deny ID="ID_DENY_A_19615A79A5AB4A836F7B5ED487C75581" FriendlyName="N-able / SolarWinds" FilePath="*\winwvc.exe" />
     <Deny ID="ID_DENY_A_1A60B9134738660C57D8B0885A0ACE57" FriendlyName="N-able / SolarWinds" FilePath="*\AgentMaint.exe" />
