@@ -6,8 +6,6 @@ import { buildSyncCommand } from "./automation.js";
 
 const byId = id => document.getElementById(id);
 const excluded = new Set();
-// Single shared paths excluded from the WDAC export only; the tools that share them stay blocked.
-const excludedRules = new Set();
 // The browser page shares this script without the IOC panel; each page's body names the XML to load.
 const hasIocs = !!byId("link-iocs");
 // Platform choice: both on by default, macOS loads products.json when ticked. Both share the one selection.
@@ -300,21 +298,6 @@ function makeTool(tool, index) {
   warning.className = "shared-warning";
   warning.id = `shared-warning-${index}`;
   warning.hidden = true;
-  // A path that several tools share gets its own tick box, so one clashing file can go without excluding a tool.
-  const shared = tool.rules.filter(rule => rule.names.length > 1).map(rule => {
-    const item = document.createElement("label");
-    item.className = "shared-rule";
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.addEventListener("change", () => {
-      if (box.checked) excludedRules.add(rule.id);
-      else excludedRules.delete(rule.id);
-      update();
-    });
-    const others = rule.names.filter(other => other !== tool.name).join(", ");
-    item.append(box, ` Exclude only ${rule.path} (also ${others})`);
-    return { rule, box, item };
-  });
   const iocCount = document.createElement("p");
   iocCount.className = "rule-count ioc-count";
   iocCount.id = `ioc-coverage-${index}`;
@@ -339,28 +322,23 @@ function makeTool(tool, index) {
     expand.setAttribute("aria-expanded", String(!detail.hidden));
     if (!detail.hidden) showIocs();
   });
-  row.append(top, ...shared.map(item => item.item), warning, iocCount, macCount, detail);
+  row.append(top, warning, iocCount, macCount, detail);
   return {
-    tool, row, checkbox, counts, ruleSummary, warning, shared, platform, state, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
+    tool, row, checkbox, counts, ruleSummary, warning, platform, state, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
     macCount, macRules: [], macSearchText: "",
     searchText: `${tool.name} ${tool.rules.map(rule => `${rule.path} ${rule.path.replaceAll("*", "")}`).join(" ")}`.toLowerCase(),
   };
 }
 
 function update() {
-  const ids = excludedRuleIds(policy, excluded, excludedRules);
+  const ids = excludedRuleIds(policy, excluded);
   const query = byId("search").value.trim().toLowerCase();
   const filter = document.querySelector('input[name="filter"]:checked').value;
   let visible = 0;
   let eligible = 0;
   for (const entry of tools) {
     const selected = excluded.has(entry.tool.name);
-    const sharedRemoved = entry.tool.rules.filter(rule => ids.has(rule.id) && rule.names.length > 1 && !excludedRules.has(rule.id));
-    // Once a tool exclusion has removed the path, the tick box has nothing to change, so it hides and the warning explains.
-    for (const { rule, box, item } of entry.shared) {
-      box.checked = excludedRules.has(rule.id);
-      item.hidden = selected || (ids.has(rule.id) && !excludedRules.has(rule.id));
-    }
+    const sharedRemoved = entry.tool.rules.filter(rule => ids.has(rule.id) && rule.names.length > 1);
     entry.checkbox.checked = selected;
     entry.row.classList.toggle("excluded", selected);
     entry.state.textContent = selected ? "Excluded" : "Blocked";
@@ -381,15 +359,12 @@ function update() {
   byId("excluded-count").textContent = excluded.size;
   byId("blocked-count").textContent = `the other ${policy.tools.length - excluded.size}`;
   byId("removed-count").textContent = ids.size;
-  byId("reset").disabled = !excluded.size && !excludedRules.size;
+  byId("reset").disabled = !excluded.size;
   byId("results").textContent = `${visible} / ${eligible} tools`;
   byId("empty").hidden = visible !== 0;
-  byId("selection-details").hidden = !excluded.size && !excludedRules.size;
-  byId("selection-summary").textContent = excludedRules.size
-    ? `Excluded tools and paths (${excluded.size + excludedRules.size})`
-    : `Excluded tools (${excluded.size})`;
-  const rulePaths = policy.rules.filter(rule => excludedRules.has(rule.id)).map(rule => `${rule.path} (path only)`);
-  byId("selection-list").replaceChildren(...[...[...excluded].sort(), ...rulePaths].map(name => {
+  byId("selection-details").hidden = !excluded.size;
+  byId("selection-summary").textContent = `Excluded tools (${excluded.size})`;
+  byId("selection-list").replaceChildren(...[...excluded].sort().map(name => {
     const item = document.createElement("li");
     item.textContent = name;
     return item;
@@ -523,8 +498,6 @@ byId("links-open")?.addEventListener("click", () => {
   byId("links-scope").textContent = excluded.size
     ? `minus your ${excluded.size} excluded tool${excluded.size === 1 ? "" : "s"}`
     : "in full, because no tools are excluded";
-  // The Worker filters by tool name only, so single-path exclusions never reach the links.
-  if (excludedRules.size) byId("links-scope").textContent += `; your ${excludedRules.size} single-path exclusion${excludedRules.size === 1 ? " is" : "s are"} in the downloaded XML only`;
   byId("links-modal-list").replaceChildren(...[
     ["WDAC policy", "XML", "wdac.xml"],
     ["Defender indicators", "one CSV with every row; split it for the portal's 500-row import limit", "iocs.csv"],
@@ -599,15 +572,15 @@ byId("link-windows")?.addEventListener("change", () => {
   if (!byId("link-windows").checked && !macOn()) byId("link-windows").checked = true;
   update();
 });
-byId("reset").addEventListener("click", () => { excluded.clear(); excludedRules.clear(); update(); });
+byId("reset").addEventListener("click", () => { excluded.clear(); update(); });
 byId("link-iocs")?.addEventListener("change", enableIocs);
 if (hasIocs) window.addEventListener("pagehide", releaseIocDownloads);
 window.addEventListener("pageshow", () => { if (policy) update(); });
 byId("download").addEventListener("click", () => {
   try {
-    const xml = exportPolicy(policy, excluded, excludedRules);
+    const xml = exportPolicy(policy, excluded);
     const name = policyFile.split("/").pop();
-    saveFile(xml, excluded.size || excludedRules.size ? name.replace(/\.xml$/, "_custom.xml") : name, "application/xml;charset=utf-8");
+    saveFile(xml, excluded.size ? name.replace(/\.xml$/, "_custom.xml") : name, "application/xml;charset=utf-8");
     byId("error").hidden = true;
   } catch (error) {
     showError(error);

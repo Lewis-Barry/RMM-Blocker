@@ -134,8 +134,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .excluded .tool-state { border-color: var(--accent); color: var(--ink); }
 .tool > p { margin: 0; padding: 0 16px 8px 52px; }
 .shared-warning, .unclassified-warning { color: var(--warning); font-size: .875rem; }
-.shared-rule[hidden] { display: none; }
-.shared-rule { display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 0 16px 8px 52px; color: var(--warning); font-size: .875rem; overflow-wrap: anywhere; }
 /* The opened panel is the darkest surface, so it reads as a drawer under the row; each list is a lighter box on it. */
 .tool-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; gap: 12px 24px; padding: 10px 16px 14px 52px; background: var(--page); border-top: 1px solid var(--line); }
 .detail-group { min-width: 0; }

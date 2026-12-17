@@ -549,17 +549,6 @@ async function run() {
         "Unselected product's filename rules removed");
       verifyExport(policy, new Set([control, automate, "Dameware", "N-able / SolarWinds"]));
     });
-    test("A single shared path can be excluded without excluding either tool", () => {
-      const shared = policy.rules.find(rule => rule.path.toLowerCase() === "*\\ncstreamer.exe");
-      assert(shared.names.length > 1, "ncstreamer.exe is no longer shared");
-      const ids = excludedRuleIds(policy, new Set(), new Set([shared.id]));
-      assert(ids.size === 1 && ids.has(shared.id), "Path exclusion removed other rules");
-      const document = new DOMParser().parseFromString(exportPolicy(policy, new Set(), new Set([shared.id])), "application/xml");
-      assert(!elements(document, "Deny").some(node => node.getAttribute("ID") === shared.id), "Shared path still denied");
-      assert(!elements(document, "FileRuleRef").some(node => node.getAttribute("RuleID") === shared.id), "Shared path still referenced");
-      assert(elements(document, "Deny").length === policy.rules.length - 1, "Other deny rules changed");
-      expectError(() => excludedRuleIds(policy, new Set(), new Set(["ID_NOPE"])), "Unknown rule selection");
-    });
     test("Each tool individually removes exactly its deny rules and all references", () => {
       for (const tool of policy.tools) verifyExport(policy, new Set([tool.name]));
     });
