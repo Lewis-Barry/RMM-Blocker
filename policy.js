@@ -53,16 +53,21 @@ export function parsePolicy(source) {
   };
 }
 
-export function excludedRuleIds(policy, excludedTools) {
+// excludedRules holds single rule IDs, so a path shared by several tools can go without excluding any tool.
+export function excludedRuleIds(policy, excludedTools, excludedRules = new Set()) {
   const knownTools = new Set(policy.tools.map(tool => tool.name));
   for (const name of excludedTools) {
     if (!knownTools.has(name)) throw new Error(`Unknown tool selection: ${name}`);
   }
-  return new Set(policy.rules.filter(rule => rule.names.some(name => excludedTools.has(name))).map(rule => rule.id));
+  const knownRules = new Set(policy.rules.map(rule => rule.id));
+  for (const id of excludedRules) {
+    if (!knownRules.has(id)) throw new Error(`Unknown rule selection: ${id}`);
+  }
+  return new Set(policy.rules.filter(rule => excludedRules.has(rule.id) || rule.names.some(name => excludedTools.has(name))).map(rule => rule.id));
 }
 
-export function exportPolicy(policy, excludedTools) {
-  const ids = excludedRuleIds(policy, excludedTools);
+export function exportPolicy(policy, excludedTools, excludedRules = new Set()) {
+  const ids = excludedRuleIds(policy, excludedTools, excludedRules);
   if (!ids.size) return policy.source;
   const document = policy.document.cloneNode(true);
   const removeNode = node => {
