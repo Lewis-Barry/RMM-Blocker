@@ -60,31 +60,46 @@ function saveFile(text, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function makeRuleItem(value, kind) {
-  const item = document.createElement("li");
-  const path = document.createElement("code");
-  path.textContent = value;
-  const type = document.createElement("span");
-  type.className = "rule-type";
-  type.textContent = kind;
-  item.append(path, type);
-  return item;
+// One titled, copyable list in a tool's expanded panel: a heading with a count and Copy, then one value per line.
+function makeGroup(title, toolName, listClass) {
+  const group = document.createElement("section");
+  group.className = "detail-group";
+  const heading = document.createElement("h4");
+  const count = document.createElement("span");
+  count.className = "detail-count";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy-button";
+  copy.textContent = "Copy";
+  copy.setAttribute("aria-label", `${title}: copy list for ${toolName}`);
+  const list = document.createElement("pre");
+  list.className = `detail-list ${listClass}`;
+  const code = document.createElement("code");
+  list.append(code);
+  copy.addEventListener("click", () => copyWith(copy, code.textContent, "Copy"));
+  heading.append(`${title} `, count, copy);
+  group.append(heading, list);
+  return { group, set(values) { code.textContent = values.join("\n"); count.textContent = values.length; } };
 }
 
 function attachIocDetails() {
   for (const entry of tools) {
     entry.iocs = iocData.indicators.filter(indicator => indicator.tools.includes(entry.tool.name));
     entry.iocSearchText = entry.iocs.map(indicator => indicator.value).join(" ").toLowerCase();
-    const list = document.createElement("ul");
-    list.className = "compact-rule-list ioc-list";
-    list.setAttribute("role", "list");
-    for (const indicator of entry.iocs) {
-      list.append(makeRuleItem(indicator.value, indicator.type === "IpAddress" ? "IP address" : "Domain"));
-    }
-    const summary = document.createElement("summary");
-    summary.textContent = `IOCs (${entry.iocs.length})`;
-    summary.setAttribute("aria-label", `${summary.textContent} for ${entry.tool.name}`);
-    entry.iocDetails.replaceChildren(summary, list);
+    entry.iocGroup.set(entry.iocs.map(indicator => indicator.value));
+    entry.counts.textContent = [entry.ruleSummary, entry.iocs.length ? `${entry.iocs.length} IOC${entry.iocs.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
+  }
+}
+
+// Opening a tool's panel loads the indicators, so they can be read without turning on the CSV export.
+async function showIocs() {
+  if (!hasIocs || iocData) return;
+  try {
+    iocData = await loadIocsOnce();
+    attachIocDetails();
+    update();
+  } catch (error) {
+    console.error(error);
   }
 }
 
@@ -112,7 +127,7 @@ function downloadCsvs(skipped) {
 
 function openCsvChoice(unmatched) {
   pendingCsv = { skipped: new Set() };
-  byId("csv-modal-desc").textContent = "There is not a WDAC entry for every remote tool domain you could network block. Remove the tools you use within your business. Tick any indicator to leave it out of every CSV.";
+  byId("csv-modal-desc").textContent = "These domains and IPs belong to remote tools that have no WDAC entry. Tick each one your business uses to leave it out of every CSV.";
   byId("csv-modal-list").replaceChildren(...unmatched.map(({ indicator, part }) => {
     const item = document.createElement("li");
     const box = document.createElement("input");
@@ -145,7 +160,7 @@ function updateIocs() {
   }
   for (const entry of tools) {
     entry.iocCount.hidden = !enabled || !iocData || !!entry.iocs.length || !excluded.has(entry.tool.name);
-    entry.iocDetails.hidden = !enabled || !entry.iocs.length;
+    entry.iocGroup.group.hidden = !entry.iocs.length;
     entry.iocCount.classList.toggle("unclassified-warning", enabled && excluded.has(entry.tool.name) && !entry.iocs.length);
     entry.iocCount.textContent = "No linked IOCs.";
     entry.checkbox.setAttribute("aria-describedby",
@@ -228,69 +243,89 @@ function makeTool(tool, index) {
   row.className = "tool";
   const top = document.createElement("div");
   top.className = "tool-top";
-  const heading = document.createElement("div");
-  const name = document.createElement("h3");
-  name.className = "tool-title";
-  name.id = `tool-${index}`;
-  name.textContent = tool.name;
-  const counts = document.createElement("div");
-  counts.className = "rule-count";
-  counts.id = `rule-count-${index}`;
-  const folders = tool.rules.filter(rule => rule.kind === "Folder").length;
-  const filenames = tool.rules.length - folders;
-  counts.textContent = [
-    filenames ? `${filenames} filename${filenames === 1 ? "" : "s"}` : "",
-    folders ? `${folders} folder${folders === 1 ? "" : "s"}` : "",
-  ].filter(Boolean).join(" · ");
-  heading.append(name, counts);
-  const label = document.createElement("label");
-  label.className = "exclude-label";
+  const main = document.createElement("div");
+  main.className = "tool-body";
+  const pick = document.createElement("div");
+  pick.className = "exclude-label";
   const checkbox = document.createElement("input");
   checkbox.type = "checkbox";
+  checkbox.id = `exclude-${index}`;
   checkbox.setAttribute("aria-label", `Exclude ${tool.name} from block list`);
-  const action = document.createElement("span");
-  action.textContent = "Exclude";
   checkbox.addEventListener("change", () => {
     if (checkbox.checked) excluded.add(tool.name);
     else excluded.delete(tool.name);
     update();
   });
-  label.append(checkbox, action);
-  top.append(heading, label);
-  row.append(top);
+  const name = document.createElement("h3");
+  name.className = "tool-title";
+  name.id = `tool-${index}`;
+  const label = document.createElement("label");
+  label.htmlFor = checkbox.id;
+  label.textContent = tool.name;
+  name.append(label);
+  pick.append(checkbox, name);
+  const folders = tool.rules.filter(rule => rule.kind === "Folder").length;
+  const filenames = tool.rules.length - folders;
+  const ruleSummary = [
+    filenames ? `${filenames} filename${filenames === 1 ? "" : "s"}` : "",
+    folders ? `${folders} folder${folders === 1 ? "" : "s"}` : "",
+  ].filter(Boolean).join(" · ");
+  // The summary under the name is the button that opens the paths and indicators.
+  const expand = document.createElement("button");
+  expand.type = "button";
+  expand.className = "tool-expand";
+  expand.setAttribute("aria-expanded", "false");
+  expand.setAttribute("aria-controls", `tool-detail-${index}`);
+  expand.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  const prefix = document.createElement("span");
+  prefix.className = "visually-hidden";
+  prefix.textContent = `Paths and indicators for ${tool.name}: `;
+  const counts = document.createElement("span");
+  counts.className = "rule-count";
+  counts.id = `rule-count-${index}`;
+  counts.textContent = ruleSummary;
+  expand.append(prefix, counts);
+  main.append(pick, expand);
+  const platform = document.createElement("span");
+  platform.className = "tool-platform";
+  platform.hidden = true;
+  // The tick box already carries the state for assistive tech; this pill is the visual copy.
+  const state = document.createElement("span");
+  state.className = "tool-state";
+  state.setAttribute("aria-hidden", "true");
+  top.append(main, platform, state);
   const warning = document.createElement("p");
   warning.className = "shared-warning";
   warning.id = `shared-warning-${index}`;
   warning.hidden = true;
-  row.append(warning);
-  const details = document.createElement("details");
-  const summary = document.createElement("summary");
-  summary.textContent = "Execution rules";
-  summary.setAttribute("aria-label", `Execution rules for ${tool.name}`);
-  const list = document.createElement("ul");
-  list.className = "compact-rule-list execution-rule-list";
-  list.setAttribute("role", "list");
-  for (const rule of tool.rules) {
-    list.append(makeRuleItem(rule.path, rule.kind));
-  }
-  details.append(summary, list);
-  row.append(details);
   const iocCount = document.createElement("p");
   iocCount.className = "rule-count ioc-count";
   iocCount.id = `ioc-coverage-${index}`;
   iocCount.hidden = true;
-  const iocDetails = document.createElement("details");
-  iocDetails.hidden = true;
   const macCount = document.createElement("p");
   macCount.className = "rule-count ioc-count";
   macCount.id = `mac-coverage-${index}`;
   macCount.hidden = true;
-  const macDetails = document.createElement("details");
-  macDetails.hidden = true;
-  row.append(iocCount, iocDetails, macCount, macDetails);
+  const detail = document.createElement("div");
+  detail.className = "tool-detail";
+  detail.id = `tool-detail-${index}`;
+  detail.hidden = true;
+  const paths = makeGroup("Blocked paths", tool.name, "execution-rule-list");
+  paths.set(tool.rules.map(rule => rule.path));
+  const iocGroup = makeGroup("Network indicators", tool.name, "ioc-list");
+  iocGroup.group.hidden = true;
+  const macGroup = makeGroup("macOS denied binaries", tool.name, "mac-list");
+  macGroup.group.hidden = true;
+  detail.append(paths.group, iocGroup.group, macGroup.group);
+  expand.addEventListener("click", () => {
+    detail.hidden = !detail.hidden;
+    expand.setAttribute("aria-expanded", String(!detail.hidden));
+    if (!detail.hidden) showIocs();
+  });
+  row.append(top, warning, iocCount, macCount, detail);
   return {
-    tool, row, checkbox, counts, warning, iocCount, iocDetails, iocs: [], iocSearchText: "",
-    macCount, macDetails, macRules: [], macSearchText: "",
+    tool, row, checkbox, counts, ruleSummary, warning, platform, state, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
+    macCount, macRules: [], macSearchText: "",
     searchText: `${tool.name} ${tool.rules.map(rule => `${rule.path} ${rule.path.replaceAll("*", "")}`).join(" ")}`.toLowerCase(),
   };
 }
@@ -298,7 +333,7 @@ function makeTool(tool, index) {
 function update() {
   const ids = excludedRuleIds(policy, excluded);
   const query = byId("search").value.trim().toLowerCase();
-  const filter = byId("filter").value;
+  const filter = document.querySelector('input[name="filter"]:checked').value;
   let visible = 0;
   let eligible = 0;
   for (const entry of tools) {
@@ -306,6 +341,7 @@ function update() {
     const sharedRemoved = entry.tool.rules.filter(rule => ids.has(rule.id) && rule.names.length > 1);
     entry.checkbox.checked = selected;
     entry.row.classList.toggle("excluded", selected);
+    entry.state.textContent = selected ? "Excluded" : "Blocked";
     entry.warning.hidden = !sharedRemoved.length;
     entry.warning.textContent = selected
       ? `Shared folder also removed for ${[...new Set(sharedRemoved.flatMap(rule => rule.names).filter(name => name !== entry.tool.name))].join(", ")}. Other rules retained.`
@@ -316,11 +352,12 @@ function update() {
     if (onPlatform) eligible++;
     entry.row.hidden = !onPlatform || !searchText.includes(query) ||
       (filter === "excluded" && !selected) || (filter === "blocked" && selected);
-    entry.row.querySelector(".execution-rule-list").closest("details").hidden = !windowsOn();
+    entry.paths.group.hidden = !windowsOn();
     if (!entry.row.hidden) visible++;
   }
   byId("remaining-count").textContent = policy.rules.length - ids.size;
   byId("excluded-count").textContent = excluded.size;
+  byId("blocked-count").textContent = `the other ${policy.tools.length - excluded.size}`;
   byId("removed-count").textContent = ids.size;
   byId("reset").disabled = !excluded.size;
   byId("results").textContent = `${visible} / ${eligible} tools`;
@@ -345,10 +382,7 @@ function attachMacDetails() {
     entry.macRules = macTool ? macTool.rules : [];
     entry.macSearchText = entry.macRules.map(rule => rule.label).join(" ").toLowerCase();
     if (!macTool) continue;
-    const list = document.createElement("ul");
-    list.className = "compact-rule-list ioc-list";
-    list.setAttribute("role", "list");
-    for (const rule of entry.macRules) list.append(makeRuleItem(rule.label, rule.kind));
+    entry.macGroup.set(entry.macRules.map(rule => rule.label));
     const source = document.createElement("p");
     source.className = "muted";
     const link = document.createElement("a");
@@ -357,10 +391,7 @@ function attachMacDetails() {
     link.rel = "noopener noreferrer";
     link.textContent = `installer checked ${macTool.verified}`;
     source.append("Source: ", link);
-    const summary = document.createElement("summary");
-    summary.textContent = `macOS denied binaries (${entry.macRules.length})`;
-    summary.setAttribute("aria-label", `${summary.textContent} for ${entry.tool.name}`);
-    entry.macDetails.replaceChildren(summary, list, source);
+    entry.macGroup.group.append(source);
   }
 }
 
@@ -386,9 +417,11 @@ function updateMacs() {
   for (const entry of tools) {
     const covered = entry.macRules.length > 0;
     entry.macCount.hidden = !enabled || !macData || covered || !excluded.has(entry.tool.name);
-    entry.macDetails.hidden = !enabled || !covered;
+    entry.macGroup.group.hidden = !enabled || !covered;
+    entry.platform.hidden = false;
+    entry.platform.textContent = covered ? "Win · Mac" : "Win";
     entry.macCount.classList.toggle("unclassified-warning", !entry.macCount.hidden);
-    entry.macCount.textContent = "No macOS rules: not covered on Mac.";
+    entry.macCount.textContent = "No macOS rules.";
   }
   if (!enabled) { byId("mac-status").textContent = ""; return; }
   if (macLoading) { byId("mac-status").hidden = false; byId("mac-status").textContent = "Loading macOS rules..."; return; }
@@ -533,7 +566,7 @@ byId("mac-modal")?.addEventListener("click", event => {
 byId("mac-copy")?.addEventListener("click", () => copyWith(byId("mac-copy"), macListText, macCopyLabel));
 
 byId("search").addEventListener("input", () => update());
-byId("filter").addEventListener("change", () => update());
+for (const radio of document.querySelectorAll('input[name="filter"]')) radio.addEventListener("change", () => update());
 // At least one platform stays chosen, otherwise the list and every download would be empty.
 byId("link-windows")?.addEventListener("change", () => {
   if (!byId("link-windows").checked && !macOn()) byId("link-windows").checked = true;

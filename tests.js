@@ -157,12 +157,12 @@ async function testBuilder(policy, iocs) {
       for (const row of list.children) {
         const heading = row.querySelector(".tool-title");
         const checkbox = row.querySelector('input[type="checkbox"]');
-        const summary = row.querySelector("summary");
+        const expand = row.querySelector(".tool-expand");
         assert(row.tagName === "LI" && heading.tagName === "H3", "Row or heading semantics missing");
         assert(checkbox.labels.length === 1 && checkbox.getAttribute("aria-label").includes(heading.textContent),
           "Checkbox label does not identify its tool");
-        assert(summary.getAttribute("aria-label") === `Execution rules for ${heading.textContent}`,
-          "Disclosure name does not identify its tool");
+        assert(expand.textContent.includes(heading.textContent) && expand.getAttribute("aria-expanded") === "false" &&
+          byId(expand.getAttribute("aria-controls")).hidden, "Disclosure does not name its tool or control a closed panel");
         const descriptions = checkbox.getAttribute("aria-describedby").split(" ").map(byId);
         assert(descriptions.length && descriptions.every(element => element && !element.hidden),
           "Checkbox references missing or hidden descriptions");
@@ -170,26 +170,16 @@ async function testBuilder(policy, iocs) {
       assert(document.querySelector(".selection-count").getAttribute("aria-atomic") === "true",
         "Selection announcements lack context");
     });
-    test("Execution rules show compact path/type rows in one shaded, unbulleted group", () => {
+    test("Blocked paths list one path per line in a shaded box with a named copy button", () => {
       const rows = new Map([...byId("tool-list").children].map(row =>
         [row.querySelector(".tool-title").textContent, row]));
       for (const tool of policy.tools) {
         const list = rows.get(tool.name).querySelector(".execution-rule-list");
-        const style = frame.contentWindow.getComputedStyle(list);
-        assert(list.tagName === "UL" && list.getAttribute("role") === "list", "Rule list semantics missing");
-        assert(style.listStyleType === "none", "Rule bullets remain");
-        assert(style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.paddingLeft === "16px",
-          "Rules do not share a shaded container");
-        assert(list.children.length === tool.rules.length, "Displayed rules missing");
-        for (const [index, item] of [...list.children].entries()) {
-          assert(item.children.length === 2 && item.querySelector("code").textContent === tool.rules[index].path &&
-            item.querySelector(".rule-type").textContent === tool.rules[index].kind,
-          "Rule does not display only its original path and type");
-          const itemStyle = frame.contentWindow.getComputedStyle(item);
-          assert(itemStyle.backgroundColor === "rgba(0, 0, 0, 0)" && itemStyle.borderTopWidth === "0px" &&
-            parseFloat(itemStyle.paddingTop) <= 8 && parseFloat(itemStyle.paddingBottom) <= 8,
-          "Execution rule still uses a padded card");
-        }
+        assert(list.tagName === "PRE" && frame.contentWindow.getComputedStyle(list).backgroundColor !== "rgba(0, 0, 0, 0)",
+          "Paths do not share a shaded box");
+        assert(list.textContent === tool.rules.map(rule => rule.path).join("\n"), "Displayed paths differ from the policy");
+        assert(list.closest(".detail-group").querySelector(".copy-button").getAttribute("aria-label") === `Blocked paths: copy list for ${tool.name}`,
+          "Copy button does not identify its tool");
       }
     });
     const sharedSelection = document.querySelector('input[aria-label="Exclude ConnectWise Control / ScreenConnect from block list"]');
@@ -198,7 +188,7 @@ async function testBuilder(policy, iocs) {
       const warning = sharedSelection.closest(".tool").querySelector(".shared-warning");
       assert(!warning.hidden && sharedSelection.getAttribute("aria-describedby").split(" ").includes(warning.id),
         "Shared-folder warning is not associated with the control");
-      assert(sharedSelection.labels[0].textContent.trim() === "Exclude", "Checkbox label changes with its state");
+      assert(sharedSelection.labels[0].textContent === "ConnectWise Control / ScreenConnect", "Checkbox label changes with its state");
     });
     sharedSelection.click();
     test("Clearing an exclusion removes its hidden warning description", () => {
@@ -208,17 +198,16 @@ async function testBuilder(policy, iocs) {
     });
     test("Row text meets 4.5:1 contrast in both themes and selection states", () => {
       const row = selection.closest(".tool");
-      const details = row.querySelector("details");
+      const expand = row.querySelector(".tool-expand");
       const initialTheme = document.documentElement.dataset.theme;
-      const initialOpen = details.open;
       const style = element => frame.contentWindow.getComputedStyle(element);
       try {
-        details.open = true;
+        expand.click();
         for (const theme of ["dark", "light"]) {
           document.documentElement.dataset.theme = theme;
           for (const selected of [false, true]) {
             if (selection.checked !== selected) selection.click();
-            for (const element of row.querySelectorAll(".tool-title, .rule-count, .exclude-label span, summary, code, .rule-type, dt, dd")) {
+            for (const element of row.querySelectorAll(".tool-title, .rule-count, .tool-state, .tool-platform, .detail-group h4, .copy-button, code")) {
               if (element.closest("[hidden]")) continue;
               let surface = element;
               while (style(surface).backgroundColor === "rgba(0, 0, 0, 0)" && surface.parentElement) {
@@ -226,23 +215,35 @@ async function testBuilder(policy, iocs) {
               }
               assert(contrastRatio(style(element).color, style(surface).backgroundColor) >= 4.5,
                 `${theme}: insufficient contrast for ${element.textContent}`);
-              assert(parseFloat(style(element).fontSize) >= 14, "Row data text is smaller than 14px");
+              assert(!element.matches(".tool-title, .rule-count, code") || parseFloat(style(element).fontSize) >= 14, "Row data text is smaller than 14px");
             }
           }
         }
         assert(parseFloat(style(row.querySelector(".exclude-label")).minHeight) >= 44,
           "Exclusion target is smaller than 44px");
         const minimumDisclosureHeight = frame.contentWindow.matchMedia("(pointer: coarse)").matches ? 44 : 32;
-        assert(parseFloat(style(row.querySelector("summary")).minHeight) >= minimumDisclosureHeight,
+        assert(parseFloat(style(expand).minHeight) >= minimumDisclosureHeight,
           "Disclosure target is too small for the input device");
         assert(parseFloat(style(selection).width) >= 24 && parseFloat(style(selection).height) >= 24,
           "Checkbox is smaller than 24px");
       } finally {
         if (selection.checked) selection.click();
-        details.open = initialOpen;
+        expand.click();
         document.documentElement.dataset.theme = initialTheme;
       }
     });
+    const datto = selection.closest(".tool");
+    datto.querySelector(".tool-expand").click();
+    await waitFor(() => !datto.querySelector(".ioc-list").closest(".detail-group").hidden, "Opening a tool did not load its indicators");
+    test("Opening a tool shows its paths and indicators without enabling the CSV export", () => {
+      const expand = datto.querySelector(".tool-expand");
+      assert(expand.getAttribute("aria-expanded") === "true" && !byId(expand.getAttribute("aria-controls")).hidden, "Panel did not open");
+      assert(datto.querySelector(".ioc-list").textContent.split("\n").length === dattoCount, "Indicators missing from the opened panel");
+      assert(expand.textContent.includes(`${dattoCount} IOC`), "Row summary omits the indicator count");
+      assert(!byId("link-iocs").checked && byId("ioc-output").hidden && byId("ioc-status").hidden, "Reading indicators turned on the CSV export");
+      assert(byId("blocked-count").textContent === `the other ${policy.tools.length}`, "Intro count wrong");
+    });
+    datto.querySelector(".tool-expand").click();
     selection.click();
     const expectedRemoved = excludedRuleIds(policy, new Set(["Datto RMM / Autotask"])).size;
     test("Tool selection updates the final XML summary and exclusion review", () => {
@@ -284,31 +285,18 @@ async function testBuilder(policy, iocs) {
       assert(byId("ioc-status").textContent === `${keptCount} indicators kept · ${dattoCount} removed · ${csvCount(sizes.length)}`,
         "IOC summary stale");
       assert(byId("ioc-download").textContent === `Download ${csvCount(sizes.length)}`, "Wrong CSV batch count or download label");
-      assert(!selection.closest(".tool").querySelector("details").hidden, "XML rules not reviewable with IOC exports enabled");
+      assert(!selection.closest(".tool").querySelector(".execution-rule-list").closest(".detail-group").hidden, "XML rules not reviewable with IOC exports enabled");
     });
-    test("IOC disclosures identify their tool and show compact value/type rows in a shaded group", () => {
-      const details = selection.closest(".tool").querySelectorAll("details")[1];
-      assert(details.querySelector("summary").getAttribute("aria-label") === `IOCs (${dattoCount}) for Datto RMM / Autotask`,
-        "IOC disclosure name missing context");
+    test("Network indicators list one value per line under a copy button that names the tool", () => {
       for (const row of byId("tool-list").children) {
         const name = row.querySelector(".tool-title").textContent;
         const expected = iocs.indicators.filter(indicator => indicator.tools.includes(name));
         const list = row.querySelector(".ioc-list");
-        const style = frame.contentWindow.getComputedStyle(list);
-        assert(list.getAttribute("role") === "list" && style.listStyleType === "none",
-          "IOC list semantics missing or bullets remain");
-        assert(style.backgroundColor !== "rgba(0, 0, 0, 0)" && style.paddingLeft === "16px",
-          "IOCs do not share a shaded container");
-        assert(list.children.length === expected.length, "Displayed IOCs missing");
-        for (const [index, item] of [...list.children].entries()) {
-          assert(item.children.length === 2 && item.querySelector("code").textContent === expected[index].value &&
-            item.querySelector(".rule-type").textContent === (expected[index].type === "IpAddress" ? "IP address" : "Domain"),
-          "IOC does not display only its original value and type");
-          const itemStyle = frame.contentWindow.getComputedStyle(item);
-          assert(itemStyle.backgroundColor === "rgba(0, 0, 0, 0)" && itemStyle.borderTopWidth === "0px" &&
-            parseFloat(itemStyle.paddingTop) <= 8 && parseFloat(itemStyle.paddingBottom) <= 8,
-          "IOC still uses a padded card");
-        }
+        const group = list.closest(".detail-group");
+        assert(group.hidden === !expected.length, "Indicator group shown for a tool with no indicators, or hidden for one with them");
+        assert(list.textContent === expected.map(indicator => indicator.value).join("\n"), "Displayed IOCs differ from the CSVs");
+        assert(group.querySelector(".copy-button").getAttribute("aria-label") === `Network indicators: copy list for ${name}`,
+          "Copy button does not identify its tool");
       }
       assert(byId("tools").getAttribute("aria-busy") === "false", "Loaded tool region remains busy");
     });
@@ -366,8 +354,7 @@ async function testBuilder(policy, iocs) {
     });
     byId("search").value = "no-such-tool-regression";
     input(byId("search"));
-    byId("filter").value = "excluded";
-    change(byId("filter"));
+    document.querySelector('input[name="filter"][value="excluded"]').click();
     test("Search and filters never change the final exports", () => {
       assert(!byId("empty").hidden, "Empty search message missing");
       assert(selection.checked && byId("excluded-count").textContent === "1", "Search changed selection");
@@ -398,7 +385,7 @@ async function testBuilder(policy, iocs) {
     test("Downloading CSVs with unmatched indicators asks first and lists them all", () => {
       assert(byId("csv-modal").open, "Unmatched download did not prompt");
       assert(byId("csv-modal-list").children.length === unmatchedRows.length, "Prompt lists the wrong unmatched rows");
-      assert(byId("csv-modal-desc").textContent.startsWith("There is not a WDAC entry for every remote tool domain"), "Prompt helper text missing");
+      assert(byId("csv-modal-desc").textContent.startsWith("These domains and IPs belong to remote tools"), "Prompt helper text missing");
     });
     const leftOutRow = unmatchedRows[0];
     byId("csv-modal-list").querySelector("input").click();
@@ -843,15 +830,15 @@ async function testMacBuilder(policy) {
       assert(byId("link-windows").checked && byId("link-macos").checked, "Platform defaults wrong");
       assert(!byId("mac-card").hidden && !byId("wdac-card").hidden, "Cards do not follow the platform choice");
     });
-    const macRows = () => [...byId("tool-list").children].filter(row => !row.querySelector("details:last-of-type").hidden && row.textContent.includes("macOS denied"));
+    const macRows = () => [...byId("tool-list").children].filter(row => !row.querySelector(".mac-list").closest(".detail-group").hidden);
     test("Enabling macOS exports shows denied binaries for covered tools and both downloads", () => {
       assert(byId("mac-status").textContent.startsWith(`${data.rules.length} rules kept · 0 removed · ${data.tools.length} tools covered`), `Status wrong: ${byId("mac-status").textContent}`);
       assert(macRows().length === data.tools.length, `Covered rows ${macRows().length} differ from ${data.tools.length}`);
       assert(!byId("mac-download-intune").disabled && !byId("mac-rules-open").disabled, "Downloads disabled at start");
       assert(byId("mac-report-missing").href.includes("/issues/new?"), "Report link not prefilled");
       for (const row of macRows()) {
-        const summary = row.querySelector("details:last-of-type summary");
-        assert(summary.getAttribute("aria-label").endsWith(`for ${row.querySelector(".tool-title").textContent}`), "Disclosure does not identify its tool");
+        const copy = row.querySelector(".mac-list").closest(".detail-group").querySelector(".copy-button");
+        assert(copy.getAttribute("aria-label").endsWith(`for ${row.querySelector(".tool-title").textContent}`), "Disclosure does not identify its tool");
       }
     });
     const teamViewer = doc.querySelector('input[aria-label="Exclude TeamViewer from block list"]');
@@ -890,7 +877,7 @@ async function testMacBuilder(policy) {
       const visible = () => [...byId("tool-list").children].filter(row => !row.hidden);
       assert(visible().length === data.tools.length, `macOS-only shows ${visible().length}, expected ${data.tools.length}`);
       assert(byId("wdac-card").hidden && !byId("mac-card").hidden, "Cards do not follow a macOS-only choice");
-      assert(visible().every(row => row.querySelector(".execution-rule-list").closest("details").hidden), "Windows rules shown while Windows is off");
+      assert(visible().every(row => row.querySelector(".execution-rule-list").closest(".detail-group").hidden), "Windows rules shown while Windows is off");
       assert(byId("results").textContent === `${data.tools.length} / ${data.tools.length} tools`, "Result count ignores the platform");
       byId("link-macos").checked = false;
       change(byId("link-macos"));

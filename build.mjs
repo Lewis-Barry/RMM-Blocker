@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { iocHeaders, iocSources, serializeCsv } from "./ioc.js";
 // The page validates the same way, so a rule macOS would reject fails here before it is committed.
 import { validateMacos } from "./macos.js";
-import { covers, escape, slug, toolPages } from "./tool-pages.mjs";
+import { covers, escape, siteHeader, slug, toolPages } from "./tool-pages.mjs";
 
 const root = import.meta.dirname;
 const { version, products } = JSON.parse(readFileSync(join(root, "products.json"), "utf8"));
@@ -170,6 +170,11 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 
 ${Object.entries(products).map(([name, product]) => `- [${name}](https://rmmguard.com/tools/${slug(name)}.html) (${covers(product)})`).join("\n")}
 `;
+
+// Hand-written pages get the same header as the tool pages, so the nav cannot drift from page to page.
+for (const name of readdirSync(root).filter(name => name.endsWith(".html") && name !== "tests.html")) {
+  files[name] = readFileSync(join(root, name), "utf8").replaceAll("\r\n", "\n").replace(/  <header>[\s\S]*?<\/header>/, () => siteHeader(`./${name}`));
+}
 
 // Pages of tools that have left products.json.
 mkdirSync(join(root, "tools"), { recursive: true });

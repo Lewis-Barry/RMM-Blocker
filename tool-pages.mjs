@@ -4,6 +4,40 @@ const site = "https://rmmguard.com";
 
 export const escape = value => value.replace(/[&<>"]/g, char => `&${{ "&": "amp", "<": "lt", ">": "gt", '"': "quot" }[char]};`);
 export const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// The one site header. build.mjs writes it into every page, so edit it here and run node build.mjs.
+// current is the page's own link, such as "./help.html"; tool pages pass the Tools link.
+export const siteHeader = current => {
+  const link = (href, text) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${text}</a>`;
+  return `  <header>
+    <div class="container header-content">
+      <a class="brand" href="./index.html" aria-label="RMM Guard home">
+        <img class="brand-mark" src="./RMMBlocker.png" alt="">
+        <span>RMM Guard</span>
+      </a>
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          ${link("./index.html", "RMM")}
+          ${link("./tools/index.html", "Tools")}
+          ${link("./browsers.html", "Browsers")}
+          ${link("./changelog.html", "Changelog")}
+          <details class="nav-menu"${current.startsWith("./help") ? ' aria-current="page"' : ""}>
+            <summary>Help</summary>
+            <div class="nav-dropdown">
+              ${link("./help.html", "WDAC guide")}
+              ${link("./help-ioc.html", "Defender IOCs")}
+              ${link("./help-macos.html", "macOS")}
+              ${link("./help-automation.html", "Automation")}
+            </div>
+          </details>
+        </nav>
+        <span class="header-divider" aria-hidden="true"></span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
+        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>`;
+};
+
 export const covers = p => [
   p.paths?.length && "Windows",
   p.macos && "macOS",
@@ -50,28 +84,15 @@ const shell = ({ path, title, description, crumbs, main }) => {
   <script type="module" src="./theme.js"></script>
   <script type="module" src="./credits.js"></script>
   <script async src="./analytics.js"></script>
+  <script type="module" src="./nav.js"></script>
 </head>
 <body class="help-page">
   <a class="skip-link" href="./${path}#main">Skip to content</a>
-  <header>
-    <div class="container header-content">
-      <a class="brand" href="./index.html" aria-label="RMM Guard home">
-        <img class="brand-mark" src="./RMMBlocker.png" alt="">
-        <span>RMM Guard</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="Main navigation"><a href="./index.html">RMM</a><a href="./tools/index.html" aria-current="page">Tools</a><a href="./browsers.html">Browsers</a><a href="./help.html">Help</a><a href="./changelog.html">Changelog</a></nav>
-        <button id="credits-open" class="header-button" type="button" aria-haspopup="dialog">Credits &amp; licence</button>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
-        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </header>
+${siteHeader("./tools/index.html")}
   <main id="main" class="container tool-main" tabindex="-1">
 ${main}
   </main>
-  <footer><div class="container footer-content"><a href="./index.html">Back to the builder</a><a href="./tools/index.html">All tools</a><a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">Data from lolRMM <span aria-hidden="true">↗</span></a></div></footer>
+  <footer><div class="container footer-content"><a href="./index.html">Back to the builder</a><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./tools/index.html">All tools</a><a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">Data from lolRMM <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
 </body>
 </html>
 `;
