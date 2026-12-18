@@ -483,7 +483,6 @@
     <Deny ID="ID_DENY_A_A3DC5587125FF27C3CFCFD92BDC235EC" FriendlyName="Level" FilePath="*\Level\level.exe" />
     <Deny ID="ID_DENY_A_41120A6CE56DDBD622B2E995AA855568" FriendlyName="Level" FilePath="*\level-windows-amd64.exe" />
     <Deny ID="ID_DENY_A_EC25DAF2634553767993B9821BDC11F4" FriendlyName="Level" FilePath="*\level-remote-control-ffmpeg.exe" />
-    <Deny ID="ID_DENY_A_4E59CC5A59920B1C35C77B7C570AC61D" FriendlyName="Level" FilePath="*\osqueryi.exe" />
     <Deny ID="ID_DENY_A_B067C300852C4E7885B5E54B0C6990D1" FriendlyName="Level" FilePath="*\level.exe" />
     <Deny ID="ID_DENY_A_AC1F941CE9FA6E3ACAEF1CDD82C7DFE2" FriendlyName="LightRMM" FilePath="*\LightRmmAgentService.exe" />
     <Deny ID="ID_DENY_A_C9A05BADF429D9FA92E5769F8A95FFB6" FriendlyName="LightRMM" FilePath="*\LightRmmAgent\*" />
@@ -1524,7 +1523,6 @@
           <FileRuleRef RuleID="ID_DENY_A_A3DC5587125FF27C3CFCFD92BDC235EC" />
           <FileRuleRef RuleID="ID_DENY_A_41120A6CE56DDBD622B2E995AA855568" />
           <FileRuleRef RuleID="ID_DENY_A_EC25DAF2634553767993B9821BDC11F4" />
-          <FileRuleRef RuleID="ID_DENY_A_4E59CC5A59920B1C35C77B7C570AC61D" />
           <FileRuleRef RuleID="ID_DENY_A_B067C300852C4E7885B5E54B0C6990D1" />
           <FileRuleRef RuleID="ID_DENY_A_AC1F941CE9FA6E3ACAEF1CDD82C7DFE2" />
           <FileRuleRef RuleID="ID_DENY_A_C9A05BADF429D9FA92E5769F8A95FFB6" />
