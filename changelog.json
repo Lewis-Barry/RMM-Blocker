@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.0.26",
+    "date": "2026-12-20",
+    "source": "Manual edit",
+    "note": "1 deny path removed.",
+    "products": []
+  },
+  {
     "version": "1.0.0.24",
     "date": "2026-12-10",
     "source": "lolrmm.io",

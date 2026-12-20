@@ -2,7 +2,7 @@
 
 > Free builder at https://rmmguard.com/ that blocks unapproved RMM (remote monitoring and management) and remote access tools on Windows and macOS. Exclude the tools you trust, then export an Intune App Control for Business policy (formerly WDAC, Windows Defender Application Control; both names are still in use), indicator (IOC) CSVs for Microsoft Defender, and a macOS deny list for Intune. By Lewis Barry, Microsoft MVP for Intune.
 
-Policy version 1.0.0.25: 304 tools, 1034 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
+Policy version 1.0.0.26: 304 tools, 1034 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
 
 ## Why block unapproved RMM tools
 
