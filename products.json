@@ -1594,7 +1594,6 @@
         "*\\Level\\level.exe",
         "*\\level-windows-amd64.exe",
         "*\\level-remote-control-ffmpeg.exe",
-        "*\\osqueryi.exe",
         "*\\level.exe"
       ],
       "domains": [

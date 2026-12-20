@@ -26,5 +26,9 @@
   {
     "name": "Basecamp",
     "reason": "R4: lolRMM entry has no description, and basecamp.com is the Basecamp project-management product."
+  },
+  {
+    "name": "osqueryi.exe",
+    "reason": "Open-source osquery, bundled by other agents such as N-able N-central. Level's own copy is covered by *\\level\\*."
   }
 ]
