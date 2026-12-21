@@ -3,28 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Block unapproved RMM and remote access tools on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
+  <meta name="description" content="RMM policy builder on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
   <meta name="theme-color" content="#1b1b1f">
   <title>RMM Guard: Block RMM and Remote Access Tools with WDAC</title>
   <meta name="author" content="Lewis Barry, Microsoft MVP for Intune">
   <link rel="canonical" href="https://rmmguard.com/">
   <meta property="og:title" content="RMM Guard: Block RMM and Remote Access Tools with WDAC">
-  <meta property="og:description" content="Block unapproved RMM and remote access tools on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
+  <meta property="og:description" content="RMM policy builder on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
   <meta property="og:url" content="https://rmmguard.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rmmguard.com/social-card.png">
   <meta property="og:site_name" content="RMM Guard">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="RMM Guard: Block RMM and Remote Access Tools with WDAC">
-  <meta name="twitter:description" content="Block unapproved RMM and remote access tools on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
+  <meta name="twitter:description" content="RMM policy builder on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.">
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://conditionalaccess.uk/#author", "name": "Lewis Barry", "url": "https://conditionalaccess.uk/about/", "jobTitle": "Principal Security Architect, Microsoft MVP for Intune", "description": "Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.", "image": {"@type": "ImageObject", "url": "https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"}, "sameAs": ["https://www.linkedin.com/in/lewis-barry/", "https://inforcer.com/"]}, {"@type": "WebSite", "@id": "https://rmmguard.com/#website", "name": "RMM Guard", "url": "https://rmmguard.com/", "author": {"@id": "https://conditionalaccess.uk/#author"}}, {"@type": "WebApplication", "name": "RMM Guard", "url": "https://rmmguard.com/", "description": "Block unapproved RMM and remote access tools on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows 11, macOS", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://conditionalaccess.uk/#author"}, "isPartOf": {"@id": "https://rmmguard.com/#website"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://conditionalaccess.uk/#author", "name": "Lewis Barry", "url": "https://conditionalaccess.uk/about/", "jobTitle": "Principal Security Architect, Microsoft MVP for Intune", "description": "Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.", "image": {"@type": "ImageObject", "url": "https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"}, "sameAs": ["https://www.linkedin.com/in/lewis-barry/", "https://inforcer.com/"]}, {"@type": "WebSite", "@id": "https://rmmguard.com/#website", "name": "RMM Guard", "url": "https://rmmguard.com/", "author": {"@id": "https://conditionalaccess.uk/#author"}}, {"@type": "WebApplication", "name": "RMM Guard", "url": "https://rmmguard.com/", "description": "RMM policy builder on Windows and macOS. Exclude the tools you trust, then export a WDAC policy for Intune and IOC CSVs for Defender.", "applicationCategory": "SecurityApplication", "operatingSystem": "Windows 11, macOS", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@id": "https://conditionalaccess.uk/#author"}, "isPartOf": {"@id": "https://rmmguard.com/#website"}}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./theme.js"></script>
   <script type="module" src="./credits.js"></script>
+  <link rel="stylesheet" href="./redesign.css">
   <script async src="./analytics.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
   <script type="module" src="./nav.js"></script>
 </head>
 <body class="builder-page" data-policy="./Blocking_RMMsv5.xml">
@@ -60,10 +61,14 @@
   <main class="container page-main">
     <div class="builder-intro-row">
       <div>
-        <h1>Block unapproved RMM and remote access tools</h1>
-        <p class="builder-intro">Tick the tools your team uses. Download a policy for Windows and macOS that blocks <strong id="blocked-count">the rest</strong>.</p>
+        <h1>RMM policy builder</h1>
+        <p class="builder-intro">Tick the remote access tools your team uses. The policy blocks the rest. <span hidden id="blocked-count"></span></p>
       </div>
-      <span class="chip updated-chip">Last updated Dec 18, 2026</span>
+      <a class="button jump" href="#exports">Go to exports ↓</a><fieldset class="segmented platform-field">
+              <legend class="visually-hidden">Platforms</legend>
+              <label><input id="link-windows" type="checkbox" checked autocomplete="off">Windows</label>
+              <label><input id="link-macos" type="checkbox" checked autocomplete="off" aria-describedby="mac-status">macOS</label>
+            </fieldset>
     </div>
     <div id="error" class="error" role="alert" hidden></div>
     <p id="loading" role="status">Loading policy...</p>
@@ -72,7 +77,7 @@
         <section id="selection" class="selection-panel" aria-labelledby="selection-title" tabindex="-1">
           <div class="panel-heading">
             <span class="step-number" aria-hidden="true">1</span>
-            <h2 id="selection-title">Tick the tools you use</h2>
+            <h2 id="selection-title">Tool exclusions</h2>
             <span class="selection-count" role="status" aria-live="polite" aria-atomic="true"><strong id="excluded-count">0</strong> excluded</span>
             <button id="reset" class="quiet-button" type="button" disabled>Reset</button>
           </div>
@@ -88,18 +93,14 @@
               <label><input type="radio" name="filter" value="excluded" autocomplete="off">Excluded</label>
               <label><input type="radio" name="filter" value="blocked" autocomplete="off">Blocked</label>
             </fieldset>
-            <fieldset class="segmented platform-field">
-              <legend class="visually-hidden">Platforms</legend>
-              <label><input id="link-windows" type="checkbox" checked autocomplete="off">Windows</label>
-              <label><input id="link-macos" type="checkbox" checked autocomplete="off" aria-describedby="mac-status">macOS</label>
-            </fieldset>
+
           </div>
-          <div class="list-heading"><span id="results" role="status" aria-live="polite"></span></div>
-          <div id="tools" class="tool-scroll" tabindex="0" role="region" aria-label="Tools and exclusions"><ul id="tool-list" class="tool-list" role="list"></ul></div>
+          <div class="list-heading"><span class="sortbox"><button id="sort" aria-label="Sort tools descending">Tool ↑</button><span id="results" role="status" aria-live="polite"></span></span><span>Rules &amp; details</span><span>Coverage</span><span>Status</span></div>
+          <a class="skip-link" href="#exports">Skip results and go to exports</a><div id="tools" class="tool-scroll" tabindex="0" role="region" aria-label="Tools and exclusions"><ul id="tool-list" class="tool-list" role="list"></ul></div>
           <p id="empty" class="empty-state" hidden>No tools match. Clear the search or change the filter.</p>
         </section>
         <section id="exports" class="export-panel" aria-labelledby="exports-title" tabindex="-1">
-          <div class="panel-heading"><span class="step-number" aria-hidden="true">2</span><h2 id="exports-title">Download and deploy</h2></div>
+          <div class="panel-heading"><span class="step-number" aria-hidden="true">2</span><h2 id="exports-title">Policy exports</h2><button id="perfect-open" class="quiet-button" type="button" aria-haspopup="dialog" aria-controls="perfect-modal"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 5.5v1.8"/></svg>Limitations</button></div>
           <details id="selection-details" class="selection-details" hidden><summary id="selection-summary"></summary><ul id="selection-list" role="list"></ul></details>
           <section id="wdac-card" class="export-card" aria-labelledby="wdac-export-title">
             <div class="export-card-heading"><h3 id="wdac-export-title">WDAC policy</h3><span class="file-badge">XML</span></div>
@@ -108,15 +109,20 @@
             <button id="download" class="primary wide download-button" type="button">Download XML</button>
             <details class="export-details"><summary>Policy notes</summary><p>Excluding a tool removes its filename and folder deny rules. Policy IDs, settings and every other rule stay the same.</p><p>The file adds no allow rules. Another policy can still block a tool you excluded. Validate it with WDAC tooling. Coverage varies by tool version and install path.</p><p><a href="./Blocking_RMMsv5.xml" download>Original XML</a> <span id="policy-version"></span></p></details>
           </section>
+          <section id="mac-card" class="export-card" aria-labelledby="mac-export-title" hidden>
+            <div class="export-card-heading"><h3 id="mac-export-title">macOS app control</h3><span class="file-badge">JSON · PS1</span></div>
+            <p class="output-description">Intune settings catalog for supervised Macs on macOS 27. In preview, with no audit mode.</p>
+            <p id="mac-status" class="export-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+            <div id="mac-error" class="error" role="alert" hidden></div>
+            <button id="mac-rules-open" class="wide" type="button">Show rules for the portal</button>
+            <div class="text-actions"><button id="mac-download-intune" class="link-button" type="button">Download Intune JSON</button><button id="mac-download-ps" class="link-button" type="button">Download PowerShell script</button></div>
+            <details class="export-details"><summary>Deploy notes</summary><p>Deploy this separately from the WDAC XML. Run the PowerShell script, post the JSON once in Graph Explorer, or type the rules into the settings catalog. It covers only tools with a verified Mac code signature and marks excluded tools that have none. Devices need Automated Device Enrollment.</p><p><a href="./help-macos.html">macOS guide</a> · <a id="mac-report-missing" href="https://github.com/Lewis-Barry/RMM-Blocker/issues/new" target="_blank" rel="noopener noreferrer">Report a missing tool <span aria-hidden="true">↗</span></a></p></details>
+          </section>
           <section class="export-card ioc-panel" aria-labelledby="ioc-export-title">
             <div class="export-card-heading"><h3 id="ioc-export-title">Defender IOCs</h3><span class="file-badge">CSV</span></div>
             <p class="output-description">Blocks domains and IPs on Windows and macOS.</p>
-            <label class="ioc-toggle" for="link-iocs">
-              <input id="link-iocs" class="switch" type="checkbox" role="switch" autocomplete="off" aria-describedby="ioc-status">
-              <span>Include IOC exports</span>
-            </label>
             <p id="ioc-status" class="export-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
-            <div id="ioc-output" hidden>
+            <div id="ioc-output">
               <div id="ioc-error" class="error" role="alert" hidden></div>
               <button id="ioc-download" class="wide download-button" type="button" hidden>Download CSVs</button>
               <p class="muted">Import every CSV. Defender accepts 500 rows per file.</p>
@@ -128,18 +134,8 @@
               <details class="export-details"><summary>Import notes</summary><p>The CSVs add no Allow indicators. Indicators you imported earlier stay in Defender until you delete them. Another network control can still block a connection. Endpoint coverage is incomplete.</p><p><a href="./help-ioc.html">Upload guide</a></p></details>
             </div>
           </section>
-          <section id="mac-card" class="export-card" aria-labelledby="mac-export-title" hidden>
-            <div class="export-card-heading"><h3 id="mac-export-title">macOS app control</h3><span class="file-badge">JSON · PS1</span></div>
-            <p class="output-description">Intune settings catalog for supervised Macs on macOS 27. In preview, with no audit mode.</p>
-            <p id="mac-status" class="export-status" role="status" aria-live="polite" aria-atomic="true" hidden></p>
-            <div id="mac-error" class="error" role="alert" hidden></div>
-            <button id="mac-rules-open" class="wide" type="button">Show rules for the portal</button>
-            <div class="text-actions"><button id="mac-download-intune" class="link-button" type="button">Download Intune JSON</button><button id="mac-download-ps" class="link-button" type="button">Download PowerShell script</button></div>
-            <details class="export-details"><summary>Deploy notes</summary><p>Deploy this separately from the WDAC XML. Run the PowerShell script, post the JSON once in Graph Explorer, or type the rules into the settings catalog. It covers only tools with a verified Mac code signature and marks excluded tools that have none. Devices need Automated Device Enrollment.</p><p><a href="./help-macos.html">macOS guide</a> · <a id="mac-report-missing" href="https://github.com/Lewis-Barry/RMM-Blocker/issues/new" target="_blank" rel="noopener noreferrer">Report a missing tool <span aria-hidden="true">↗</span></a></p></details>
-          </section>
           <button id="kql-open" class="row-button" type="button">Show KQL for network discovery</button>
           <button id="links-open" class="row-button" type="button">Copy custom retrieval links</button>
-          <button id="perfect-open" class="row-button" type="button" aria-haspopup="dialog">Show limitations</button>
           <div class="pilot-step">
             <div class="panel-heading"><span class="step-number" aria-hidden="true">3</span><h2>Pilot on one device</h2></div>
             <p>Deploy to one test device before a wider rollout. <a href="./help.html">WDAC guide</a></p>
@@ -216,8 +212,8 @@
         <button id="perfect-close" class="modal-close" type="button" aria-label="Close dialog">&times;</button>
       </div>
       <div id="perfect-modal-desc" class="modal-desc">
-        <p>This policy matches tools by expected file name and path. It doesn't check file hashes or publisher signatures. A renamed copy, or a tool run from an unexpected folder, can get past it. A legitimate copy in another location may be blocked.</p>
-        <p>Pair it with the Defender IOCs. A tool that launches still can't connect.</p>
+        <p>The Windows policy matches tools by expected file name and path. It doesn't check file hashes or publisher signatures. A renamed copy, or a tool run from an unexpected folder, can get past it. A legitimate copy in another location may be blocked.</p>
+        <p>Defender indicators cover the domains and IP addresses in the export. A tool may still connect to other destinations.</p>
         <p>Most RMM abuse runs legitimate tools the expected way. These rules can't tell that apart from your own use. Treat this as one layer and test on pilot devices first.</p>
         <p>Read more about RMM abuse in the <a href="https://www.microsoft.com/en-us/corporate-responsibility/topics/cybersecurity/reports/microsoft-digital-defense-report/" target="_blank" rel="noopener noreferrer">Microsoft Digital Defense Report 2026 <span aria-hidden="true">↗</span></a>.</p>
       </div>
@@ -231,6 +227,7 @@
       if (event.target === modal) modal.close();
     });
   </script>
-  <footer><div class="container footer-content"><span class="footer-warning">You are responsible for testing application and network blocking before you deploy it.</span><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./Blocking_RMMsv5.xml" download>Source policy <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+  <footer><div class="container footer-content"><span class="chip updated-chip">Last updated Dec 21, 2026</span><span class="footer-warning">You are responsible for testing application and network blocking before you deploy it.</span><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./Blocking_RMMsv5.xml" download>Source policy <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+<script type="module" src="./builder-ui.js"></script>
 </body>
 </html>

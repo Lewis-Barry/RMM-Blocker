@@ -48,12 +48,11 @@ The source is `Browsers/Blocking_Web_Browsers_-_Except_Edge.xml`. Browser names 
 
 1. Select the tools to exclude.
 2. Choose Windows, macOS or both.
-3. Optionally include Defender IOC exports.
-4. Download the XML, CSV or macOS policy files.
+3. Download the XML, Defender IOC CSVs or macOS policy files you need.
 
 The tool lists, search and platform selections feed the available exports. Search and filters only change visible rows.
 
-The XML is always available. IOC CSV downloads are optional and default to off.
+The Defender IOCs panel prepares CSVs automatically. Select the download button to save them.
 
 ## Windows deployment
 

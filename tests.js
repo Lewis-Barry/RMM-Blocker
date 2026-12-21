@@ -115,6 +115,7 @@ async function testBuilder(policy, iocs) {
         test(`Compact builder fits ${width}x${height} without clipping downloads`, () => {
           const rect = selector => document.querySelector(selector).getBoundingClientRect();
           assert(document.documentElement.scrollWidth <= width, "Page overflows horizontally");
+          assert(document.documentElement.scrollHeight <= Math.max(height, Math.ceil(rect("footer").bottom + frame.contentWindow.scrollY)) + 1, "Page scrolls past the footer");
           const panel = rect(".export-panel");
           assert(panel.left >= 0 && panel.right <= width, "Download panel is outside the viewport");
           const row = rect(".tool");
@@ -139,13 +140,14 @@ async function testBuilder(policy, iocs) {
       frame.hidden = true;
       frame.removeAttribute("style");
     }
-    test("Builder starts with one tool list, no exclusions and CSVs disabled", () => {
+    await waitFor(() => !byId("ioc-download").hidden, "IOC download missing");
+    test("Builder starts with one tool list, no exclusions and direct CSV downloads", () => {
       assert(!document.querySelector(".page-heading"), "Repeated builder heading remains");
       assert(parseFloat(frame.contentWindow.getComputedStyle(document.querySelector(".builder-intro")).fontSize) >= 16,
         "Introductory instruction is too small");
       assert(!byId("paths") && document.querySelectorAll("#tools").length === 1, "Unexpected path selector or tool lists");
-      assert(!byId("link-iocs").checked && byId("ioc-output").hidden, "CSVs enabled by default");
-      assert(byId("ioc-status").hidden && !byId("ioc-status").textContent, "Disabled exports show redundant status copy");
+      assert(!byId("link-iocs") && !byId("ioc-output").hidden, "Unexpected IOC toggle or hidden CSV export");
+      assert(!byId("ioc-status").hidden && byId("ioc-status").textContent, "Missing IOC summary");
       assert(!byId("export-summary"), "Redundant export narrative remains");
       assert(byId("excluded-count").textContent === "0", "Unexpected initial exclusion");
       assert(byId("remaining-count").textContent === String(policy.rules.length), "Initial rules incorrect");
@@ -240,7 +242,7 @@ async function testBuilder(policy, iocs) {
       assert(expand.getAttribute("aria-expanded") === "true" && !byId(expand.getAttribute("aria-controls")).hidden, "Panel did not open");
       assert(datto.querySelector(".ioc-list").textContent.split("\n").length === dattoCount, "Indicators missing from the opened panel");
       assert(expand.textContent.includes(`${dattoCount} IOC`), "Row summary omits the indicator count");
-      assert(!byId("link-iocs").checked && byId("ioc-output").hidden && byId("ioc-status").hidden, "Reading indicators turned on the CSV export");
+      assert(!byId("ioc-download").hidden, "Reading indicators hid the CSV export");
       assert(byId("blocked-count").textContent === `the other ${policy.tools.length}`, "Intro count wrong");
     });
     datto.querySelector(".tool-expand").click();
@@ -275,13 +277,13 @@ async function testBuilder(policy, iocs) {
         if (sharedSelection.checked) sharedSelection.click();
       }
     });
-    byId("link-iocs").click();
+
     await waitFor(() => !byId("ioc-download").hidden || !byId("ioc-error").hidden,
       "IOC exports were not prepared");
-    test("Enabling IOC exports applies the existing selection to the CSV batches", () => {
+    test("The IOC export applies the existing selection to the CSV batches", () => {
       const sizes = batchSizes(keptCount);
       assert(byId("ioc-error").hidden, byId("ioc-error").textContent);
-      assert(selection.checked && byId("link-iocs").checked, "Enabling IOC exports cleared selection");
+      assert(selection.checked && !byId("ioc-download").hidden, "Enabling IOC exports cleared selection");
       assert(byId("ioc-status").textContent === `${keptCount} indicators kept · ${dattoCount} removed · ${csvCount(sizes.length)}`,
         "IOC summary stale");
       assert(byId("ioc-download").textContent === `Download ${csvCount(sizes.length)}`, "Wrong CSV batch count or download label");
@@ -348,7 +350,7 @@ async function testBuilder(policy, iocs) {
     test("Changing theme preserves selections and both outputs", () => {
       assert(document.documentElement.dataset.theme === "light", "Theme did not change");
       assert(byId("theme-toggle").getAttribute("aria-label") === "Switch to dark theme", "Theme label stale");
-      assert(selection.checked && byId("link-iocs").checked, "Theme changed export selections");
+      assert(selection.checked && !byId("ioc-download").hidden, "Theme changed export selections");
       assert(byId("ioc-download").textContent === `Download ${csvCount(batchSizes(keptCount).length)}`, "Theme changed IOC exports");
       assert(byId("wdac-status").textContent.includes(`${expectedRemoved} removed`), "Theme changed XML output");
     });
@@ -361,14 +363,6 @@ async function testBuilder(policy, iocs) {
       assert(byId("ioc-status").textContent.startsWith(`${keptCount} indicators kept`), "Search changed IOC output");
       assert(byId("removed-count").textContent === String(expectedRemoved), "Search changed XML output");
     });
-    byId("link-iocs").click();
-    test("Disabling IOC exports removes CSV links without changing XML selections", () => {
-      assert(byId("ioc-output").hidden && byId("ioc-download").hidden, "CSV download retained");
-      assert(byId("ioc-status").hidden && !byId("ioc-status").textContent, "Disabled IOC status remains visible");
-      assert(selection.checked && byId("removed-count").textContent === String(expectedRemoved),
-        "Disabling CSVs changed XML exclusions");
-    });
-    byId("link-iocs").click();
     byId("reset").click();
     test("Reset restores both block lists and their original batch sizes", () => {
       assert(!selection.checked && byId("excluded-count").textContent === "0", "Reset left selections");

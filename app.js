@@ -6,14 +6,14 @@ import { buildSyncCommand } from "./automation.js";
 
 const byId = id => document.getElementById(id);
 const excluded = new Set();
+const itemName = document.body.classList.contains("browser-builder") ? "browsers" : "tools";
 // The browser page shares this script without the IOC panel; each page's body names the XML to load.
-const hasIocs = !!byId("link-iocs");
+const hasIocs = !!byId("ioc-output");
 // Platform choice: both on by default, macOS loads products.json when ticked. Both share the one selection.
 const hasMac = !!byId("link-macos");
 const windowsOn = () => !byId("link-windows") || byId("link-windows").checked;
 const macOn = () => hasMac && byId("link-macos").checked;
 const policyFile = document.body.dataset.policy;
-if (hasIocs) byId("link-iocs").checked = false;
 let policy;
 let tools = [];
 let iocData;
@@ -151,17 +151,14 @@ function openCsvChoice(unmatched) {
 }
 
 function updateIocs() {
-  const enabled = hasIocs && byId("link-iocs").checked;
   if (hasIocs) {
-    byId("link-iocs").closest("section").classList.toggle("enabled", enabled);
-    byId("ioc-output").hidden = !enabled;
-    byId("ioc-status").hidden = !enabled || !!iocError;
+    byId("ioc-status").hidden = !!iocError;
     byId("tools").setAttribute("aria-busy", String(iocLoading));
   }
   for (const entry of tools) {
-    entry.iocCount.hidden = !enabled || !iocData || !!entry.iocs.length || !excluded.has(entry.tool.name);
+    entry.iocCount.hidden = !hasIocs || !iocData || !!entry.iocs.length || !excluded.has(entry.tool.name);
     entry.iocGroup.group.hidden = !entry.iocs.length;
-    entry.iocCount.classList.toggle("unclassified-warning", enabled && excluded.has(entry.tool.name) && !entry.iocs.length);
+    entry.iocCount.classList.toggle("unclassified-warning", hasIocs && excluded.has(entry.tool.name) && !entry.iocs.length);
     entry.iocCount.textContent = "No linked IOCs.";
     entry.checkbox.setAttribute("aria-describedby",
       [entry.counts, entry.warning, entry.iocCount, entry.macCount]
@@ -169,11 +166,6 @@ function updateIocs() {
         .map(element => element.id).join(" "));
   }
   if (!hasIocs) return;
-  if (!enabled) {
-    releaseIocDownloads();
-    byId("ioc-status").textContent = "";
-    return;
-  }
   if (iocLoading) {
     byId("ioc-status").textContent = "Loading IOCs...";
     return;
@@ -214,7 +206,7 @@ function updateIocs() {
 }
 
 async function enableIocs() {
-  if (!byId("link-iocs").checked || iocLoading) { update(); return; }
+  if (iocLoading) { update(); return; }
   iocError = undefined;
   byId("ioc-error").hidden = true;
   if (iocData) { update(); return; }
@@ -346,7 +338,7 @@ function update() {
     entry.warning.textContent = selected
       ? `Also unblocks ${sharedRemoved.map(rule => rule.path).join(", ")} for ${[...new Set(sharedRemoved.flatMap(rule => rule.names).filter(name => name !== entry.tool.name))].join(", ")}.`
       : `${sharedRemoved.map(rule => rule.path).join(", ")} unblocked by another exclusion.`;
-    const searchText = `${windowsOn() ? entry.searchText : entry.tool.name.toLowerCase()} ${hasIocs && byId("link-iocs").checked ? entry.iocSearchText : ""} ${macOn() ? entry.macSearchText : ""}`;
+    const searchText = `${windowsOn() ? entry.searchText : entry.tool.name.toLowerCase()} ${hasIocs ? entry.iocSearchText : ""} ${macOn() ? entry.macSearchText : ""}`;
     // A row stays when a chosen platform covers it; with only macOS chosen, Windows-only tools drop out.
     const onPlatform = windowsOn() || (macOn() && entry.macRules.length > 0);
     if (onPlatform) eligible++;
@@ -360,10 +352,10 @@ function update() {
   byId("blocked-count").textContent = `the other ${policy.tools.length - excluded.size}`;
   byId("removed-count").textContent = ids.size;
   byId("reset").disabled = !excluded.size;
-  byId("results").textContent = `${visible} / ${eligible} tools`;
+  byId("results").textContent = `${visible} / ${eligible} ${itemName}`;
   byId("empty").hidden = visible !== 0;
   byId("selection-details").hidden = !excluded.size;
-  byId("selection-summary").textContent = `Excluded tools (${excluded.size})`;
+  byId("selection-summary").textContent = `Excluded ${itemName} (${excluded.size})`;
   byId("selection-list").replaceChildren(...[...excluded].sort().map(name => {
     const item = document.createElement("li");
     item.textContent = name;
@@ -573,7 +565,7 @@ byId("link-windows")?.addEventListener("change", () => {
   update();
 });
 byId("reset").addEventListener("click", () => { excluded.clear(); update(); });
-byId("link-iocs")?.addEventListener("change", enableIocs);
+
 if (hasIocs) window.addEventListener("pagehide", releaseIocDownloads);
 window.addEventListener("pageshow", () => { if (policy) update(); });
 byId("download").addEventListener("click", () => {
@@ -642,6 +634,7 @@ async function initialize() {
     update();
     byId("editor").hidden = false;
     byId("loading").hidden = true;
+    if (hasIocs) enableIocs();
     // Mac rules load behind the visible editor; the macOS card shows its own progress.
     if (macOn()) enableMacs();
   } catch (error) {
