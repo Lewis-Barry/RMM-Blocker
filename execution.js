@@ -34,6 +34,12 @@ ${data}
     }
     $cache = @{}
     $results = @{}
+    $diagnostics = New-Object 'System.Collections.Generic.List[object]'
+    $coverage = @{}
+    $usable = @{}
+    function Add-Diagnostic($message, [switch]$warning) {
+        $diagnostics.Add([pscustomobject]@{ Message = $message; Warning = $warning.IsPresent })
+    }
     function Add-Observation($image, $seen, $source) {
         if (-not $image -or $image -notmatch '\.exe$') { return }
         $image = $image.Replace('/', '\')
@@ -68,51 +74,92 @@ ${data}
         if ($seen -gt $result.LastSeen) { $result.LastSeen = $seen }
     }
     function Read-ProcessLog($logName, $eventId, $field, $source) {
+        $scanned = 0
+        $unreadable = 0
+        $usable[$source] = 0
+        $notes = @()
         try {
             $log = Get-WinEvent -ListLog $logName -ErrorAction Stop
-            if (-not $log.IsEnabled) { Write-Warning "$logName is disabled; retained records only." }
+            if (-not $log.IsEnabled) {
+                $notes += 'disabled'
+                Add-Diagnostic "$logName is disabled; retained records only." -Warning
+            }
             if ($log.RecordCount -gt 0) {
                 $oldest = Get-WinEvent -LogName $logName -Oldest -MaxEvents 1 -ErrorAction Stop
-                Write-Host "$logName oldest retained event: $($oldest.TimeCreated)"
-                if ($oldest.TimeCreated -gt $cutoff) { Write-Warning "$logName retains less than 30 days of history." }
+                Add-Diagnostic "$logName oldest retained event: $($oldest.TimeCreated)"
+                if ($oldest.TimeCreated -gt $cutoff) {
+                    $notes += '<30d'
+                    Add-Diagnostic "$logName retains less than 30 days of history." -Warning
+                }
             } else {
-                Write-Warning "$logName has no retained events."
+                $notes += 'empty log'
+                Add-Diagnostic "$logName has no retained events." -Warning
             }
-            $scanned = 0
-            $unreadable = 0
             Get-WinEvent -FilterHashtable @{LogName=$logName; Id=$eventId; StartTime=$cutoff} -ErrorAction Stop | ForEach-Object {
                 $scanned++
                 try {
                     $xml = [xml]$_.ToXml()
                     $image = ($xml.Event.EventData.Data | Where-Object { $_.Name -eq $field } | Select-Object -First 1).'#text'
-                    if ($image) { Add-Observation $image $_.TimeCreated $source } else { $unreadable++ }
+                    if ($image) {
+                        Add-Observation $image $_.TimeCreated $source
+                        $usable[$source]++
+                    } else { $unreadable++ }
                 } catch { $unreadable++ }
             }
-            Write-Host "$logName - scanned $scanned process events."
-            if ($unreadable) { Write-Warning "$logName - $unreadable process events could not be read." }
+            Add-Diagnostic "$logName - scanned $scanned process events."
+            if ($unreadable) {
+                $notes += 'unreadable events'
+                Add-Diagnostic "$logName - $unreadable process events could not be read." -Warning
+            }
+            if (-not $scanned) { $notes += 'no process events' }
+            $coverage[$source] = if ($notes.Count) { $notes -join ', ' } else { 'read' }
         } catch {
             if ($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*') {
-                Write-Warning "$logName has no matching process creation events in this period; auditing may not have been enabled."
+                $coverage[$source] = (@($notes) + 'no process events') -join ', '
+                Add-Diagnostic "$logName has no matching process creation events in this period; auditing may not have been enabled." -Warning
             } else {
-                Write-Warning "Could not completely read $($logName): $($_.Exception.Message)"
+                $coverage[$source] = if ($usable[$source]) { 'partial read' } else { 'unavailable' }
+                Add-Diagnostic "Could not completely read $($logName): $($_.Exception.Message)" -Warning
             }
         }
     }
-    Write-Host "RMM Guard - $env:COMPUTERNAME - historical window starts $cutoff"
-    Write-Host "Security 4688 requires process creation auditing; Sysmon 1 requires Sysmon configured to capture it."
     Read-ProcessLog 'Security' 4688 'NewProcessName' 'Security 4688'
     Read-ProcessLog 'Microsoft-Windows-Sysmon/Operational' 1 'Image' 'Sysmon 1'
     # Snapshot currently running executables as separate evidence, even without historic logs.
+    $usable['Running now'] = 0
     try {
         $now = Get-Date
         $processes = @(Get-CimInstance -ClassName Win32_Process -ErrorAction Stop)
         $unknown = 0
         foreach ($process in $processes) {
-            if ($process.ExecutablePath) { Add-Observation $process.ExecutablePath $now 'Running now' }
-            else { $unknown++ }
+            if ($process.ExecutablePath) {
+                Add-Observation $process.ExecutablePath $now 'Running now'
+                $usable['Running now']++
+            } else { $unknown++ }
         }
-        Write-Host "Current snapshot: $($processes.Count) processes, $unknown without an accessible path."
-    } catch { Write-Warning "Current process snapshot unavailable: $($_.Exception.Message)" }
+        $coverage['Running now'] = if ($unknown) { 'partial paths' } elseif ($processes.Count) { 'read' } else { 'no processes' }
+        Add-Diagnostic "Current snapshot: $($processes.Count) processes, $unknown without an accessible path."
+    } catch {
+        $coverage['Running now'] = if ($usable['Running now']) { 'partial read' } else { 'unavailable' }
+        Add-Diagnostic "Current process snapshot unavailable: $($_.Exception.Message)" -Warning
+    }
+    # Keep the first visible line useful in bulk RMM jobs. Host/warning streams
+    # carry context; the success stream is still CSV-only.
+    $toolNames = @($results.Values | ForEach-Object { $_.Tools -split '; ' } | Sort-Object -Unique)
+    $status = if ($results.Count) { 'MATCH' } elseif ($usable.Values | Where-Object { $_ -gt 0 }) { 'NO MATCH (available data)' } else { 'INCONCLUSIVE' }
+    $sources = @(
+        foreach ($source in @('Security 4688', 'Sysmon 1', 'Running now')) {
+            $matchLabel = if ($results.Values | Where-Object { $_.Source -eq $source } | Select-Object -First 1) { 'match, ' } else { '' }
+            "$($source): $matchLabel$($coverage[$source])"
+        }
+    )
+    $toolSummary = if ($toolNames.Count) { "$($toolNames.Count) tool(s): $($toolNames -join ', ')" } else { '0 tools observed' }
+    Write-Host "$status | $env:COMPUTERNAME | $toolSummary | $($sources -join ' | ')"
+    Write-Host "RMM Guard - $env:COMPUTERNAME - historical window starts $cutoff"
+    Write-Host "Security 4688 requires process creation auditing; Sysmon 1 requires Sysmon configured to capture it."
+    foreach ($diagnostic in $diagnostics) {
+        if ($diagnostic.Warning) { Write-Warning $diagnostic.Message } else { Write-Host $diagnostic.Message }
+    }
     if ($results.Count) {
         # CSV output can be captured by your RMM. Sources are separate: do not sum their counts.
         $results.Values | Sort-Object Tools, ImagePath, Source | ConvertTo-Csv -NoTypeInformation

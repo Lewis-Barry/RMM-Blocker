@@ -603,7 +603,7 @@ function renderExecutionDiscovery() {
   executionText = local ? buildExecutionPowerShell(policy.rules) : buildExecutionDiscoveryKql(policy.rules);
   const instructions = byId("execution-instructions");
   instructions.textContent = local
-    ? "Run in Windows PowerShell as administrator or SYSTEM. Reports available Security and Sysmon process events from the last 30 days, plus currently running processes, as local CSV output. Windows may not have retained execution history. No matches does not prove a tool never ran."
+    ? "Run in Windows PowerShell as administrator or SYSTEM. Reports available Security and Sysmon process events from the last 30 days, plus currently running processes, with a one-line RMM summary followed by CSV details. Windows may not have retained execution history. No matches does not prove a tool never ran."
     : "Run in Microsoft Defender > Advanced hunting. Reports the last 30 days of process creation by device, executable and path. Requires Defender endpoint telemetry and access to Advanced hunting. No matches does not prove a tool never ran.";
   const code = byId("execution-code");
   if (local) code.textContent = executionText;

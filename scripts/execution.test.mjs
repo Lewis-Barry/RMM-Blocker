@@ -91,16 +91,18 @@ function Get-CimInstance {
     [pscustomobject]@{ ExecutablePath = $null }
 }
 `;
-    writeFileSync(script, fixture + buildExecutionPowerShell(rules));
+    writeFileSync(script, fixture + "\n$csv = @(\n" + buildExecutionPowerShell(rules) + "\n)\nWrite-Host ('CSV lines: ' + $csv.Count)\n$csv");
     const run = spawnSync(pwsh, ["-NoProfile", "-NonInteractive", "-File", script], { encoding: "utf8", timeout: 30000 });
     assert.equal(run.status, 0, run.stderr || run.stdout);
     const output = run.stdout;
+    assert.equal(output.split(/\r?\n/)[0], "MATCH | FixturePC | 4 tool(s): Remote, Shared, Specific, Vendor | Security 4688: match, <30d | Sysmon 1: match, <30d | Running now: match, partial paths");
     assert.match(output, /retains less than 30 days/);
     assert.match(output, /scanned 6 process events/);
     assert.match(output, /scanned 2 process events/);
     assert.match(output, /2 processes, 1 without an accessible path/);
     const rows = output.split(/\r?\n/).filter(line => line.startsWith('"FixturePC"'));
     assert.equal(rows.length, 6, output);
+    assert.match(output, /CSV lines: 7/);
     assert.ok(rows.some(row => row.includes('"Remote","C:\\Remote.EXE"') && row.includes('"Security 4688"') && row.endsWith(',"2"')), output);
     assert.ok(rows.some(row => row.includes('"Sysmon 1"') && row.includes('C:\\Remote.EXE') && row.endsWith(',"1"')), output);
     assert.ok(rows.some(row => row.includes('Shared; Vendor') && row.includes('"Running now"')), output);
@@ -115,6 +117,7 @@ test("PowerShell discovery distinguishes unavailable history from a clean result
     const script = join(scratch, "test.ps1");
     const fixture = String.raw`
 $ErrorActionPreference = 'Stop'
+$env:COMPUTERNAME = 'NoHistoryPC'
 function Get-WinEvent {
     [CmdletBinding()] param($ListLog, $LogName, [switch]$Oldest, $MaxEvents, $FilterHashtable)
     if ($ListLog -like '*Sysmon*') { throw 'Channel unavailable' }
@@ -129,10 +132,35 @@ function Get-CimInstance {
     writeFileSync(script, fixture + buildExecutionPowerShell(rules));
     const run = spawnSync(pwsh, ["-NoProfile", "-NonInteractive", "-File", script], { encoding: "utf8", timeout: 30000 });
     assert.equal(run.status, 0, run.stderr || run.stdout);
+    assert.equal(run.stdout.split(/\r?\n/)[0], "INCONCLUSIVE | NoHistoryPC | 0 tools observed | Security 4688: empty log, no process events | Sysmon 1: unavailable | Running now: unavailable");
     assert.match(run.stdout, /Security has no matching process creation events/);
     assert.match(run.stdout, /Could not completely read Microsoft-Windows-Sysmon\/Operational/);
     assert.match(run.stdout, /Current process snapshot unavailable/);
     assert.match(run.stdout, /No matching executable observations in the available data/);
     assert.match(run.stdout, /No matches does not prove a tool never ran/);
+  } finally { rmSync(scratch, { recursive: true, force: true }); }
+});
+
+test("PowerShell discovery reports no match when a nonmatching snapshot is available and keeps CSV stream separate", { skip: !available && "PowerShell unavailable" }, () => {
+  const scratch = mkdtempSync(join(tmpdir(), "rmm-execution-nomatch-"));
+  try {
+    const script = join(scratch, "test.ps1");
+    const fixture = String.raw`
+$ErrorActionPreference = 'Stop'
+$env:COMPUTERNAME = 'NoMatchPC'
+function Get-WinEvent {
+    [CmdletBinding()] param($ListLog, $LogName, [switch]$Oldest, $MaxEvents, $FilterHashtable)
+    throw 'Channel unavailable'
+}
+function Get-CimInstance {
+    [CmdletBinding()] param($ClassName)
+    [pscustomobject]@{ ExecutablePath = 'C:\Windows\explorer.exe' }
+}
+`;
+    writeFileSync(script, fixture + "\n$csv = @(\n" + buildExecutionPowerShell(rules) + "\n)\nWrite-Host ('CSV lines: ' + $csv.Count)");
+    const run = spawnSync(pwsh, ["-NoProfile", "-NonInteractive", "-File", script], { encoding: "utf8", timeout: 30000 });
+    assert.equal(run.status, 0, run.stderr || run.stdout);
+    assert.equal(run.stdout.split(/\r?\n/)[0], "NO MATCH (available data) | NoMatchPC | 0 tools observed | Security 4688: unavailable | Sysmon 1: unavailable | Running now: read");
+    assert.match(run.stdout, /CSV lines: 0/);
   } finally { rmSync(scratch, { recursive: true, force: true }); }
 });
