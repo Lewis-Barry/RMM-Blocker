@@ -1,7 +1,8 @@
 import { parsePolicy, exportPolicy, excludedRuleIds } from "./policy.js";
 import { filterPolicy, policyTools } from "./worker/index.js";
 import { loadIocs, combineIocs, parseCsv, serializeCsv, iocHeaders, filterIocs, exportIocBatches } from "./ioc.js";
-import { buildNetworkDiscoveryKql, highlightKql } from "./kql.js";
+import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } from "./kql.js";
+import { executionRules, buildExecutionPowerShell } from "./execution.js";
 import { buildSyncCommand } from "./automation.js";
 import { parseMacProducts, filterMacRules, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js";
 
@@ -126,7 +127,7 @@ async function testBuilder(policy, iocs) {
             // The first download must be usable without scrolling; every card must sit inside the scrollable page.
             const first = rect("#wdac-card");
             assert(first.height > 0 && first.bottom <= height, "WDAC download card is hidden or below the fold on desktop");
-            for (const card of document.querySelectorAll(".export-card:not([hidden]), #kql-open")) {
+            for (const card of document.querySelectorAll(".export-card:not([hidden]), #kql-open, #execution-open")) {
               const box = card.getBoundingClientRect();
               assert(box.height > 0 && box.left >= panel.left && box.right <= panel.right, `${card.id || card.className} is clipped or collapsed`);
               assert(box.bottom + frame.contentWindow.scrollY <= document.documentElement.scrollHeight, `${card.id || card.className} is unreachable`);
@@ -409,6 +410,49 @@ async function testBuilder(policy, iocs) {
       assert(rows.every(row => row[5].startsWith("LOLRMM - ") && !unmatchedRows.some(item => item.value === row[1])),
         "Matched-only CSVs still contain unmatched rows");
     });
+    // The discovery modal is a pre-exclusion check; both methods retain all rules.
+    selection.checked = true;
+    change(selection);
+    byId("execution-open").click();
+    test("Execution discovery opens KQL using the full block list", () => {
+      assert(byId("execution-modal").matches(":modal"), "Discovery dialog did not open");
+      assert(byId("execution-code").textContent === buildExecutionDiscoveryKql(policy.rules), "Query changed with exclusions");
+      assert(byId("execution-copy").textContent === "Copy query", "Wrong default copy label");
+      assert(byId("execution-instructions").textContent.includes("30 days"), "Missing window");
+    });
+    const local = document.querySelector('input[name="execution-method"][value="powershell"]');
+    local.checked = true;
+    change(local);
+    test("Discovery switches to a copyable local script", () => {
+      assert(byId("execution-code").textContent === buildExecutionPowerShell(policy.rules), "Script changed with exclusions");
+      assert(byId("execution-copy").textContent === "Copy script", "Wrong local copy label");
+      assert(byId("execution-instructions").textContent.includes("retained execution history"), "Missing history caveat");
+    });
+    let copiedText;
+    const nav = frame.contentWindow.navigator;
+    const previousClipboard = Object.getOwnPropertyDescriptor(nav, "clipboard");
+    Object.defineProperty(nav, "clipboard", { configurable: true, value: { writeText: async text => { copiedText = text; } } });
+    try {
+      byId("execution-copy").click();
+      await waitFor(() => byId("execution-copy").textContent === "Copied", "Script did not copy");
+      test("Copy script writes the complete generated PowerShell to the clipboard", () => {
+        assert(copiedText === buildExecutionPowerShell(policy.rules), "Incomplete PowerShell copied");
+      });
+    } finally {
+      if (previousClipboard) Object.defineProperty(nav, "clipboard", previousClipboard);
+      else delete nav.clipboard;
+    }
+    test("Switching back restores the query and copy label", () => {
+      const query = document.querySelector('input[name="execution-method"][value="kql"]');
+      query.checked = true;
+      change(query);
+      assert(byId("execution-code").textContent === buildExecutionDiscoveryKql(policy.rules), "Query not restored");
+      assert(byId("execution-copy").textContent === "Copy query", "Previous copy label remained");
+      byId("execution-close").click();
+      assert(!byId("execution-modal").open, "Discovery dialog not closed");
+    });
+    selection.checked = false;
+    change(selection);
     byId("kql-open").click();
     await waitFor(() => byId("kql-modal").open && byId("kql-code").textContent.includes("DeviceNetworkEvents"),
       "KQL modal did not populate");
@@ -603,6 +647,45 @@ async function run() {
       assert(!/www\./.test(kql), "KQL retained a www. prefix");
       assert(iocs.indicators.filter(indicator => indicator.type === "DomainName").length === expectedDomains,
         "Domain count after removing www. duplicates is incorrect");
+    });
+    test("Execution discovery covers every executable and folder path in the full policy", () => {
+      const rules = executionRules(policy.rules);
+      assert(rules.length === policy.rules.filter(rule => /(?:\.exe|\\\*)$/i.test(rule.path)).length, "Lost executable or folder rule");
+      assert(rules.every(rule => rule.tools && rule.regex), "Missing rule or owner");
+      const kql = buildExecutionDiscoveryKql(policy.rules);
+      assert(kql.includes("DeviceProcessEvents") && kql.includes("ago(30d)"), "Missing process table or window");
+      assert(kql.includes('ActionType == "ProcessCreated"'), "Not filtered to creation events");
+      const re = /matches regex ("(?:\\.|[^"\\])*")/g;
+      const patterns = [...kql.matchAll(re)].map(match => new RegExp(JSON.parse(match[1])));
+      const names = JSON.parse(kql.match(/let RMMExecutables = dynamic\((\[[\s\S]*?\])\);/)[1]);
+      for (const rule of rules) {
+        if (rule.exact) assert(names.includes(rule.exact), `Missing exact match: ${rule.path}`);
+        else {
+          const path = rule.path.toLowerCase().replaceAll("*", "sample").replaceAll("?", "x");
+          assert(patterns.some(regex => regex.test(path + (rule.path.endsWith("\\*") ? ".exe" : ""))), `Missing wildcard: ${rule.path}`);
+        }
+      }
+      assert(kql.includes("FirstSeen") && kql.includes("LastSeen") && kql.includes("Executions"), "Missing summary fields");
+      const ps = buildExecutionPowerShell(policy.rules);
+      assert(JSON.stringify(JSON.parse(ps.match(/@'\n([\s\S]*?)\n'@/)[1])) === JSON.stringify(rules.map(({ path, tools, exact, regex }) => ({ path, tools, ...(!exact && { regex }) }))), "PowerShell embeds a different list");
+      assert(ps.includes("4688") && ps.includes("NewProcessName") && ps.includes("Sysmon 1") && ps.includes("Running now"), "Missing local sources");
+      assert(ps.includes("AddDays(-30)") && ps.includes("No matches does not prove"), "Missing time or coverage caveat");
+    });
+    test("Execution patterns match a full path without turning literal punctuation into wildcards", () => {
+      const rules = executionRules([
+        { path: "*\\anydesk.exe", names: ["AnyDesk"] },
+        { path: "*\\a.b (tool)\\*", names: ["Shared", "Other"] },
+        { path: "*\\level\\level*.exe", names: ["Level"] },
+        { path: "*\\some.dll", names: ["DLL"] },
+      ]);
+      assert(rules.length === 3 && rules[0].exact === "anydesk.exe", "Not executable-only");
+      assert(rules[1].tools === "Shared; Other", "Shared owners missing");
+      const folder = new RegExp(rules[1].regex, "i");
+      assert(folder.test("C:\\Program Files\\A.B (Tool)\\sub\\app.exe"), "Nested folder did not match");
+      assert(!folder.test("C:\\Program Files\\AxB (Tool)\\app.exe"), "Literal punctuation became wildcard");
+      const pathSpecific = new RegExp(rules[2].regex, "i");
+      assert(pathSpecific.test("C:\\Program Files\\Level\\Level-v2.exe"), "Wildcard executable not matched");
+      assert(!pathSpecific.test("C:\\Other\\Level-v2.exe"), "Path-specific rule matched unrelated folder");
     });
     test("KQL highlighting escapes HTML and tags comments, strings and tables", () => {
       const highlighted = highlightKql('// note\nlet X = dynamic(["a&b"]);\nDeviceNetworkEvents\n| where X');

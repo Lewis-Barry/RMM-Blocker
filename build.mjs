@@ -139,6 +139,7 @@ Blocking unwanted RMM and remote access tools is part of good endpoint security 
 ## Key facts
 
 - Windows: an App Control for Business (WDAC) deny policy (XML) that matches each tool's expected file name and path. Designed for Windows 11 24H2 and newer. Deploy in Intune under Endpoint security > App Control for Business > Create > XML upload. The policy is enforced, so start with a pilot device group.
+- Windows discovery: copy a 30-day Defender process-event KQL query or a read-only PowerShell script that checks retained Security/Sysmon process events and currently running executables. Both match the full Windows block list to inform exclusions; no matches do not establish that a tool never ran.
 - Network: CSVs of each tool's domains and IPs for Defender indicators (Settings > Endpoints > Indicators), at most 500 rows per file. Needs custom network indicators on and network protection in block mode. Applies to Windows and macOS devices.
 - macOS: denies tools by the vendor's code signature (Team ID) through the Intune settings catalog, App Settings > Denied Binaries. Needs macOS 27 or newer and a supervised Mac enrolled through Automated Device Enrollment. Preview, with no audit mode. Only tools with a verified Mac signature are covered.
 - Limits: the Windows policy matches by file name and path, not by hash or publisher signature, so renamed copies or tools run from unexpected folders can get past it. Pair it with the Defender indicators and treat it as one layer.

@@ -1,5 +1,7 @@
+import { executionRules } from "./execution.js";
+
 // Only the keywords the generated query uses.
-const KEYWORDS = new Set(["let", "dynamic", "where", "has_any", "or", "in", "project", "order", "by", "desc"]);
+const KEYWORDS = new Set(["let", "dynamic", "where", "has_any", "or", "in", "project", "order", "by", "desc", "extend", "summarize", "endswith", "matches", "regex", "and"]);
 
 const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -20,6 +22,34 @@ export function buildNetworkDiscoveryKql(indicators) {
     "| where RemoteUrl has_any (RMMDomains) or RemoteIP in~ (RMMIPs)",
     "| project Timestamp, DeviceName, ActionType, RemoteUrl, RemoteIP, RemotePort, InitiatingProcessFileName, InitiatingProcessFolderPath",
     "| order by Timestamp desc",
+  ].join("\n");
+}
+
+// Exact executable names are cheap to match. Batch the other path wildcards
+// into small constant regexes to avoid thousands of per-event comparisons.
+export function buildExecutionDiscoveryKql(rules) {
+  const matches = executionRules(rules);
+  const names = [...new Set(matches.filter(rule => rule.exact).map(rule => rule.exact))].sort();
+  const patterns = matches.filter(rule => !rule.exact).map(rule => rule.regex);
+  const batches = [];
+  for (let i = 0; i < patterns.length; i += 25) {
+    batches.push(`ImagePathLower matches regex ${JSON.stringify(`(?:${patterns.slice(i, i + 25).join("|")})`)}`);
+  }
+  const predicate = ["tolower(FileName) in (RMMExecutables)", ...batches].join("\n    or ");
+  return [
+    "// RMM Guard - Windows process creation in the last 30 days",
+    "// Full current block list, including folder/path wildcards; ignores exclusions.",
+    "// Process telemetry must exist in Defender. No results are not proof of no execution.",
+    `let RMMExecutables = dynamic([\n${names.map(name => `    ${JSON.stringify(name)}`).join(",\n")}\n]);`,
+    "DeviceProcessEvents",
+    '| where Timestamp >= ago(30d) and ActionType == "ProcessCreated"',
+    '| where FileName endswith ".exe"',
+    // Defender FolderPath can contain either the folder or the full image path.
+    String.raw`| extend ImagePath = iff(isempty(FolderPath), FileName, iff(FolderPath endswith strcat("\\", FileName), FolderPath, strcat(trim_end(@"\\+", FolderPath), "\\", FileName)))`,
+    "| extend ImagePathLower = tolower(ImagePath)",
+    `| where ${predicate}`,
+    "| summarize Executions=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceName, FileName, ImagePath, ProcessVersionInfoProductName",
+    "| order by LastSeen desc",
   ].join("\n");
 }
 
