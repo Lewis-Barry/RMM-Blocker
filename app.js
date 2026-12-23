@@ -1,7 +1,8 @@
 import { parsePolicy, excludedRuleIds, exportPolicy } from "./policy.js";
 import { loadIocs, filterIocs, exportIocBatches, serializeCsv, iocHeaders } from "./ioc.js";
-import { buildNetworkDiscoveryKql, highlightKql } from "./kql.js";
+import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } from "./kql.js";
 import { loadMacProducts, filterMacRules, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js";
+import { buildExecutionPowerShell } from "./execution.js";
 import { buildSyncCommand } from "./automation.js";
 
 const byId = id => document.getElementById(id);
@@ -593,6 +594,40 @@ byId("csv-download")?.addEventListener("click", () => {
 byId("csv-close")?.addEventListener("click", () => byId("csv-modal").close());
 byId("csv-modal")?.addEventListener("click", event => {
   if (event.target === byId("csv-modal")) byId("csv-modal").close();
+});
+
+// The full list is deliberate: discovery is a pre-deployment check, not an export.
+let executionText = "";
+function renderExecutionDiscovery() {
+  const local = document.querySelector('input[name="execution-method"]:checked').value === "powershell";
+  executionText = local ? buildExecutionPowerShell(policy.rules) : buildExecutionDiscoveryKql(policy.rules);
+  const instructions = byId("execution-instructions");
+  instructions.textContent = local
+    ? "Run in Windows PowerShell as administrator or SYSTEM. Reports available Security and Sysmon process events from the last 30 days, plus currently running processes, with a one-line RMM summary followed by CSV details. Windows may not have retained execution history. No matches does not prove a tool never ran."
+    : "Run in Microsoft Defender > Advanced hunting. Reports the last 30 days of process creation by device, executable and path. Requires Defender endpoint telemetry and access to Advanced hunting. No matches does not prove a tool never ran.";
+  const code = byId("execution-code");
+  if (local) code.textContent = executionText;
+  else code.innerHTML = highlightKql(executionText);
+  const copy = byId("execution-copy");
+  clearTimeout(copy._copyTimer);
+  copy.classList.remove("copied", "copy-failed");
+  copy.textContent = local ? "Copy script" : "Copy query";
+  code.parentElement.scrollTop = 0;
+}
+byId("execution-open")?.addEventListener("click", () => {
+  renderExecutionDiscovery();
+  byId("execution-modal").showModal();
+});
+for (const input of document.querySelectorAll('input[name="execution-method"]')) {
+  input.addEventListener("change", renderExecutionDiscovery);
+}
+byId("execution-close")?.addEventListener("click", () => byId("execution-modal").close());
+byId("execution-modal")?.addEventListener("click", event => {
+  if (event.target === byId("execution-modal")) byId("execution-modal").close();
+});
+byId("execution-copy")?.addEventListener("click", () => {
+  const label = document.querySelector('input[name="execution-method"]:checked').value === "powershell" ? "Copy script" : "Copy query";
+  copyWith(byId("execution-copy"), executionText, label);
 });
 
 byId("kql-open")?.addEventListener("click", async () => {

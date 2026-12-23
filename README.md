@@ -54,6 +54,15 @@ The tool lists, search and platform selections feed the available exports. Searc
 
 The Defender IOCs panel prepares CSVs automatically. Select the download button to save them.
 
+## Windows execution discovery
+
+Before choosing exclusions, open **Check Windows execution history** in the builder. Both methods use the full current Windows block list, independently of the tools you have excluded.
+
+- **Defender KQL:** queries process creation in `DeviceProcessEvents` over 30 days and groups matches by device and executable path. Requires access to Advanced hunting and Defender for Endpoint telemetry.
+- **Local PowerShell:** run as administrator or SYSTEM in Windows PowerShell 5.1 or later. Reads retained Security event 4688 and Sysmon event 1 records for the last 30 days, and takes a separate snapshot of currently running executable paths. Starts with a per-device RMM summary (MATCH, NO MATCH (available data), or INCONCLUSIVE), including names of matched tools and coverage by source. Capture host and warning output in RMM to see this summary. Outputs tool names, matched rules, paths, first/last observations and source as CSV on the success stream; does not upload results, enable logging or change policy. Do not sum observations from different sources as the same process can be recorded twice.
+
+These are filename/path matches, not proof of identity or a complete execution history. Folder deny rules are included; DLL loads are not. Logs may be absent, disabled or overwritten. Review any matches and validate exclusions on a pilot device; an empty result does not establish that a tool never ran.
+
 ## Windows deployment
 
 The exported WDAC policy:
