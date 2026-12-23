@@ -107,6 +107,7 @@
             <p class="output-description">Blocks execution on Windows 11 24H2 and newer.</p>
             <p id="wdac-status" class="export-status" role="status" aria-live="polite" aria-atomic="true"><span id="remaining-count">0</span> rules kept · <span id="removed-count">0</span> removed</p>
             <button id="download" class="primary wide download-button" type="button">Download XML</button>
+            <button id="execution-open" class="wide" type="button">Check Windows execution history</button>
             <details class="export-details"><summary>Policy notes</summary><p>Excluding a tool removes its filename and folder deny rules. Policy IDs, settings and every other rule stay the same.</p><p>The file adds no allow rules. Another policy can still block a tool you excluded. Validate it with WDAC tooling. Coverage varies by tool version and install path.</p><p><a href="./Blocking_RMMsv5.xml" download>Original XML</a> <span id="policy-version"></span></p></details>
           </section>
           <section id="mac-card" class="export-card" aria-labelledby="mac-export-title" hidden>
@@ -134,7 +135,6 @@
               <details class="export-details"><summary>Import notes</summary><p>The CSVs add no Allow indicators. Indicators you imported earlier stay in Defender until you delete them. Another network control can still block a connection. Endpoint coverage is incomplete.</p><p><a href="./help-ioc.html">Upload guide</a></p></details>
             </div>
           </section>
-          <button id="execution-open" class="row-button" type="button">Check Windows execution history</button>
           <button id="kql-open" class="row-button" type="button">Show KQL for network discovery</button>
           <button id="links-open" class="row-button" type="button">Copy custom retrieval links</button>
           <div class="pilot-step">
