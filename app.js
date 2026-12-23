@@ -4,6 +4,7 @@ import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } fr
 import { loadMacProducts, filterMacRules, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js";
 import { buildExecutionPowerShell } from "./execution.js";
 import { buildSyncCommand } from "./automation.js";
+import { screenConnect, isInstanceId, instanceRules } from "./screenconnect.js";
 
 const byId = id => document.getElementById(id);
 const excluded = new Set();
@@ -225,6 +226,42 @@ async function enableIocs() {
   }
 }
 
+// The one ScreenConnect instance to allow. The field is the only state; it counts only while ScreenConnect is excluded.
+const instanceId = () => excluded.has(screenConnect) ? byId("instance-id").value.trim().toLowerCase() : "";
+
+function makeInstanceField() {
+  const box = document.createElement("div");
+  box.className = "tool-option";
+  box.hidden = true;
+  box.innerHTML = `<label for="instance-id">Only allow this instance ID (optional)</label>
+    <input id="instance-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="instance-hint">
+    <p id="instance-hint" class="rule-count"></p>`;
+  box.querySelector("input").addEventListener("input", () => update());
+  return box;
+}
+
+function updateInstance() {
+  if (!byId("instance-id")) return;
+  const id = instanceId();
+  const invalid = !!id && !isInstanceId(id);
+  const hint = byId("instance-hint");
+  byId("instance-id").closest(".tool-option").hidden = !excluded.has(screenConnect);
+  byId("instance-id").setAttribute("aria-invalid", String(invalid));
+  hint.classList.toggle("unclassified-warning", invalid);
+  hint.textContent = invalid
+    ? "Enter all 16 characters from the folder name, 0-9 and a-f."
+    : id ? "Installed clients from every other instance are blocked. One-time support sessions still run."
+      : "Blank allows any instance. The ID is in the folder name: C:\\Program Files (x86)\\ScreenConnect Client (ID).";
+  // Repeated next to the exports, because a search can hide the row while the ID still changes the file.
+  const note = byId("instance-note");
+  note.hidden = !id;
+  note.classList.toggle("unclassified-warning", invalid);
+  note.textContent = invalid
+    ? "Correct the ScreenConnect instance ID to export the WDAC policy."
+    : id ? `ScreenConnect: only instance ${id} allowed · ${instanceRules(id).length} rules added` : "";
+  byId("download").disabled = byId("links-open").disabled = invalid;
+}
+
 function showError(error) {
   console.error(error);
   byId("error").textContent = `${error.message} No policy was downloaded. Reload the page to retry.`;
@@ -315,7 +352,7 @@ function makeTool(tool, index) {
     expand.setAttribute("aria-expanded", String(!detail.hidden));
     if (!detail.hidden) showIocs();
   });
-  row.append(top, warning, iocCount, macCount, detail);
+  row.append(top, ...(tool.name === screenConnect ? [makeInstanceField()] : []), warning, iocCount, macCount, detail);
   return {
     tool, row, checkbox, counts, ruleSummary, warning, platform, state, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
     macCount, macRules: [], macSearchText: "",
@@ -362,6 +399,7 @@ function update() {
     item.textContent = name;
     return item;
   }));
+  updateInstance();
   // macOS first: updateIocs builds each checkbox's aria-describedby from what is visible, including the macOS mark.
   updateMacs();
   updateIocs();
@@ -506,11 +544,12 @@ byId("links-open")?.addEventListener("click", () => {
     heading.append(document.createTextNode(name), detail);
     const row = document.createElement("div");
     row.className = "chip-row link-row";
-    row.append(chip(`https://rmmguard.com/api/${file}${query}`));
+    const instance = file === "wdac.xml" && instanceId() ? `&screenconnect=${instanceId()}` : "";
+    row.append(chip(`https://rmmguard.com/api/${file}${query}${instance}`));
     item.append(heading, row);
     return item;
   }));
-  byId("links-command").replaceChildren(chip(buildSyncCommand(excluded)));
+  byId("links-command").replaceChildren(chip(buildSyncCommand(excluded, instanceId())));
   byId("links-modal").showModal();
 });
 byId("links-close")?.addEventListener("click", () => byId("links-modal").close());
@@ -565,13 +604,17 @@ byId("link-windows")?.addEventListener("change", () => {
   if (!byId("link-windows").checked && !macOn()) byId("link-windows").checked = true;
   update();
 });
-byId("reset").addEventListener("click", () => { excluded.clear(); update(); });
+byId("reset").addEventListener("click", () => {
+  excluded.clear();
+  if (byId("instance-id")) byId("instance-id").value = "";
+  update();
+});
 
 if (hasIocs) window.addEventListener("pagehide", releaseIocDownloads);
 window.addEventListener("pageshow", () => { if (policy) update(); });
 byId("download").addEventListener("click", () => {
   try {
-    const xml = exportPolicy(policy, excluded);
+    const xml = exportPolicy(policy, excluded, instanceId());
     const name = policyFile.split("/").pop();
     saveFile(xml, excluded.size ? name.replace(/\.xml$/, "_custom.xml") : name, "application/xml;charset=utf-8");
     byId("error").hidden = true;

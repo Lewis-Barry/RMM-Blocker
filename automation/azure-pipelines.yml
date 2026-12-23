@@ -9,7 +9,7 @@ schedules:
 pool:
   vmImage: ubuntu-latest
 variables:
-  - group: rmm-guard      # ASSIGNMENT and EXCLUDE
+  - group: rmm-guard      # ASSIGNMENT, EXCLUDE and optionally SCREENCONNECT_ID
 steps:
   - task: AzureCLI@2
     displayName: Sync RMM Guard
@@ -26,4 +26,5 @@ steps:
           FederatedToken = $env:idToken
         }
         if ($env:ASSIGNMENT) { $sync.Assignment = $env:ASSIGNMENT }
+        if ($env:SCREENCONNECT_ID) { $sync.ScreenConnectId = $env:SCREENCONNECT_ID }
         ./Sync-RMMGuard.ps1 @sync

@@ -1,3 +1,5 @@
+import { addInstanceRules } from "./screenconnect.js";
+
 const namespace = "urn:schemas-microsoft-com:sipolicy";
 
 export function parsePolicy(source) {
@@ -61,7 +63,8 @@ export function excludedRuleIds(policy, excludedTools) {
   return new Set(policy.rules.filter(rule => rule.names.some(name => excludedTools.has(name))).map(rule => rule.id));
 }
 
-export function exportPolicy(policy, excludedTools) {
+// instanceId: the one ScreenConnect instance to allow; empty allows any once ScreenConnect is excluded.
+export function exportPolicy(policy, excludedTools, instanceId = "") {
   const ids = excludedRuleIds(policy, excludedTools);
   if (!ids.size) return policy.source;
   const document = policy.document.cloneNode(true);
@@ -78,7 +81,8 @@ export function exportPolicy(policy, excludedTools) {
   }
   const declaration = policy.source.match(/^\uFEFF?(<\?xml[^?]*\?>)/)?.[1] ||
     '<?xml version="1.0" encoding="utf-8"?>';
-  const result = `${declaration}\n${new XMLSerializer().serializeToString(document.documentElement)}`;
+  let result = `${declaration}\n${new XMLSerializer().serializeToString(document.documentElement)}`;
+  if (instanceId) result = addInstanceRules(result, instanceId);
   parsePolicy(result);
   return result;
 }

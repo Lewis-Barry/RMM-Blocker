@@ -51,6 +51,26 @@ test("macOS JSON drops the excluded tool's rules", async () => {
   assert.ok(await count("AnyDesk") < await count());
 });
 
+test("a ScreenConnect instance ID denies every other install folder", async () => {
+  const exclude = "exclude=ConnectWise+Control+%2F+ScreenConnect";
+  const wdac = query => worker.fetch(new Request(`https://rmmguard.com/api/wdac.xml?${query}`));
+  const id = "0123456789abcdef";
+  const xml = await (await wdac(`${exclude}&screenconnect=${id.toUpperCase()}`)).text();
+  const patterns = ids(xml, "Deny", "FilePath").map(path => new RegExp(`^${path.replace(/[.+^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*")}$`, "i"));
+  const blocked = instance => patterns.some(pattern => pattern.test(`C:\\Program Files (x86)\\ScreenConnect Client (${instance})\\ScreenConnect.ClientService.exe`));
+  assert.ok(!blocked(id), "own instance blocked");
+  for (let i = 0; i < 16; i++) for (const digit of "0123456789abcdef") {
+    if (digit !== id[i]) assert.ok(blocked(id.slice(0, i) + digit + id.slice(i + 1)), `position ${i}, ${digit} not blocked`);
+  }
+  const kept = ids(xml, "Deny", "ID");
+  assert.equal(new Set(kept).size, kept.length);
+  assert.equal(kept.filter(rule => rule.startsWith("ID_DENY_SC_")).length, 240);
+  assert.deepEqual(ids(xml.split('Value="131"')[0], "FileRuleRef", "RuleID").filter(rule => rule.startsWith("ID_DENY_")).sort(), kept.sort());
+  assert.ok(!ids(await (await wdac(exclude)).text(), "Deny", "ID").some(rule => rule.startsWith("ID_DENY_SC_")), "restricted without an ID");
+  assert.equal((await wdac(`${exclude}&screenconnect=nope`)).status, 400);
+  assert.equal((await wdac(`screenconnect=${id}`)).status, 400);
+});
+
 test("unknown tool names, empty macOS policies and unknown paths are refused", async () => {
   const response = await get("wdac.xml", "No Such Tool");
   assert.equal(response.status, 400);

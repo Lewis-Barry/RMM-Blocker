@@ -22,6 +22,7 @@ param(
     [ValidateNotNullOrEmpty()][string]$WdacPolicyName = 'RMM Guard - WDAC',
     [ValidateNotNullOrEmpty()][string]$MacosPolicyName = 'Block RMM tools (macOS)',
     [string[]]$Exclude = @(),
+    [ValidatePattern('^([0-9a-fA-F]{16})?\z')][string]$ScreenConnectId,
     [ValidatePattern('^(AllDevices|AllUsers|[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12})\z')][string]$Assignment,
     [ValidateRange(0, 365)][int]$MinimumReleaseAgeDays = 0,
     [string]$TenantId,
@@ -445,9 +446,10 @@ function Merge-AssignmentTargets($Existing, $Wanted) {
     @($Existing) + $missing
 }
 
-function Get-ApiUrl([string]$File, [string[]]$Exclude) {
+function Get-ApiUrl([string]$File, [string[]]$Exclude, [string]$ScreenConnectId) {
     # Tool names never contain a comma, so 'AnyDesk,TeamViewer' as one value (a runbook parameter) means two tools.
     $query = (@($Exclude) -split ',' | ForEach-Object Trim | Where-Object { $_ } | Sort-Object -Unique | ForEach-Object { 'exclude=' + [uri]::EscapeDataString($_) }) -join '&'
+    if ($ScreenConnectId -and $File -eq 'wdac.xml') { $query = (@($query, "screenconnect=$($ScreenConnectId.ToLowerInvariant())") | Where-Object { $_ }) -join '&' }
     "$script:Site/api/$File" + ($query ? "?$query" : '')
 }
 
@@ -564,7 +566,7 @@ function Invoke-Defender([string]$Method, [string]$Path, $Body) {
 # One download per file per run; a non-200 or a body of the wrong type (a Cloudflare challenge page) stops the target.
 function Get-RMMGuardFile([string]$File, [string]$Type, [switch]$Fresh) {
     if (-not $Fresh -and $script:Files.ContainsKey($File)) { return $script:Files[$File] }
-    $response = Invoke-WebRequest -Uri (Get-ApiUrl $File $Exclude) -SkipHttpErrorCheck
+    $response = Invoke-WebRequest -Uri (Get-ApiUrl $File $Exclude $ScreenConnectId) -SkipHttpErrorCheck
     $content = $response.Content -is [byte[]] ? [Text.Encoding]::UTF8.GetString($response.Content) : [string]$response.Content
     if ($response.StatusCode -ne 200) { throw "${File}: HTTP $($response.StatusCode). $($content.Trim())" }
     if ("$($response.Headers['Content-Type'])" -notmatch [regex]::Escape($Type)) { throw "${File}: unexpected content type $($response.Headers['Content-Type'])." }
@@ -614,6 +616,8 @@ function Set-Assignment([string]$PolicyId) {
 function Sync-Wdac {
     $xml = Get-RMMGuardFile 'wdac.xml' 'xml'
     $desired = Test-WdacPolicy $xml
+    # An API that ignores the parameter would return a policy that allows every instance.
+    if ($ScreenConnectId -and -not ($desired.Rules -like '*\ScreenConnect Client (*')) { throw 'WDAC: the downloaded policy does not restrict ScreenConnect to -ScreenConnectId.' }
     $policy = Find-Policy $WdacPolicyName
     if (-not $policy) {
         $other = Get-RMMGuardWdacPolicy | Select-Object -First 1

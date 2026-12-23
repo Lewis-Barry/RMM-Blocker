@@ -1,6 +1,7 @@
 // Cloudflare Worker on rmmguard.com/api/*: returns the latest published files minus the tools named in ?exclude=.
 // Reads the live site on every request, so it never needs redeploying when products change.
 import { iocSources, iocHeaders, combineIocs, filterIocs, serializeCsv } from "../ioc.js";
+import { screenConnect, isInstanceId, addInstanceRules } from "../screenconnect.js";
 import { parseMacProducts, filterMacRules, buildIntunePolicy } from "../macos.js";
 
 const site = "https://rmmguard.com/";
@@ -18,7 +19,7 @@ const denyTags = /\s*<Deny\s[^>]*\/>/g;
 export const policyTools = source => new Set((source.match(denyTags) || []).flatMap(ruleNames));
 
 // String twin of exportPolicy in policy.js, because Workers have no DOMParser. tests.js checks the two agree.
-export function filterPolicy(source, excluded) {
+export function filterPolicy(source, excluded, instanceId = "") {
   if (!excluded.size) return source;
   const ids = new Set();
   const result = source.replace(denyTags, tag => {
@@ -26,7 +27,8 @@ export function filterPolicy(source, excluded) {
     ids.add(attribute(tag, "ID"));
     return "";
   });
-  return result.replace(/\s*<FileRuleRef\s[^>]*\/>/g, tag => ids.has(attribute(tag, "RuleID")) ? "" : tag);
+  const filtered = result.replace(/\s*<FileRuleRef\s[^>]*\/>/g, tag => ids.has(attribute(tag, "RuleID")) ? "" : tag);
+  return instanceId ? addInstanceRules(filtered, instanceId) : filtered;
 }
 
 async function load(path) {
@@ -36,7 +38,7 @@ async function load(path) {
 }
 
 const routes = {
-  "/api/wdac.xml": ["application/xml", (policy, excluded) => filterPolicy(policy, excluded)],
+  "/api/wdac.xml": ["application/xml", (policy, excluded, instanceId) => filterPolicy(policy, excluded, instanceId)],
   "/api/iocs.csv": ["text/csv", async (policy, excluded) => {
     const sources = await Promise.all(iocSources.map(async name => ({ name, text: await load(name) })));
     const { retained } = filterIocs(combineIocs(sources, policyTools(policy)), excluded);
@@ -64,7 +66,11 @@ export default {
       const unknown = [...excluded].filter(name => !known.has(name));
       // Fail instead of ignoring: a renamed tool silently dropped from the exclusions would get blocked.
       if (unknown.length) throw new BadRequest(`Unknown tool in exclude: ${unknown.join(", ")}. Copy new links from ${site}`);
-      return new Response(await route[1](policy, excluded), { headers: { "content-type": `${route[0]};charset=utf-8` } });
+      const instanceId = (url.searchParams.get("screenconnect") || "").toLowerCase();
+      if (instanceId && !isInstanceId(instanceId)) throw new BadRequest("screenconnect must be a 16-character instance ID, 0-9 and a-f.");
+      // Without the exclusion every instance is blocked, the caller's own included.
+      if (instanceId && !excluded.has(screenConnect)) throw new BadRequest(`screenconnect needs ${screenConnect} in exclude.`);
+      return new Response(await route[1](policy, excluded, instanceId), { headers: { "content-type": `${route[0]};charset=utf-8` } });
     } catch (error) {
       return new Response(`${error.message}\n`, { status: error instanceof BadRequest ? 400 : 502 });
     }

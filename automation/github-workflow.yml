@@ -12,6 +12,7 @@ env:
   CLIENT_ID: ''
   ASSIGNMENT: ''          # AllDevices, AllUsers or a group object ID; empty creates the policies unassigned
   EXCLUDE: ''             # tools to leave out, e.g. AnyDesk,TeamViewer
+  SCREENCONNECT_ID: ''    # with ScreenConnect excluded, the only instance to allow; empty allows any
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -29,4 +30,5 @@ jobs:
             FederatedToken = $token
           }
           if ($env:ASSIGNMENT) { $sync.Assignment = $env:ASSIGNMENT }
+          if ($env:SCREENCONNECT_ID) { $sync.ScreenConnectId = $env:SCREENCONNECT_ID }
           ./Sync-RMMGuard.ps1 @sync

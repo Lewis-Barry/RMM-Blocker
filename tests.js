@@ -193,6 +193,27 @@ async function testBuilder(policy, iocs) {
         "Shared-folder warning is not associated with the control");
       assert(sharedSelection.labels[0].textContent === "ConnectWise Control / ScreenConnect", "Checkbox label changes with its state");
     });
+    test("ScreenConnect instance field restricts the export and stops an invalid ID", () => {
+      const field = byId("instance-id");
+      const type = value => { field.value = value; input(field); };
+      assert(!field.closest(".tool-option").hidden && field.labels.length === 1 && byId("instance-note").hidden, "Field hidden, unnamed or restricting while blank");
+      type("0123");
+      assert(field.getAttribute("aria-invalid") === "true" && byId("download").disabled && byId("links-open").disabled, "Half an ID can be exported");
+      type(" 0123456789ABCDEF ");
+      assert(!byId("download").disabled && byId("instance-note").textContent.includes("0123456789abcdef"), "Valid ID refused");
+      byId("links-open").click();
+      const links = [...byId("links-modal-list").querySelectorAll(".copy-chip span")].map(link => link.textContent);
+      assert(links[0].endsWith("&screenconnect=0123456789abcdef") && !links[1].includes("screenconnect=") && !links[2].includes("screenconnect="), "ID missing from the WDAC link or added to another");
+      assert(byId("links-command").textContent.includes("-ScreenConnectId '0123456789abcdef'"), "ID missing from the command");
+      byId("links-close").click();
+      type("0123");
+      sharedSelection.click();
+      assert(field.closest(".tool-option").hidden && !byId("download").disabled, "A blocked ScreenConnect still uses the ID");
+      sharedSelection.click();
+      byId("reset").click();
+      assert(field.value === "", "Reset kept the ID");
+      sharedSelection.click();
+    });
     sharedSelection.click();
     test("Clearing an exclusion removes its hidden warning description", () => {
       const warning = sharedSelection.closest(".tool").querySelector(".shared-warning");
@@ -555,6 +576,14 @@ async function run() {
         const selection = new Set([tool.name]);
         assert(ruleIds(filterPolicy(source, selection)) === ruleIds(exportPolicy(policy, selection)), `Worker and page disagree for ${tool.name}`);
       }
+    });
+    test("A ScreenConnect instance ID adds the same rules on the page and in the Worker", () => {
+      const selection = new Set(["ConnectWise Control / ScreenConnect"]);
+      const rules = text => parsePolicy(text).rules.map(rule => [rule.id, rule.path, rule.references]);
+      const page = rules(exportPolicy(policy, selection, "0123456789abcdef"));
+      assert(JSON.stringify(page) === JSON.stringify(rules(filterPolicy(source, selection, "0123456789abcdef"))), "Worker and page disagree");
+      assert(page.length === rules(exportPolicy(policy, selection)).length + 240 && page.every(rule => rule[2] === 1), "Missing or unreferenced rules");
+      expectError(() => exportPolicy(policy, selection, "nope"), "16 characters");
     });
     test("Every deny rule is visible under its product", () => {
       const grouped = new Set(policy.tools.flatMap(tool => tool.rules.map(rule => rule.id)));

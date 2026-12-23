@@ -135,6 +135,7 @@
             <tr><th scope="row"><code>-WdacPolicyName</code></th><td>Name of the WDAC policy in Intune. Default <code>RMM Guard - WDAC</code>. Created when it does not exist.</td></tr>
             <tr><th scope="row"><code>-MacosPolicyName</code></th><td>Name of the macOS policy. Default <code>Block RMM tools (macOS)</code>, the name of this site's export. Must differ from the WDAC name: they are two separate policies. Defender indicators have no policy name.</td></tr>
             <tr><th scope="row"><code>-Exclude</code></th><td>Tools to leave out, as the RMM page names them: <code>-Exclude 'AnyDesk','TeamViewer'</code>.</td></tr>
+            <tr><th scope="row"><code>-ScreenConnectId</code></th><td>Optional. With ScreenConnect excluded, only this instance may be installed. The 16 characters from the folder name <code>ScreenConnect Client (ID)</code>. Leave it empty to allow any instance.</td></tr>
             <tr><th scope="row"><code>-Assignment</code></th><td><code>AllDevices</code>, <code>AllUsers</code> or a group object ID. Added to the policy's assignments; existing ones are kept. Without it, a new policy is created unassigned. Indicators always apply to the whole tenant.</td></tr>
             <tr><th scope="row"><code>-MinimumReleaseAgeDays</code></th><td>New blocks wait until the release is this many days old, for example <code>7</code>. An update that only removes blocks, such as a new exclusion, applies at once. A new <code>-Assignment</code> waits with the update, so devices never get an outdated list.</td></tr>
             <tr><th scope="row"><code>-WhatIf</code></th><td>Show what would change without changing it.</td></tr>
@@ -176,6 +177,7 @@
             <tr><th scope="row"><code>CLIENT_ID</code></th><td>The ClientId the setup script printed.</td></tr>
             <tr><th scope="row"><code>ASSIGNMENT</code></th><td><code>AllDevices</code>, <code>AllUsers</code> or the object ID of a group. Leave it empty to create the policies unassigned.</td></tr>
             <tr><th scope="row"><code>EXCLUDE</code></th><td>The tools you want to keep using, separated by commas: <code>AnyDesk,TeamViewer</code>. Leave it empty to block every tool.</td></tr>
+            <tr><th scope="row"><code>SCREENCONNECT_ID</code></th><td>Optional. With ScreenConnect excluded, only this instance may be installed. The 16 characters from the folder name <code>ScreenConnect Client (ID)</code>. Leave it empty to allow any instance.</td></tr>
           </tbody>
         </table>
         <pre class="kql-code"><code># RMM Guard sync. Guide: https://rmmguard.com/help-automation.html#github
@@ -192,6 +194,7 @@ env:
   CLIENT_ID: ''
   ASSIGNMENT: ''          # AllDevices, AllUsers or a group object ID; empty creates the policies unassigned
   EXCLUDE: ''             # tools to leave out, e.g. AnyDesk,TeamViewer
+  SCREENCONNECT_ID: ''    # with ScreenConnect excluded, the only instance to allow; empty allows any
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -209,6 +212,7 @@ jobs:
             FederatedToken = $token
           }
           if ($env:ASSIGNMENT) { $sync.Assignment = $env:ASSIGNMENT }
+          if ($env:SCREENCONNECT_ID) { $sync.ScreenConnectId = $env:SCREENCONNECT_ID }
           ./Sync-RMMGuard.ps1 @sync</code></pre>
         <h3 id="azure-devops">Option 2: Azure DevOps</h3>
         <ol>
@@ -216,7 +220,7 @@ jobs:
           <li>Create the app with <code>./Setup-RMMGuardApp.ps1 -TenantId &lt;tenant&gt; -CredentialType None</code>.</li>
           <li><strong>Project settings</strong> → <strong>Service connections</strong> → <strong>New</strong> → <strong>Azure Resource Manager</strong> → <strong>Workload identity federation (manual)</strong>. Name it <code>rmm-guard</code> and enter the tenant, the ClientId and a subscription the app has Reader on (the task requires one). Copy the <strong>Issuer</strong> and <strong>Subject identifier</strong>.</li>
           <li>In Entra, open the app → <strong>Certificates &amp; secrets</strong> → <strong>Federated credentials</strong> → <strong>Add</strong> → <strong>Other issuer</strong>, paste both values, then finish the service connection.</li>
-          <li><strong>Pipelines</strong> → <strong>Library</strong> → <strong>+ Variable group</strong>. Name it <code>rmm-guard</code> and add the two variables below.</li>
+          <li><strong>Pipelines</strong> → <strong>Library</strong> → <strong>+ Variable group</strong>. Name it <code>rmm-guard</code> and add the variables below.</li>
           <li>Create the pipeline from the YAML file and run it once by hand.</li>
         </ol>
         <table class="facts">
@@ -224,6 +228,7 @@ jobs:
           <tbody>
             <tr><td><code>ASSIGNMENT</code></td><td><code>AllDevices</code>, <code>AllUsers</code> or the object ID of a group. Leave it empty to create the policies unassigned.</td></tr>
             <tr><td><code>EXCLUDE</code></td><td>The tools you want to keep using, separated by commas: <code>AnyDesk,TeamViewer</code>. Leave it empty to block every tool.</td></tr>
+            <tr><td><code>SCREENCONNECT_ID</code></td><td>Optional. With ScreenConnect excluded, only this instance may be installed. The 16 characters from the folder name <code>ScreenConnect Client (ID)</code>. Leave it empty to allow any instance.</td></tr>
           </tbody>
         </table>
         <h3 id="runbook">Option 3: Azure Automation Runbooks</h3>
@@ -239,6 +244,7 @@ jobs:
             <tr><td><code>IDENTITY</code></td><td><code>True</code>. The runbook signs in with the managed identity.</td></tr>
             <tr><td><code>ASSIGNMENT</code></td><td><code>AllDevices</code>, <code>AllUsers</code> or the object ID of a group. Leave it empty to create the policies unassigned.</td></tr>
             <tr><td><code>EXCLUDE</code></td><td>The tools you want to keep using, separated by commas: <code>AnyDesk,TeamViewer</code>. Leave it empty to block every tool.</td></tr>
+            <tr><td><code>SCREENCONNECTID</code></td><td>Optional. With ScreenConnect excluded, only this instance may be installed. The 16 characters from the folder name <code>ScreenConnect Client (ID)</code>. Leave it empty to allow any instance.</td></tr>
           </tbody>
         </table>
         <p>Leave the other parameters empty.</p>

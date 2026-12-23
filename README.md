@@ -119,9 +119,11 @@ The **Copy custom retrieval links** action creates URLs for automation. These UR
 
 Add one `exclude=<tool name>` query parameter for each excluded tool. An unknown tool name returns HTTP 400.
 
+With ScreenConnect excluded, add `screenconnect=<instance ID>` to `wdac.xml` to allow only that instance to be installed. The ID is the 16 characters in the folder name `ScreenConnect Client (ID)`. App Control cannot express "all except", so `screenconnect.js` adds 240 deny rules that match every other ID. It checks the folder name, not the signature, and does not cover one-time support sessions.
+
 The Cloudflare Worker in `worker/` serves these URLs. It reads the live site on every request.
 
-Redeploy the Worker after changing `worker/index.js`, `ioc.js` or `macos.js`:
+Redeploy the Worker after changing `worker/index.js`, `ioc.js`, `macos.js` or `screenconnect.js`:
 
 ```text
 cd worker

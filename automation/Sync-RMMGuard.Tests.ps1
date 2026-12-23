@@ -275,6 +275,10 @@ Describe 'Shared' {
         Get-ApiUrl 'wdac.xml' @() | Should -Be 'https://rmmguard.com/api/wdac.xml'
         Get-ApiUrl 'wdac.xml' @('TeamViewer', 'O&O Syspectr') | Should -Be 'https://rmmguard.com/api/wdac.xml?exclude=O%26O%20Syspectr&exclude=TeamViewer'
     }
+    It 'adds the ScreenConnect instance ID to the WDAC URL only' {
+        Get-ApiUrl 'wdac.xml' @('AnyDesk') '0123456789ABCDEF' | Should -Be 'https://rmmguard.com/api/wdac.xml?exclude=AnyDesk&screenconnect=0123456789abcdef'
+        Get-ApiUrl 'iocs.csv' @('AnyDesk') '0123456789ABCDEF' | Should -Be 'https://rmmguard.com/api/iocs.csv?exclude=AnyDesk'
+    }
 }
 
 Describe 'IOC hardening' {
@@ -521,6 +525,14 @@ Describe 'Sync decisions' {
                 Confirm $false
                 Sync-Wdac | Should -Be "would be updated: v$script:Version -> v$script:Version, +1/-0 deny rules"
                 Should -Invoke Invoke-Graph -Times 0 -Exactly -ParameterFilter { $Method -ne 'GET' }
+            }
+            It 'accepts a policy restricted to one ScreenConnect instance, and refuses an unrestricted one' {
+                $ScreenConnectId = '0123456789abcdef'
+                $restricted = (node --input-type=module -e "import { filterPolicy } from '$($script:Root.Replace('\', '/'))/worker/index.js'; import { readFileSync } from 'node:fs'; process.stdout.write(filterPolicy(readFileSync('$($script:Root.Replace('\', '/'))/Blocking_RMMsv5.xml', 'utf8'), new Set(['ConnectWise Control / ScreenConnect']), '$ScreenConnectId').replace(/^\uFEFF/, ''));") -join "`n"
+                Mock Get-RMMGuardFile { $restricted }
+                Sync-Wdac | Should -BeLike 'updated *+240/-*'
+                Mock Get-RMMGuardFile { ([regex]'<(Deny ID|FileRuleRef RuleID)="ID_DENY_SC_[^>]*/>').Replace($restricted, '') }
+                { Sync-Wdac } | Should -Throw '*does not restrict ScreenConnect*'
             }
             It 'PUTs the fetched XML when the change is confirmed' {
                 $script:Deployed = ([regex]'<Deny [^>]*/>').Replace((ConvertTo-NormalizedXml $script:PolicyXml), '', 1)
