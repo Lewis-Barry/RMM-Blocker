@@ -48,7 +48,7 @@ export function buildExecutionDiscoveryKql(rules) {
     String.raw`| extend ImagePath = iff(isempty(FolderPath), FileName, iff(FolderPath endswith strcat("\\", FileName), FolderPath, strcat(trim_end(@"\\+", FolderPath), "\\", FileName)))`,
     "| extend ImagePathLower = tolower(ImagePath)",
     `| where ${predicate}`,
-    "| summarize Executions=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceName, FileName, ImagePath, ProcessVersionInfoProductName",
+    "| summarize Executions=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceName, DeviceId, FileName, ImagePath, ProcessVersionInfoProductName",
     "| order by LastSeen desc",
   ].join("\n");
 }

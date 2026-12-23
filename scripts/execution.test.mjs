@@ -33,6 +33,25 @@ test("execution discovery keeps only executable and folder rules, with literal p
   assert.match(kql, /summarize Executions=count\(\), FirstSeen=min\(Timestamp\), LastSeen=max\(Timestamp\)/);
 });
 
+// Model the generated summarize keys against synthetic events (not a live Kusto execution).
+test("execution KQL keeps reused device names distinct by Defender device ID", () => {
+  const kql = buildExecutionDiscoveryKql(rules);
+  const groupKeys = kql.match(/^\| summarize .* by (.*)$/m)[1].split(", ");
+  const image = { DeviceName: "fixture.example", FileName: "remote.exe", ImagePath: "C:\\remote.exe", ProcessVersionInfoProductName: "Fixture Remote" };
+  const rows = [
+    { ...image, DeviceId: "device-a" },
+    { ...image, DeviceId: "device-a" },
+    { ...image, DeviceId: "device-b" },
+  ];
+  const counts = new Map();
+  for (const row of rows) {
+    const key = JSON.stringify(groupKeys.map(field => row[field]));
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  assert.deepEqual(groupKeys, ["DeviceName", "DeviceId", "FileName", "ImagePath", "ProcessVersionInfoProductName"]);
+  assert.deepEqual([...counts.values()].sort(), [1, 2]);
+});
+
 const pwsh = process.env.RMM_PWSH || "pwsh";
 const available = spawnSync(pwsh, ["-NoProfile", "-NonInteractive", "-Command", "$PSVersionTable.PSVersion.ToString()"], { encoding: "utf8" }).status === 0;
 
