@@ -1,42 +1,42 @@
 // Static pages for search and answer engines: one per tool, an index of them, and the sitemap that lists them.
 // Called by build.mjs, so a tool added to products.json gets its page in the same build.
+import { guides, icon, current, footer } from "./site-shell.mjs";
+import { screenConnect } from "./screenconnect.js";
+
 const site = "https://rmmguard.com";
 
 export const escape = value => value.replace(/[&<>"]/g, char => `&${{ "&": "amp", "<": "lt", ">": "gt", '"': "quot" }[char]};`);
 export const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-// The one site header. build.mjs writes it into every page, so edit it here and run node build.mjs.
-// current is the page's own link, such as "./help.html"; tool pages pass the Tools link.
-export const siteHeader = current => {
-  const link = (href, text) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${text}</a>`;
+// Shared by every page. Run node build.mjs after editing.
+export function siteHeader(href) {
+  const page = href.replace(/^\.\//, "");
+  const help = guides.some(([path]) => path === page);
   return `  <header>
     <div class="container header-content">
-      <a class="brand" href="./index.html" aria-label="RMM Guard home">
-        <img class="brand-mark" src="./RMMBlocker.png" alt="">
-        <span>RMM Guard</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="Main navigation">
-          ${link("./index.html", "RMM")}
-          ${link("./tools/index.html", "Tools")}
-          ${link("./browsers.html", "Browsers")}
-          ${link("./changelog.html", "Changelog")}
-          <details class="nav-menu"${current.startsWith("./help") ? ' aria-current="page"' : ""}>
-            <summary>Help</summary>
+      <a class="brand" href="./index.html" aria-label="RMM Guard home"><img class="brand-mark" src="./RMMBlocker.png" alt="" width="30" height="30">RMM Guard</a>
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="main-nav" hidden>${icon('<path d="M3 6h18M3 12h18M3 18h18"/>')}Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="./index.html"${current(page === "index.html")}>Policy builder</a>
+        <a href="./tools/index.html"${current(page.startsWith("tools/"))}>Tool directory</a>
+        <a href="./browsers.html"${current(page === "browsers.html")}>Browsers</a>
+        <a href="./changelog.html"${current(page === "changelog.html")}>Changelog</a>
+        <div class="help-menu">
+          <a href="./${help ? page : "help.html"}" id="help-link"${current(help)}>Help</a>
+          <details class="nav-menu">
+            <summary aria-label="Choose a deployment guide"></summary>
             <div class="nav-dropdown">
-              ${link("./help.html", "WDAC guide")}
-              ${link("./help-ioc.html", "Defender IOCs")}
-              ${link("./help-macos.html", "macOS")}
-              ${link("./help-automation.html", "Automation")}
+${guides.map(([path, label]) => `              <a href="./${path}"${current(path === page)}>${label}</a>`).join("\n")}
             </div>
           </details>
-        </nav>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
-        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+        </div>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">
+        ${icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>')}
+        ${icon('<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>')}
+      </button>
     </div>
   </header>`;
-};
+}
 
 export const covers = p => [
   p.paths?.length && "Windows",
@@ -80,20 +80,19 @@ const shell = ({ path, title, description, crumbs, main }) => {
   <meta name="twitter:image" content="${site}/social-card.png">
   <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script type="module" src="./theme.js"></script>
+  <script type="module" src="./nav.js?v=2"></script>${path === "tools/index.html" ? '\n  <script type="module" src="./directory.js?v=2"></script>' : ""}
   <script type="module" src="./credits.js"></script>
-  <link rel="stylesheet" href="./redesign.css">
   <script async src="./analytics.js"></script>
-  <script type="module" src="./nav.js"></script>
 </head>
 <body class="help-page">
   <a class="skip-link" href="./${path}#main">Skip to content</a>
 ${siteHeader("./tools/index.html")}
-  <main id="main" class="container tool-main" tabindex="-1">
+  <main id="main" class="container tool-main${path === "tools/index.html" ? " directory" : ""}" tabindex="-1">
 ${main}
   </main>
-  <footer><div class="container footer-content"><a href="./index.html">Back to the builder</a><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./tools/index.html">All tools</a><a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">Data from lolRMM <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+${footer(path)}
 </body>
 </html>
 `;
@@ -108,50 +107,62 @@ const toolPage = (name, tool, version) => {
   const teamIds = mac ? [...new Set(mac.rules.map(rule => rule.teamId))] : [];
   const signingIds = mac ? mac.rules.map(rule => rule.signingId).filter(Boolean) : [];
   const windows = tool.paths?.length;
-  const steps = [
-    windows && `deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its ${plural(windows, "file path")}`,
-    network.length && `import its <strong>${sentence(network)}</strong> as Microsoft Defender block indicators`,
-    mac && (signingIds.length
-      ? `on macOS deny its ${plural(signingIds.length, "Signing ID")} under Apple Team ID <strong>${teamIds.join(", ")}</strong>`
-      : `on macOS deny Apple Team ID <strong>${teamIds.join(", ")}</strong>`),
+  const appRules = [
+    windows && plural(windows, "Windows rule"),
+    mac && plural(mac.rules.length, "macOS rule"),
   ].filter(Boolean);
-  const summary = [
-    windows && plural(windows, "Windows App Control (WDAC) deny rule"),
-    network.length && `${plural(domains.length + ips.length, "Defender network indicator")}`,
-    mac && (signingIds.length ? plural(signingIds.length, "macOS Signing ID") : "a macOS Team ID"),
-  ].filter(Boolean);
-  const networkWords = sentence([domains.length && "domains", ips.length && "IP addresses"].filter(Boolean));
+  const defender = network.length
+    ? `The Defender CSVs cover ${sentence(network)}.`
+    : "RMM Guard has no Defender indicators for this tool.";
+  const lead = appRules.length
+    ? `Policy ${version} includes ${sentence(appRules)} by default. ${defender}`
+    : `The Defender export for policy ${version} includes ${sentence(network)}. RMM Guard has no app control rules for this tool.`;
+  const summary = [...appRules];
+  if (network.length) summary.push(plural(domains.length + ips.length, "Defender indicator"));
+  // The builder lists tools from the Windows policy. Other indicators are selectable at download.
+  const exclusions = windows
+    ? `Tick <strong>Exclude</strong> next to ${n} in the <a href="./index.html">policy builder</a> to leave its rules out of new downloads.`
+    : [
+        network.length && `When you download the CSV files, the <a href="./index.html">policy builder</a> opens <strong>Unmatched indicators</strong>. Tick each address you want to leave out of the files.`,
+        mac && "The builder includes the macOS rules in every macOS download.",
+      ].filter(Boolean).join(" ");
   return shell({
     path: `tools/${slug(name)}.html`,
     title: `How to Block ${name} with Intune and Defender`,
-    description: `Block ${name} with Intune and Defender: ${sentence(summary)}. Free policy builder.`,
+    description: `Review ${sentence(summary)} for ${name}. Download the files for free with RMM Guard.`,
     crumbs: [["Tools", `${site}/tools/`], [name, `${site}/tools/${slug(name)}.html`]],
-    main: `    <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / ${n}</p>
+    main: `    <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tool directory</a> / ${n}</p>
     <h1>How to block ${n} with Intune and Defender</h1>
-    <p class="lead">To block ${n}, ${sentence(steps)}. RMM Guard blocks it by default and generates the files, free. Policy ${version}.</p>
-    <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks ${n}</a></div>${windows ? `
+    <p class="lead">${lead}</p>
+    <div class="cta-row"><a class="button primary" href="./index.html">Open policy builder</a></div>${windows ? `
     <section class="help-step">
-      <h2>Which files does ${n} run from on Windows?</h2>
-      <p>The policy denies these paths. Deploy it in Intune under <strong>Endpoint security → App Control for Business</strong>. <a href="./help.html">Step-by-step guide</a>.</p>
+      <h2>Windows file rules</h2>
+      <p>In Intune, open <strong>Endpoint security → App Control for Business</strong>. Create a policy and upload the WDAC XML file from the builder. <a href="./help.html">Windows deployment guide</a></p>
       ${list(tool.paths)}
     </section>` : ""}${network.length ? `
     <section class="help-step">
-      <h2>Which ${networkWords} does ${n} connect to?</h2>
-      <p>Block these in Microsoft Defender under <strong>Settings → Endpoints → Indicators</strong>. They apply to Windows and macOS devices. <a href="./help-ioc.html">Import guide</a>.</p>
+      <h2>Defender network indicators</h2>
+      <p>In the builder, download the CSV files under <strong>Defender IOCs</strong>. In Microsoft Defender, import each file under <strong>Settings → Endpoints → Indicators</strong>.</p>
+      <p>Set network protection to block mode on Windows and macOS devices. <a href="./help-ioc.html">Defender import guide</a></p>
       ${list([...domains, ...ips])}
     </section>` : ""}${mac ? `
     <section class="help-step">
-      <h2>How do I block ${n} on a Mac?</h2>
-      <p>Deny its code signature in the Intune settings catalog.${signingIds.length ? " Include both the Team ID and each Signing ID so other software from this vendor is not blocked." : ""} Needs macOS 27 and a supervised Mac. <a href="./help-macos.html">macOS guide</a>.</p>
+      <h2>macOS app control</h2>
+      <p>On supervised Macs running macOS 27 or later, use <strong>App Settings → Denied Binaries</strong> in the Intune settings catalog. <a href="./help-macos.html">macOS deployment guide</a></p>
+      <p>${signingIds.length
+        ? `To block only ${n}, deny its ${plural(signingIds.length, "Signing ID")} under Apple Team ID <strong>${teamIds.join(", ")}</strong>. Include both the Team ID and each Signing ID as a pair, one pair per entry.`
+        : "A Team ID on its own blocks every app signed with that ID."}</p>
       <table class="facts"><tr><th>Apple Team ID</th><td><code>${teamIds.join("</code><br><code>")}</code></td></tr>${signingIds.length ? `<tr><th>Signing ID</th><td><code>${signingIds.map(escape).join("</code><br><code>")}</code></td></tr>` : ""}<tr><th>Read from</th><td>${escape(mac.source)}</td></tr><tr><th>Last verified</th><td>${mac.verified}</td></tr></table>
     </section>` : ""}
     <section class="help-step">
-      <h2>If you use ${n}</h2>
-      <p>Tick <strong>Exclude</strong> next to ${n} in the <a href="./index.html">builder</a> before you export. Its rules are left out of every file.</p>
+      <h2>Exclusions</h2>
+      <p>${exclusions}</p>${name === screenConnect ? `
+      <p>To allow one instance, find the folder named <code>ScreenConnect Client (ID)</code>. Copy the 16 characters between the parentheses into <strong>ScreenConnect instance ID</strong>. Leave it blank to exclude all instances.</p>
+      <p>The Windows rules check the installation folder. They don’t cover one-time support sessions.</p>` : ""}
     </section>${windows ? `
     <section class="help-step">
-      <h2>Can ${n} get past the block?</h2>
-      <p>The Windows rules match by file name and path, not by hash or signature, so a renamed copy can. ${network.length ? "The Defender indicators still block its network connections, which is why the two are used together." : "Treat the policy as one layer of defence."}</p>
+      <h2>Windows policy limits</h2>
+      <p>A renamed copy may run if it no longer matches a file name or path rule. The policy doesn’t check file hashes or publisher signatures.${network.length ? " Defender can block connections to the listed addresses even if the app starts." : " Test the policy on a pilot device before a wider rollout."}</p>
     </section>` : ""}`,
   });
 };
@@ -169,15 +180,24 @@ export const toolPages = (products, version) => {
   files["tools/index.html"] = shell({
     path: "tools/index.html",
     title: `${names.length} RMM and Remote Access Tools You Can Block`,
-    description: `Every RMM and remote access tool RMM Guard blocks, with the Windows file paths, network indicators and macOS signatures for each.`,
+    description: `Search ${names.length} remote access tools by name, Windows file path, domain, IP address or macOS signing identifier.`,
     crumbs: [["Tools", `${site}/tools/`]],
-    main: `    <p class="crumbs"><a href="./index.html">RMM Guard</a> / Tools</p>
-    <h1>${names.length} RMM and remote access tools you can block</h1>
-    <p class="lead">Each page lists the Windows file paths, network indicators and macOS signatures RMM Guard uses to block that tool with Intune and Defender. Policy ${version}, synced monthly from <a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">lolRMM</a>.</p>
-    <div class="cta-row"><a class="button primary" href="./index.html">Build your policy</a></div>
-    <ul class="tool-index">
-${names.map(name => `      <li><a href="./tools/${slug(name)}.html">${escape(name)}</a> <span class="muted">${covers(products[name])}</span></li>`).join("\n")}
-    </ul>`,
+    main: `    <div class="directory-heading"><h1>Tool directory</h1><a href="./index.html">Open policy builder →</a></div>
+    <p class="lead">Search by tool name, Windows file path, domain, IP address, Team ID or Signing ID. Policy ${version} covers ${names.length} tools. RMM Guard checks <a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">lolRMM</a> for updates each month.</p>
+    <div class="directory-layout">
+      <section aria-label="Tools">
+        <div id="directory-controls" hidden>
+          <label class="search-field"><span class="visually-hidden">Search tools and rules</span><input type="search" id="search" placeholder="Search tools or rules" autocomplete="off"></label>
+          <div class="list-status"><span id="results" role="status"></span><button class="text-button" id="clear" hidden>Clear search</button></div>
+          <div class="list-heading"><button id="sort">Tool</button><span>Entries</span><span>Guide</span></div>
+        </div>
+        <ul class="tool-index" id="tool-list">
+${names.map(name => `          <li><a href="./tools/${slug(name)}.html">${escape(name)}</a> <span class="muted">${covers(products[name])}</span></li>`).join("\n")}
+        </ul>
+        <p class="empty-state" id="empty" hidden>No tools match your search. Try a shorter name or clear the search.</p>
+      </section>
+      <aside id="tool-detail" aria-label="Tool details" hidden></aside>
+    </div>`,
   });
   files["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

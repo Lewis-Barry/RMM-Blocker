@@ -211,7 +211,18 @@ async function testBuilder(policy, iocs) {
       assert(field.closest(".tool-option").hidden && !byId("download").disabled, "A blocked ScreenConnect still uses the ID");
       sharedSelection.click();
       byId("reset").click();
-      assert(field.value === "", "Reset kept the ID");
+      assert(field.value === "" && byId("instance-edit").hidden, "Reset kept the ID");
+      byId("reset").click();
+      assert(sharedSelection.checked && field.value === "0123" && byId("download").disabled, "Undo lost the ID or its validation");
+      type("0123456789abcdef");
+      byId("search").value = "another tool";
+      input(byId("search"));
+      assert(!byId("instance-note").hidden && !byId("instance-edit").hidden, "Hidden instance restriction");
+      byId("instance-edit").click();
+      const row = field.closest(".tool");
+      assert(!row.hidden && !row.classList.contains("off-page"), "Edit did not reveal ScreenConnect");
+      byId("clear").click();
+      byId("reset").click();
       sharedSelection.click();
     });
     sharedSelection.click();
@@ -263,9 +274,9 @@ async function testBuilder(policy, iocs) {
       const expand = datto.querySelector(".tool-expand");
       assert(expand.getAttribute("aria-expanded") === "true" && !byId(expand.getAttribute("aria-controls")).hidden, "Panel did not open");
       assert(datto.querySelector(".ioc-list").textContent.split("\n").length === dattoCount, "Indicators missing from the opened panel");
-      assert(expand.textContent.includes(`${dattoCount} IOC`), "Row summary omits the indicator count");
+      assert(datto.querySelector(".tool-info .rule-count").textContent.includes(`${dattoCount} IOC`), "Row summary omits the indicator count");
       assert(!byId("ioc-download").hidden, "Reading indicators hid the CSV export");
-      assert(byId("blocked-count").textContent === `the other ${policy.tools.length}`, "Intro count wrong");
+      assert(byId("results").textContent === `${policy.tools.length} / ${policy.tools.length} tools`, "Tool count wrong");
     });
     datto.querySelector(".tool-expand").click();
     selection.click();
@@ -378,7 +389,8 @@ async function testBuilder(policy, iocs) {
     });
     byId("search").value = "no-such-tool-regression";
     input(byId("search"));
-    document.querySelector('input[name="filter"][value="excluded"]').click();
+    byId("filter").value = "excluded";
+    change(byId("filter"));
     test("Search and filters never change the final exports", () => {
       assert(!byId("empty").hidden, "Empty search message missing");
       assert(selection.checked && byId("excluded-count").textContent === "1", "Search changed selection");
@@ -494,6 +506,90 @@ async function testBuilder(policy, iocs) {
       assert(byId("kql-code").querySelectorAll(".tok-string").length >= iocs.indicators.length, "KQL indicators missing from view");
       byId("kql-close").click();
       assert(!byId("kql-modal").open, "Modal did not close");
+    });
+    byId("clear").click();
+    const visible = () => [...byId("tool-list").children].filter(row => !row.hidden && !row.classList.contains("off-page"));
+    test("Page size, paging and sorting preserve exclusions", () => {
+      const first = visible()[0];
+      const last = byId("tool-list").lastElementChild;
+      assert(visible().length === 10, "Unexpected first page size");
+      first.querySelector("input").click();
+      document.querySelector('.pagination [aria-label="Next page"]').click();
+      assert(!visible().includes(first) && visible().length === 10, "Next page did not advance");
+      document.querySelector('.pagination [aria-label="Previous page"]').click();
+      assert(visible()[0] === first && first.querySelector("input").checked, "Page change lost the exclusion");
+      byId("sort").click();
+      assert(visible()[0] === last, "Descending order incorrect");
+      const size = document.querySelector(".pagination select");
+      size.value = "0";
+      change(size);
+      assert(visible().length === policy.tools.length && byId("excluded-count").textContent === "1", "All rows changed exclusions");
+      byId("sort").click();
+    });
+    test("Undo reset restores the selection and filtered downloads", () => {
+      const removed = byId("removed-count").textContent;
+      byId("reset").click();
+      assert(byId("reset").textContent === "Undo reset" && byId("excluded-count").textContent === "0", "Undo missing");
+      byId("reset").click();
+      assert(byId("excluded-count").textContent === "1" && byId("removed-count").textContent === removed, "Undo lost exclusions");
+    });
+    test("Dropdown chevrons and expanded coverage notes have inset space", () => {
+      const style = (node, pseudo) => frame.contentWindow.getComputedStyle(node, pseudo);
+      if (!frame.contentWindow.matchMedia("(forced-colors: active)").matches) {
+        for (const wrap of document.querySelectorAll(".select-wrap")) {
+          assert(parseFloat(style(wrap, "::after").right) >= 12, "Chevron touches the control edge");
+          assert(parseFloat(style(wrap.querySelector("select")).paddingRight) >= 32, "Select text can overlap the chevron");
+        }
+      }
+      const note = document.querySelector(".missing-rule:not([hidden])");
+      const info = note.closest(".tool-info");
+      const button = note.closest(".tool").querySelector(".row-button");
+      button.click();
+      assert(!info.hidden && button.getAttribute("aria-expanded") === "true", "Rule details did not expand");
+      assert(parseFloat(style(note).marginTop) >= 10 && parseFloat(style(info).paddingBottom) >= 16, "Coverage note lacks spacing");
+    });
+  } finally {
+    frame.remove();
+  }
+}
+
+async function testGuideAndDirectory() {
+  const frame = document.createElement("iframe");
+  frame.title = "Mobile guide and directory regression fixture";
+  frame.style.cssText = "position: fixed; top: 0; left: 0; width: 320px; height: 568px; border: 0; z-index: -1;";
+  frame.src = "./help.html";
+  document.body.append(frame);
+  try {
+    await waitFor(() => frame.contentDocument?.getElementById("screenshots")?.hidden === false, "Guide did not initialize");
+    test("Guide screenshots toggle inline while all steps and the warning stay visible", () => {
+      const guide = frame.contentDocument;
+      const toggle = guide.getElementById("screenshots");
+      const images = [...guide.querySelectorAll("#guide figure")];
+      assert(images.length === 4 && images.every(item => item.querySelector("a[href] img[alt]")), "WDAC screenshots missing");
+      assert(toggle.getAttribute("aria-expanded") === "true" && images.every(item => item.offsetHeight > 0),
+        "Screenshots should be visible on first opening the guide");
+      for (let i = 0; i < 2; i++) {
+        toggle.click();
+        assert(images.every(item => item.hidden === (toggle.getAttribute("aria-expanded") === "false")), "Incorrect screenshot state");
+        for (const id of ["create", "name", "upload", "assign", "verify"]) {
+          assert(guide.getElementById(id).offsetHeight > 0, "Missing step " + id);
+        }
+        assert(guide.querySelector(".help-warning").offsetHeight > 0, "Enforcement warning hidden");
+        assert(guide.documentElement.scrollWidth <= 320, "WDAC guide overflows");
+      }
+    });
+    frame.src = "./tools/index.html";
+    await waitFor(() => frame.contentDocument?.getElementById("directory-controls")?.hidden === false, "Directory did not initialize");
+    test("Mobile directory searches rules, keeps coverage labels and links to the full tool guide", () => {
+      const directory = frame.contentDocument;
+      const search = directory.getElementById("search");
+      const detail = directory.getElementById("tool-detail");
+      search.value = detail.querySelector(".mono-list li").textContent;
+      search.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
+      const selected = directory.querySelector('#tool-list button[aria-current="true"]').closest("li");
+      assert(!selected.hidden && selected.contains(detail) && selected.querySelector(".muted").textContent, "No inline coverage details");
+      assert(selected.querySelector("a").href === detail.querySelector("a").href, "Guide destination changed");
+      assert(directory.documentElement.scrollWidth <= 320, "Mobile directory overflows");
     });
   } finally {
     frame.remove();
@@ -826,6 +922,7 @@ async function run() {
     await testBuilder(policy, iocs);
     await testBrowserBuilder();
     await testMacBuilder(policy);
+    await testGuideAndDirectory();
     status.textContent = `${passed} passed, ${failures} failed (${policy.tools.length} products and ${iocs.indicators.length} IOCs tested).`;
     status.dataset.complete = "true";
     status.dataset.failures = String(failures);

@@ -20,97 +20,107 @@
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://conditionalaccess.uk/#author", "name": "Lewis Barry", "url": "https://conditionalaccess.uk/about/", "jobTitle": "Principal Security Architect, Microsoft MVP for Intune", "description": "Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.", "image": {"@type": "ImageObject", "url": "https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"}, "sameAs": ["https://www.linkedin.com/in/lewis-barry/", "https://inforcer.com/"]}, {"@type": "WebSite", "@id": "https://rmmguard.com/#website", "name": "RMM Guard", "url": "https://rmmguard.com/", "author": {"@id": "https://conditionalaccess.uk/#author"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RMM Guard", "item": "https://rmmguard.com/"}, {"@type": "ListItem", "position": 2, "name": "Deploy WDAC", "item": "https://rmmguard.com/help.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script type="module" src="./theme.js"></script>
   <script type="module" src="./credits.js"></script>
-  <link rel="stylesheet" href="./redesign.css">
   <script async src="./analytics.js"></script>
-  <script type="module" src="./nav.js"></script>
+  <script type="module" src="./nav.js?v=2"></script>
 </head>
 <body class="help-page">
   <a class="skip-link" href="#guide">Skip to guide</a>
   <header>
     <div class="container header-content">
-      <a class="brand" href="./index.html" aria-label="RMM Guard home">
-        <img class="brand-mark" src="./RMMBlocker.png" alt="">
-        <span>RMM Guard</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="Main navigation">
-          <a href="./index.html">RMM</a>
-          <a href="./tools/index.html">Tools</a>
-          <a href="./browsers.html">Browsers</a>
-          <a href="./changelog.html">Changelog</a>
-          <details class="nav-menu" aria-current="page">
-            <summary>Help</summary>
+      <a class="brand" href="./index.html" aria-label="RMM Guard home"><img class="brand-mark" src="./RMMBlocker.png" alt="" width="30" height="30">RMM Guard</a>
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="main-nav" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="./index.html">Policy builder</a>
+        <a href="./tools/index.html">Tool directory</a>
+        <a href="./browsers.html">Browsers</a>
+        <a href="./changelog.html">Changelog</a>
+        <div class="help-menu">
+          <a href="./help.html" id="help-link" aria-current="page">Help</a>
+          <details class="nav-menu">
+            <summary aria-label="Choose a deployment guide"></summary>
             <div class="nav-dropdown">
-              <a href="./help.html" aria-current="page">WDAC guide</a>
+              <a href="./help.html" aria-current="page">Windows WDAC</a>
               <a href="./help-ioc.html">Defender IOCs</a>
               <a href="./help-macos.html">macOS</a>
               <a href="./help-automation.html">Automation</a>
             </div>
           </details>
-        </nav>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
-        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+        </div>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      </button>
     </div>
   </header>
   <main class="container help-layout">
     <aside class="help-sidebar">
-      <nav class="help-nav" aria-labelledby="guides-title">
-        <h2 id="guides-title">Guides</h2>
-        <a href="./help.html" aria-current="page">WDAC</a>
-        <a href="./help-ioc.html">Defender IOCs</a>
-        <a href="./help-macos.html">macOS</a>
-        <a href="./help-automation.html">Automation</a>
-      </nav>
-      <nav class="help-nav help-sections" aria-labelledby="sections-title">
-        <h2 id="sections-title">On this page</h2>
-        <a href="#create">1. Create</a>
-        <a href="#name">2. Name</a>
-        <a href="#upload">3. Upload</a>
-        <a href="#assign">4. Assign</a>
-        <a href="#verify">5. Verify</a>
-      </nav>
+  <!-- begin guides -->
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="guide-nav" hidden>Guides / Windows WDAC</button>
+      <div id="guide-nav">
+        <nav class="help-nav" aria-labelledby="guides-title">
+          <h2 id="guides-title">Deployment guides</h2>
+          <a href="./help.html" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows WDAC</a>
+          <a href="./help-ioc.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6zM8 12l3 3 5-6"/></svg>Defender IOCs</a>
+          <a href="./help-macos.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17V5h16v12M4 17l-2 3h20l-2-3z"/></svg>macOS</a>
+          <a href="./help-automation.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Automation</a>
+        </nav>
+  <!-- end guides -->
+        <nav class="help-nav help-sections" aria-labelledby="sections-title">
+          <h2 id="sections-title">On this page</h2>
+          <a href="#before">Before you begin</a>
+          <a href="#create">Create the policy</a>
+          <a href="#assign">Assign and verify</a>
+        </nav>
+      </div>
     </aside>
     <article id="guide" class="help-guide" tabindex="-1">
-      <div class="page-heading"><div><h1>Deploy WDAC</h1><p>Creates an XML policy that blocks the remote tools you have not excluded.</p><p>Designed for Windows 11 24H2 and newer. Many rules use several wildcards, which need Windows 11.</p><p><a href="./index.html">Exclude trusted tools</a>, then download XML.</p></div></div>
-      <aside class="help-warning" role="note">Enforced policy. Start with a pilot device group.<br>This guide assumes you have no prior AppLocker/WDAC/App Control For Business policies configured today.</aside>
-      <p>Before deploying, use <a href="./index.html#exports">Check Windows execution history</a> in the builder. Defender KQL hunts for matching executable launches over 30 days; local PowerShell reads available process creation logs and running processes, with a one-line job summary and CSV details. Review candidate exclusions rather than treating no matches as proof a tool was never used.</p>
+      <div class="guide-meta"><span>Windows 11 24H2 or later</span><button type="button" class="text-button" id="screenshots" aria-controls="guide" aria-expanded="true" hidden><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="5" y="3" width="16" height="16" rx="1"/><path d="M2 7v15h15M5 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8" r="1.5"/></svg><span>Hide screenshots</span></button></div>
+      <div class="page-heading" id="before">
+        <h1>Deploy WDAC with Intune</h1>
+        <p>In the <a href="./index.html">policy builder</a>, exclude trusted tools and download the XML file. The policy blocks remote tools you haven’t excluded. Many rules use multiple wildcards that require Windows 11.</p>
+        <p>Use <a href="./index.html#exports">Check Windows execution history</a> to review exclusions. Defender KQL checks the last 30 days of process events. Local PowerShell checks available logs and running processes, then returns a one-line summary and CSV details. A tool may have run even if the logs show no matches.</p>
+      </div>
+      <aside class="help-warning" role="note"><strong>This policy is enforced. Start with a pilot device group.</strong><br>This guide assumes you have no existing AppLocker, WDAC or App Control for Business policies.</aside>
       <section id="create" class="help-step" aria-labelledby="create-title">
-        <h2 id="create-title">1. Create</h2>
-        <p><a href="https://intune.microsoft.com/" target="_blank" rel="noopener noreferrer">Intune</a> → <strong>Endpoint security</strong> → <strong>App Control for Business</strong> → <strong>Create</strong>.</p>
-        <figure><a href="./WDACScreens/Step1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Create policy screenshot"><img src="./WDACScreens/Step1.png" width="1089" height="626" alt="Intune App Control for Business: select App Control for Business, then Create."></a></figure>
-      </section>
-      <section id="name" class="help-step" aria-labelledby="name-title">
-        <h2 id="name-title">2. Name</h2>
-        <p>Name the policy. Select <strong>Next</strong>.</p>
-        <figure><a href="./WDACScreens/Step2.png" target="_blank" rel="noopener noreferrer" aria-label="Open policy name screenshot"><img src="./WDACScreens/Step2.png" width="809" height="367" loading="lazy" alt="Basics: the policy name is set to Block RMM."></a></figure>
-      </section>
-      <section id="upload" class="help-step" aria-labelledby="upload-title">
-        <h2 id="upload-title">3. Upload</h2>
-        <p>Choose <strong>XML upload (Default)</strong>. Upload your downloaded XML.</p>
-        <figure><a href="./WDACScreens/Step3.png" target="_blank" rel="noopener noreferrer" aria-label="Open XML upload screenshot"><img src="./WDACScreens/Step3.png" width="867" height="622" loading="lazy" alt="Configuration settings: XML upload selected, with an XML file loaded into XML value."></a></figure>
+        <h2 id="create-title">Create the policy</h2>
+        <ol>
+          <li>In <a href="https://intune.microsoft.com/" target="_blank" rel="noopener noreferrer">Intune</a>, open <strong>Endpoint security</strong> › <strong>App Control for Business</strong> and select <strong>Create</strong>.
+            <figure><a href="./WDACScreens/Step1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Create policy screenshot"><img src="./WDACScreens/Step1.png" width="1089" height="626" alt="Intune App Control for Business: select App Control for Business, then Create."></a></figure></li>
+          <li id="name"><span id="name-title">Enter a name</span>, such as <strong>Block RMM</strong>, then select <strong>Next</strong>.
+            <figure><a href="./WDACScreens/Step2.png" target="_blank" rel="noopener noreferrer" aria-label="Open policy name screenshot"><img src="./WDACScreens/Step2.png" width="809" height="367" loading="lazy" alt="Basics: the policy name is set to Block RMM."></a></figure></li>
+          <li id="upload">Choose <strong id="upload-title">XML upload (Default)</strong> and upload the XML file you downloaded.
+            <figure><a href="./WDACScreens/Step3.png" target="_blank" rel="noopener noreferrer" aria-label="Open XML upload screenshot"><img src="./WDACScreens/Step3.png" width="867" height="622" loading="lazy" alt="Configuration settings: XML upload selected, with an XML file loaded into XML value."></a></figure></li>
+        </ol>
       </section>
       <section id="assign" class="help-step" aria-labelledby="assign-title">
-        <h2 id="assign-title">4. Assign</h2>
-        <p>Set scope tags if needed. Assign your pilot device group.</p>
-        <p><strong>Review + create</strong> → <strong>Create</strong>.</p>
-        <figure><a href="./WDACScreens/Step4.png" target="_blank" rel="noopener noreferrer" aria-label="Open group assignment screenshot"><img src="./WDACScreens/Step4.png" width="904" height="437" loading="lazy" alt="Assignments: one device group is selected with target type Include."></a></figure>
-      </section>
-      <section id="verify" class="help-step" aria-labelledby="verify-title">
-        <h2 id="verify-title">5. Verify</h2>
-        <ul>
-          <li>Allow the policy to sync to the pilot device.</li>
-          <li>Test excluded and blocked tools.</li>
-        </ul>
-        <p>Expand assignments after testing.</p>
+        <h2 id="assign-title">Assign and verify</h2>
+        <ol start="4">
+          <li>Add scope tags if needed. Assign your <strong>pilot device group</strong>, then select <strong>Review + create</strong> › <strong>Create</strong>.
+            <figure><a href="./WDACScreens/Step4.png" target="_blank" rel="noopener noreferrer" aria-label="Open group assignment screenshot"><img src="./WDACScreens/Step4.png" width="904" height="437" loading="lazy" alt="Assignments: one device group is selected with target type Include."></a></figure></li>
+          <li id="verify"><span id="verify-title">Wait for the policy to sync to a pilot device.</span> Test both excluded and blocked tools. Expand the assignment only after both checks pass.</li>
+        </ol>
         <p><a href="https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/manage-app-control" target="_blank" rel="noopener noreferrer">Microsoft documentation <span aria-hidden="true">↗</span></a></p>
       </section>
+      <nav class="guide-end" aria-label="Related pages">
+        <a href="./index.html">← Policy builder</a>
+        <a href="./help-ioc.html">Defender IOCs →</a>
+      </nav>
     </article>
   </main>
-  <footer><div class="container footer-content"><a href="./index.html">Back to tools</a><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./Blocking_RMMsv5.xml" download>Source policy <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+  <!-- begin footer -->
+  <footer>
+    <div class="container footer-content">
+      <a href="./index.html">Back to the builder</a>
+      <a href="./Blocking_RMMsv5.xml" download>Source policy <span aria-hidden="true">↗</span></a>
+      <span class="byline">by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span>
+      <button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits &amp; licence</button>
+      <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+  <!-- end footer -->
 </body>
 </html>

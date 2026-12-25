@@ -20,7 +20,7 @@ if (!entries) {
   for (const entry of entries) {
     const section = element("section", undefined, "changelog-entry");
     const heading = element("h2", `Version ${entry.version}`);
-    heading.append(element("span", ` · ${entry.date}`, "changelog-date"));
+    heading.append(element("time", entry.date, "changelog-date"));
     section.append(heading);
     const changes = entry.products || [];
     const paths = changes.reduce((total, change) => total + change.paths.length, 0);
@@ -43,7 +43,11 @@ if (!entries) {
       item.append(rows);
       items.append(item);
     }
-    section.append(items);
+    if (changes.length) {
+      const details = element("details");
+      details.append(element("summary", `View ${changes.length} updated tool${changes.length === 1 ? "" : "s"}`), items);
+      section.append(details);
+    }
     list.append(section);
   }
 }

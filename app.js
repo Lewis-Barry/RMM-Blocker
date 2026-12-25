@@ -1,10 +1,11 @@
-import { parsePolicy, excludedRuleIds, exportPolicy } from "./policy.js";
+import { parsePolicy, excludedRuleIds, exportPolicy } from "./policy.js?v=2";
 import { loadIocs, filterIocs, exportIocBatches, serializeCsv, iocHeaders } from "./ioc.js";
-import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } from "./kql.js";
+import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } from "./kql.js?v=2";
 import { loadMacProducts, filterMacRules, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js";
 import { buildExecutionPowerShell } from "./execution.js";
-import { buildSyncCommand } from "./automation.js";
+import { buildSyncCommand } from "./automation.js?v=2";
 import { screenConnect, isInstanceId, instanceRules } from "./screenconnect.js";
+import { collection, rememberView } from "./collection.js";
 
 const byId = id => document.getElementById(id);
 const excluded = new Set();
@@ -18,6 +19,9 @@ const macOn = () => hasMac && byId("link-macos").checked;
 const policyFile = document.body.dataset.policy;
 let policy;
 let tools = [];
+let controls;
+let resetSelection;
+let visibleRows = [];
 let iocData;
 let iocLoading = false;
 let iocError;
@@ -29,7 +33,7 @@ let pendingCsv;
 let macData;
 let macLoading = false;
 let macError;
-// One shared load for the IOC toggle and the KQL popup; a failure clears it so the next try refetches.
+// One shared load for CSV downloads and the KQL popup; a failure clears it so the next try refetches.
 function loadIocsOnce() {
   return iocPromise ||= loadIocs(policy.tools.map(tool => tool.name)).catch(error => {
     iocPromise = undefined;
@@ -47,7 +51,7 @@ function showIocError(error) {
   console.error(error);
   iocError = error;
   releaseIocDownloads();
-  byId("ioc-error").textContent = `${error.message} CSVs unavailable; XML unaffected. Disable and re-enable IOC exports to retry.`;
+  byId("ioc-error").textContent = `${error.message} Reload to retry the CSV download. The XML is still available.`;
   byId("ioc-error").hidden = false;
 }
 
@@ -90,18 +94,6 @@ function attachIocDetails() {
     entry.iocSearchText = entry.iocs.map(indicator => indicator.value).join(" ").toLowerCase();
     entry.iocGroup.set(entry.iocs.map(indicator => indicator.value));
     entry.counts.textContent = [entry.ruleSummary, entry.iocs.length ? `${entry.iocs.length} IOC${entry.iocs.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
-  }
-}
-
-// Opening a tool's panel loads the indicators, so they can be read without turning on the CSV export.
-async function showIocs() {
-  if (!hasIocs || iocData) return;
-  try {
-    iocData = await loadIocsOnce();
-    attachIocDetails();
-    update();
-  } catch (error) {
-    console.error(error);
   }
 }
 
@@ -163,7 +155,7 @@ function updateIocs() {
     entry.iocCount.classList.toggle("unclassified-warning", hasIocs && excluded.has(entry.tool.name) && !entry.iocs.length);
     entry.iocCount.textContent = "No linked IOCs.";
     entry.checkbox.setAttribute("aria-describedby",
-      [entry.counts, entry.warning, entry.iocCount, entry.macCount]
+      [entry.total, entry.warning, entry.iocCount, entry.macCount]
         .filter(element => element && !element.hidden)
         .map(element => element.id).join(" "));
   }
@@ -233,34 +225,47 @@ function makeInstanceField() {
   const box = document.createElement("div");
   box.className = "tool-option";
   box.hidden = true;
-  box.innerHTML = `<label for="instance-id">Only allow this instance ID (optional)</label>
+  box.innerHTML = `<label for="instance-id">ScreenConnect instance ID (optional)</label>
     <input id="instance-id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="instance-hint">
     <p id="instance-hint" class="rule-count"></p>`;
-  box.querySelector("input").addEventListener("input", () => update());
+  box.querySelector("input").addEventListener("input", updateInstance);
   return box;
 }
 
 function updateInstance() {
   if (!byId("instance-id")) return;
+  byId("instance-edit").hidden = !excluded.has(screenConnect);
   const id = instanceId();
   const invalid = !!id && !isInstanceId(id);
   const hint = byId("instance-hint");
   byId("instance-id").closest(".tool-option").hidden = !excluded.has(screenConnect);
   byId("instance-id").setAttribute("aria-invalid", String(invalid));
-  hint.classList.toggle("unclassified-warning", invalid);
+  hint.classList.toggle("invalid", invalid);
   hint.textContent = invalid
     ? "Enter all 16 characters from the folder name, 0-9 and a-f."
-    : id ? "Installed clients from every other instance are blocked. One-time support sessions still run."
-      : "Blank allows any instance. The ID is in the folder name: C:\\Program Files (x86)\\ScreenConnect Client (ID).";
+    : id ? "Windows blocks installed clients from other instances. This rule doesn’t cover one-time support sessions."
+      : "Leave blank to allow all instances. Find the 16-character ID in the folder name C:\\Program Files (x86)\\ScreenConnect Client (ID).";
   // Repeated next to the exports, because a search can hide the row while the ID still changes the file.
   const note = byId("instance-note");
   note.hidden = !id;
-  note.classList.toggle("unclassified-warning", invalid);
+  note.classList.toggle("invalid", invalid);
   note.textContent = invalid
     ? "Correct the ScreenConnect instance ID to export the WDAC policy."
-    : id ? `ScreenConnect: only instance ${id} allowed · ${instanceRules(id).length} rules added` : "";
+    : id ? `ScreenConnect instance ${id} only · ${instanceRules(id).length} rules added` : "";
   byId("download").disabled = byId("links-open").disabled = invalid;
 }
+
+// A filter or page change can hide the input even while it affects the XML.
+byId("instance-edit")?.addEventListener("click", () => {
+  const field = byId("instance-id");
+  if (!field.getClientRects().length) {
+    byId("link-windows").checked = true;
+    byId("filter").value = "all";
+    byId("search").value = screenConnect;
+    controls.restart();
+  }
+  field.focus();
+});
 
 function showError(error) {
   console.error(error);
@@ -273,61 +278,71 @@ function makeTool(tool, index) {
   row.className = "tool";
   const top = document.createElement("div");
   top.className = "tool-top";
-  const main = document.createElement("div");
-  main.className = "tool-body";
-  const pick = document.createElement("div");
-  pick.className = "exclude-label";
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.id = `exclude-${index}`;
-  checkbox.setAttribute("aria-label", `Exclude ${tool.name} from block list`);
-  checkbox.addEventListener("change", () => {
-    if (checkbox.checked) excluded.add(tool.name);
-    else excluded.delete(tool.name);
-    update();
-  });
   const name = document.createElement("h3");
   name.className = "tool-title";
-  name.id = `tool-${index}`;
-  const label = document.createElement("label");
-  label.htmlFor = checkbox.id;
-  label.textContent = tool.name;
-  name.append(label);
-  pick.append(checkbox, name);
+  const disclosure = document.createElement("button");
+  disclosure.className = "row-button tool-expand";
+  disclosure.id = `tool-${index}`;
+  disclosure.type = "button";
+  disclosure.textContent = tool.name;
+  name.append(disclosure);
+  const info = document.createElement("div");
+  info.className = "tool-info";
+  info.id = `tool-info-${index}`;
+  info.hidden = true;
+  disclosure.setAttribute("aria-expanded", "false");
+  disclosure.setAttribute("aria-controls", info.id);
+  disclosure.addEventListener("click", () => {
+    info.hidden = !info.hidden;
+    disclosure.setAttribute("aria-expanded", String(!info.hidden));
+  });
+  const total = document.createElement("span");
+  total.className = "rule-total";
+  total.id = `rule-total-${index}`;
+  disclosure.setAttribute("aria-describedby", total.id);
+  const counts = document.createElement("div");
+  counts.className = "rule-count";
+  counts.id = `rule-count-${index}`;
   const folders = tool.rules.filter(rule => rule.kind === "Folder").length;
   const filenames = tool.rules.length - folders;
-  const ruleSummary = [
+  counts.textContent = [
     filenames ? `${filenames} filename${filenames === 1 ? "" : "s"}` : "",
     folders ? `${folders} folder${folders === 1 ? "" : "s"}` : "",
   ].filter(Boolean).join(" · ");
-  // The summary under the name is the button that opens the paths and indicators.
-  const expand = document.createElement("button");
-  expand.type = "button";
-  expand.className = "tool-expand";
-  expand.setAttribute("aria-expanded", "false");
-  expand.setAttribute("aria-controls", `tool-detail-${index}`);
-  expand.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-  const prefix = document.createElement("span");
-  prefix.className = "visually-hidden";
-  prefix.textContent = `Paths and indicators for ${tool.name}: `;
-  const counts = document.createElement("span");
-  counts.className = "rule-count";
-  counts.id = `rule-count-${index}`;
-  counts.textContent = ruleSummary;
-  expand.append(prefix, counts);
-  main.append(pick, expand);
+  const label = document.createElement("label");
+  label.className = "exclude-label";
+  const checkbox = document.createElement("input");
+  checkbox.id = `exclude-${index}`;
+  checkbox.autocomplete = "off";
+  checkbox.type = "checkbox";
+  checkbox.setAttribute("aria-label", `Exclude ${tool.name} from block list`);
+  const action = document.createElement("span");
+  action.className = "visually-hidden";
+  action.textContent = tool.name;
+  checkbox.addEventListener("change", () => {
+    const position = visibleRows.indexOf(row);
+    const hadFocus = document.activeElement === checkbox;
+    resetSelection = undefined;
+    if (checkbox.checked) excluded.add(tool.name);
+    else excluded.delete(tool.name);
+    update();
+    if (hadFocus && !visibleRows.includes(row)) {
+      const next = visibleRows[position] || visibleRows.at(-1);
+      (next?.querySelector("input") || byId("filter")).focus();
+    }
+  });
+  label.append(checkbox, action);
   const platform = document.createElement("span");
   platform.className = "tool-platform";
   platform.hidden = true;
-  // The tick box already carries the state for assistive tech; this pill is the visual copy.
-  const state = document.createElement("span");
-  state.className = "tool-state";
-  state.setAttribute("aria-hidden", "true");
-  top.append(main, platform, state);
+  top.append(name, platform, total, label);
+  row.append(top);
   const warning = document.createElement("p");
   warning.className = "shared-warning";
   warning.id = `shared-warning-${index}`;
   warning.hidden = true;
+  if (tool.name === screenConnect) row.append(makeInstanceField());
+  row.append(warning);
   const iocCount = document.createElement("p");
   iocCount.className = "rule-count ioc-count";
   iocCount.id = `ioc-coverage-${index}`;
@@ -336,25 +351,26 @@ function makeTool(tool, index) {
   macCount.className = "rule-count ioc-count";
   macCount.id = `mac-coverage-${index}`;
   macCount.hidden = true;
-  const detail = document.createElement("div");
-  detail.className = "tool-detail";
-  detail.id = `tool-detail-${index}`;
-  detail.hidden = true;
   const paths = makeGroup("Blocked paths", tool.name, "execution-rule-list");
   paths.set(tool.rules.map(rule => rule.path));
   const iocGroup = makeGroup("Network indicators", tool.name, "ioc-list");
   iocGroup.group.hidden = true;
   const macGroup = makeGroup("macOS denied binaries", tool.name, "mac-list");
   macGroup.group.hidden = true;
-  detail.append(paths.group, iocGroup.group, macGroup.group);
-  expand.addEventListener("click", () => {
-    detail.hidden = !detail.hidden;
-    expand.setAttribute("aria-expanded", String(!detail.hidden));
-    if (!detail.hidden) showIocs();
-  });
-  row.append(top, ...(tool.name === screenConnect ? [makeInstanceField()] : []), warning, iocCount, macCount, detail);
+  const missing = document.createElement("p");
+  missing.className = "missing-rule";
+  missing.textContent = "No verified macOS rule for this tool.";
+  info.append(counts, paths.group, iocGroup.group, macGroup.group, missing);
+  if (tool.name === screenConnect) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "To allow one installed client, tick Exclude and enter your ScreenConnect instance ID.";
+    info.prepend(note);
+  }
+  row.append(info, iocCount, macCount);
   return {
-    tool, row, checkbox, counts, ruleSummary, warning, platform, state, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
+    tool, row, checkbox, counts, ruleSummary: counts.textContent, warning, total, missing, info, disclosure,
+    platform, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
     macCount, macRules: [], macSearchText: "",
     searchText: `${tool.name} ${tool.rules.map(rule => `${rule.path} ${rule.path.replaceAll("*", "")}`).join(" ")}`.toLowerCase(),
   };
@@ -363,35 +379,40 @@ function makeTool(tool, index) {
 function update() {
   const ids = excludedRuleIds(policy, excluded);
   const query = byId("search").value.trim().toLowerCase();
-  const filter = document.querySelector('input[name="filter"]:checked').value;
-  let visible = 0;
+  const filter = byId("filter").value;
+  const windows = windowsOn();
+  const mac = macOn();
   let eligible = 0;
   for (const entry of tools) {
     const selected = excluded.has(entry.tool.name);
     const sharedRemoved = entry.tool.rules.filter(rule => ids.has(rule.id) && rule.names.length > 1);
     entry.checkbox.checked = selected;
     entry.row.classList.toggle("excluded", selected);
-    entry.state.textContent = selected ? "Excluded" : "Blocked";
     entry.warning.hidden = !sharedRemoved.length;
     entry.warning.textContent = selected
       ? `Also unblocks ${sharedRemoved.map(rule => rule.path).join(", ")} for ${[...new Set(sharedRemoved.flatMap(rule => rule.names).filter(name => name !== entry.tool.name))].join(", ")}.`
       : `${sharedRemoved.map(rule => rule.path).join(", ")} unblocked by another exclusion.`;
-    const searchText = `${windowsOn() ? entry.searchText : entry.tool.name.toLowerCase()} ${hasIocs ? entry.iocSearchText : ""} ${macOn() ? entry.macSearchText : ""}`;
+    const searchText = `${windows ? entry.searchText : entry.tool.name.toLowerCase()} ${hasIocs ? entry.iocSearchText : ""} ${mac ? entry.macSearchText : ""}`;
     // A row stays when a chosen platform covers it; with only macOS chosen, Windows-only tools drop out.
-    const onPlatform = windowsOn() || (macOn() && entry.macRules.length > 0);
+    const onPlatform = windows || (mac && entry.macRules.length > 0);
     if (onPlatform) eligible++;
     entry.row.hidden = !onPlatform || !searchText.includes(query) ||
       (filter === "excluded" && !selected) || (filter === "blocked" && selected);
-    entry.paths.group.hidden = !windowsOn();
-    if (!entry.row.hidden) visible++;
+    entry.paths.group.hidden = !windows;
+    entry.counts.hidden = !windows;
+    entry.missing.hidden = !mac || !macData || !!entry.macRules.length || selected;
+    const count = (windows ? entry.tool.rules.length : 0) + (mac ? entry.macRules.length : 0) + entry.iocs.length;
+    entry.total.textContent = count;
+    entry.total.setAttribute("aria-label", `${count} ${count === 1 ? "rule" : "rules"} for ${entry.tool.name}`);
   }
   byId("remaining-count").textContent = policy.rules.length - ids.size;
   byId("excluded-count").textContent = excluded.size;
-  byId("blocked-count").textContent = `the other ${policy.tools.length - excluded.size}`;
   byId("removed-count").textContent = ids.size;
-  byId("reset").disabled = !excluded.size;
-  byId("results").textContent = `${visible} / ${eligible} ${itemName}`;
-  byId("empty").hidden = visible !== 0;
+  byId("reset").disabled = !excluded.size && !resetSelection;
+  byId("reset").textContent = resetSelection ? "Undo reset" : excluded.size ? `Reset (${excluded.size})` : "Reset";
+  const pending = (mac && !macData && !macError) || (hasIocs && !iocData && !iocError);
+  visibleRows = controls.display(eligible, pending);
+  byId("no-exclusions").hidden = !!excluded.size;
   byId("selection-details").hidden = !excluded.size;
   byId("selection-summary").textContent = `Excluded ${itemName} (${excluded.size})`;
   byId("selection-list").replaceChildren(...[...excluded].sort().map(name => {
@@ -442,6 +463,7 @@ function updateMacs() {
   const enabled = byId("link-macos").checked;
   const ready = enabled && macData && !macError;
   byId("mac-card").hidden = !enabled;
+  byId("mac-download-intune").classList.toggle("primary", !windowsOn());
   byId("mac-status").hidden = !enabled || macError || !macData;
   // Without data the buttons would only throw, so they stay disabled until the rules are in.
   for (const id of ["mac-rules-open", "mac-download-intune", "mac-download-ps"]) byId(id).disabled = !ready;
@@ -485,7 +507,10 @@ async function enableMacs() {
   }
 }
 
-byId("link-macos")?.addEventListener("change", enableMacs);
+byId("link-macos")?.addEventListener("change", () => {
+  enableMacs();
+  controls.restart();
+});
 const macDownloads = { "mac-download-intune": [buildIntunePolicy, "json", "application/json;charset=utf-8"], "mac-download-ps": [buildPowerShellScript, "ps1", "text/plain;charset=utf-8"] };
 for (const [id, [build, extension, type]] of Object.entries(macDownloads)) {
   byId(id)?.addEventListener("click", () => {
@@ -597,16 +622,22 @@ byId("mac-modal")?.addEventListener("click", event => {
 });
 byId("mac-copy")?.addEventListener("click", () => copyWith(byId("mac-copy"), macListText, macCopyLabel));
 
-byId("search").addEventListener("input", () => update());
-for (const radio of document.querySelectorAll('input[name="filter"]')) radio.addEventListener("change", () => update());
-// At least one platform stays chosen, otherwise the list and every download would be empty.
+// At least one platform stays chosen.
 byId("link-windows")?.addEventListener("change", () => {
   if (!byId("link-windows").checked && !macOn()) byId("link-windows").checked = true;
-  update();
+  controls.restart();
 });
 byId("reset").addEventListener("click", () => {
-  excluded.clear();
-  if (byId("instance-id")) byId("instance-id").value = "";
+  const field = byId("instance-id");
+  if (resetSelection) {
+    for (const name of resetSelection.names) excluded.add(name);
+    if (field) field.value = resetSelection.instance;
+    resetSelection = undefined;
+  } else {
+    resetSelection = { names: [...excluded], instance: field?.value };
+    excluded.clear();
+    if (field) field.value = "";
+  }
   update();
 });
 
@@ -698,9 +729,31 @@ byId("kql-modal")?.addEventListener("click", event => {
 
 byId("kql-copy")?.addEventListener("click", () => copyWith(byId("kql-copy"), kqlText, "Copy query"));
 
+function restoreBuilder() {
+  const saved = rememberView(policyFile + ":" + policy.version, () => ({
+    ...controls.state(),
+    excluded: [...excluded], windows: windowsOn(), mac: macOn(),
+    instance: instanceId(),
+    expanded: tools.filter(entry => !entry.info.hidden).map(entry => entry.tool.name),
+    scroll: scrollY, focus: document.activeElement.id,
+  }));
+  controls = collection({ rows: tools.map(entry => entry.row), noun: hasIocs ? "Tool" : "Browser", refresh: update, saved });
+  if (!saved) return;
+  for (const entry of tools) {
+    if (saved.excluded.includes(entry.tool.name)) excluded.add(entry.tool.name);
+    if (saved.expanded.includes(entry.tool.name)) entry.disclosure.click();
+  }
+  if (hasMac) {
+    byId("link-windows").checked = saved.windows;
+    byId("link-macos").checked = saved.mac;
+  }
+  if (byId("instance-id")) byId("instance-id").value = saved.instance || "";
+  return saved;
+}
+
 async function initialize() {
   try {
-    const response = await fetch(policyFile);
+    const response = await fetch(policyFile, { cache: "no-cache" });
     if (!response.ok) throw new Error(`Unable to load the bundled XML (HTTP ${response.status}).`);
     policy = parsePolicy(await response.text());
     if (!policy.rules.length) throw new Error("The bundled policy does not contain any deny rules.");
@@ -709,12 +762,23 @@ async function initialize() {
     for (const entry of tools) fragment.append(entry.row);
     byId("tool-list").append(fragment);
     byId("policy-version").textContent = `· v${policy.version}`;
+    const saved = restoreBuilder();
     update();
     byId("editor").hidden = false;
     byId("loading").hidden = true;
-    if (hasIocs) enableIocs();
-    // Mac rules load behind the visible editor; the macOS card shows its own progress.
-    if (macOn()) enableMacs();
+    // Keep the list available while the additional rule files load.
+    const ready = Promise.all([macOn() && enableMacs(), hasIocs && enableIocs()]);
+    if (!saved && !location.hash && document.activeElement === document.body && matchMedia("(pointer: fine)").matches) {
+      byId("search").focus({ preventScroll: true });
+    }
+    if (location.hash === "#exports") byId("exports").scrollIntoView();
+    if (saved && !location.hash) {
+      await ready;
+      if (document.activeElement === document.body) {
+        byId(saved.focus)?.focus({ preventScroll: true });
+        window.scrollTo(0, saved.scroll);
+      }
+    }
   } catch (error) {
     showError(error);
     byId("loading").hidden = true;

@@ -7,6 +7,7 @@ import { iocHeaders, iocSources, serializeCsv } from "./ioc.js";
 // The page validates the same way, so a rule macOS would reject fails here before it is committed.
 import { validateMacos } from "./macos.js";
 import { covers, escape, siteHeader, slug, toolPages } from "./tool-pages.mjs";
+import { footer, guideMenu } from "./site-shell.mjs";
 
 const root = import.meta.dirname;
 const { version, products } = JSON.parse(readFileSync(join(root, "products.json"), "utf8"));
@@ -147,13 +148,13 @@ Blocking unwanted RMM and remote access tools is part of good endpoint security 
 
 ## Pages
 
-- [RMM builder](https://rmmguard.com/): pick exclusions and download the policy
+- [Policy builder](https://rmmguard.com/): pick exclusions and download the policy
 - [Browser blocker](https://rmmguard.com/browsers.html): block browsers other than Microsoft Edge
 - [Deploy App Control for Business (WDAC) with Intune](https://rmmguard.com/help.html): step-by-step upload and pilot guide
 - [Import Defender indicators](https://rmmguard.com/help-ioc.html): prepare protection, import the CSVs, verify
 - [macOS app control with Intune](https://rmmguard.com/help-macos.html): Graph Explorer, portal and PowerShell routes
 - [Automate with PowerShell](https://rmmguard.com/help-automation.html): keep Intune and Defender in sync from GitHub Actions, Azure DevOps or an Azure Automation runbook
-- [Tools](https://rmmguard.com/tools/): one page per tool with its file paths, network indicators and macOS signature
+- [Tool directory](https://rmmguard.com/tools/): search tools by name, file path, network indicator or macOS signature
 - [Changelog](https://rmmguard.com/changelog.html): tools, executables and domains added each month
 
 ## Data
@@ -174,7 +175,20 @@ ${Object.entries(products).map(([name, product]) => `- [${name}](https://rmmguar
 
 // Hand-written pages get the same header as the tool pages, so the nav cannot drift from page to page.
 for (const name of readdirSync(root).filter(name => name.endsWith(".html") && name !== "tests.html")) {
-  files[name] = readFileSync(join(root, name), "utf8").replaceAll("\r\n", "\n").replace(/  <header>[\s\S]*?<\/header>/, () => siteHeader(`./${name}`));
+  let html = readFileSync(join(root, name), "utf8").replaceAll("\r\n", "\n");
+  html = html.replace(/  <header>[\s\S]*?<\/header>/, () => siteHeader(`./${name}`));
+  // Keep section outlines and guide content in the pages. Only the shared links are generated.
+  function region(key, content) {
+    const start = `<!-- begin ${key} -->`;
+    const end = `<!-- end ${key} -->`;
+    const from = html.indexOf(start);
+    const to = html.indexOf(end);
+    if (from < 0 || to < from) throw new Error(`${name}: missing ${key} markers`);
+    html = html.slice(0, from + start.length) + "\n" + content + "\n  " + html.slice(to);
+  }
+  region("footer", footer(name));
+  if (name.startsWith("help")) region("guides", guideMenu(name));
+  files[name] = html;
 }
 
 // Pages of tools that have left products.json.

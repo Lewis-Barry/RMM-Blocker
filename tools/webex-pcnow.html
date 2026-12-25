@@ -4,79 +4,87 @@
   <meta charset="utf-8">
   <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Block Webex PCNow with Intune and Defender: 1 Windows App Control (WDAC) deny rule. Free policy builder.">
+  <meta name="description" content="Review 1 Windows rule for Webex PCNow. Download the files for free with RMM Guard.">
   <meta name="theme-color" content="#1b1b1f">
   <title>How to Block Webex PCNow with Intune and Defender | RMM Guard</title>
   <meta name="author" content="Lewis Barry, Microsoft MVP for Intune">
   <link rel="canonical" href="https://rmmguard.com/tools/webex-pcnow.html">
   <meta property="og:title" content="How to Block Webex PCNow with Intune and Defender | RMM Guard">
-  <meta property="og:description" content="Block Webex PCNow with Intune and Defender: 1 Windows App Control (WDAC) deny rule. Free policy builder.">
+  <meta property="og:description" content="Review 1 Windows rule for Webex PCNow. Download the files for free with RMM Guard.">
   <meta property="og:url" content="https://rmmguard.com/tools/webex-pcnow.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rmmguard.com/social-card.png">
   <meta property="og:site_name" content="RMM Guard">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Block Webex PCNow with Intune and Defender | RMM Guard">
-  <meta name="twitter:description" content="Block Webex PCNow with Intune and Defender: 1 Windows App Control (WDAC) deny rule. Free policy builder.">
+  <meta name="twitter:description" content="Review 1 Windows rule for Webex PCNow. Download the files for free with RMM Guard.">
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://conditionalaccess.uk/#author","name":"Lewis Barry","url":"https://conditionalaccess.uk/about/","jobTitle":"Principal Security Architect, Microsoft MVP for Intune","description":"Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.","image":{"@type":"ImageObject","url":"https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"},"sameAs":["https://www.linkedin.com/in/lewis-barry/","https://inforcer.com/"]},{"@type":"WebSite","@id":"https://rmmguard.com/#website","name":"RMM Guard","url":"https://rmmguard.com/","author":{"@id":"https://conditionalaccess.uk/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RMM Guard","item":"https://rmmguard.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rmmguard.com/tools/"},{"@type":"ListItem","position":3,"name":"Webex PCNow","item":"https://rmmguard.com/tools/webex-pcnow.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script type="module" src="./theme.js"></script>
+  <script type="module" src="./nav.js?v=2"></script>
   <script type="module" src="./credits.js"></script>
-  <link rel="stylesheet" href="./redesign.css">
   <script async src="./analytics.js"></script>
-  <script type="module" src="./nav.js"></script>
 </head>
 <body class="help-page">
   <a class="skip-link" href="./tools/webex-pcnow.html#main">Skip to content</a>
   <header>
     <div class="container header-content">
-      <a class="brand" href="./index.html" aria-label="RMM Guard home">
-        <img class="brand-mark" src="./RMMBlocker.png" alt="">
-        <span>RMM Guard</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="Main navigation">
-          <a href="./index.html">RMM</a>
-          <a href="./tools/index.html" aria-current="page">Tools</a>
-          <a href="./browsers.html">Browsers</a>
-          <a href="./changelog.html">Changelog</a>
+      <a class="brand" href="./index.html" aria-label="RMM Guard home"><img class="brand-mark" src="./RMMBlocker.png" alt="" width="30" height="30">RMM Guard</a>
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="main-nav" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="./index.html">Policy builder</a>
+        <a href="./tools/index.html" aria-current="page">Tool directory</a>
+        <a href="./browsers.html">Browsers</a>
+        <a href="./changelog.html">Changelog</a>
+        <div class="help-menu">
+          <a href="./help.html" id="help-link">Help</a>
           <details class="nav-menu">
-            <summary>Help</summary>
+            <summary aria-label="Choose a deployment guide"></summary>
             <div class="nav-dropdown">
-              <a href="./help.html">WDAC guide</a>
+              <a href="./help.html">Windows WDAC</a>
               <a href="./help-ioc.html">Defender IOCs</a>
               <a href="./help-macos.html">macOS</a>
               <a href="./help-automation.html">Automation</a>
             </div>
           </details>
-        </nav>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
-        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+        </div>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      </button>
     </div>
   </header>
   <main id="main" class="container tool-main" tabindex="-1">
-    <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tools</a> / Webex PCNow</p>
+    <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tool directory</a> / Webex PCNow</p>
     <h1>How to block Webex PCNow with Intune and Defender</h1>
-    <p class="lead">To block Webex PCNow, deploy an <strong>App Control for Business (WDAC)</strong> policy in Intune that denies its 1 file path. RMM Guard blocks it by default and generates the files, free. Policy 1.0.0.26.</p>
-    <div class="cta-row"><a class="button primary" href="./index.html">Build a policy that blocks Webex PCNow</a></div>
+    <p class="lead">Policy 1.0.0.26 includes 1 Windows rule by default. RMM Guard has no Defender indicators for this tool.</p>
+    <div class="cta-row"><a class="button primary" href="./index.html">Open policy builder</a></div>
     <section class="help-step">
-      <h2>Which files does Webex PCNow run from on Windows?</h2>
-      <p>The policy denies these paths. Deploy it in Intune under <strong>Endpoint security → App Control for Business</strong>. <a href="./help.html">Step-by-step guide</a>.</p>
+      <h2>Windows file rules</h2>
+      <p>In Intune, open <strong>Endpoint security → App Control for Business</strong>. Create a policy and upload the WDAC XML file from the builder. <a href="./help.html">Windows deployment guide</a></p>
       <ul class="mono-list"><li>*\webexpcnow.exe</li></ul>
     </section>
     <section class="help-step">
-      <h2>If you use Webex PCNow</h2>
-      <p>Tick <strong>Exclude</strong> next to Webex PCNow in the <a href="./index.html">builder</a> before you export. Its rules are left out of every file.</p>
+      <h2>Exclusions</h2>
+      <p>Tick <strong>Exclude</strong> next to Webex PCNow in the <a href="./index.html">policy builder</a> to leave its rules out of new downloads.</p>
     </section>
     <section class="help-step">
-      <h2>Can Webex PCNow get past the block?</h2>
-      <p>The Windows rules match by file name and path, not by hash or signature, so a renamed copy can. Treat the policy as one layer of defence.</p>
+      <h2>Windows policy limits</h2>
+      <p>A renamed copy may run if it no longer matches a file name or path rule. The policy doesn’t check file hashes or publisher signatures. Test the policy on a pilot device before a wider rollout.</p>
     </section>
   </main>
-  <footer><div class="container footer-content"><a href="./index.html">Back to the builder</a><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./tools/index.html">All tools</a><a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">Data from lolRMM <span aria-hidden="true">↗</span></a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+  <footer>
+    <div class="container footer-content">
+      <a href="./index.html">Back to the builder</a>
+      <a href="./tools/index.html">All tools</a>
+      <a href="https://lolrmm.io" target="_blank" rel="noopener noreferrer">Data from lolRMM <span aria-hidden="true">↗</span></a>
+      <span class="byline">by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span>
+      <button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits &amp; licence</button>
+      <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
 </body>
 </html>

@@ -20,70 +20,75 @@
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://conditionalaccess.uk/#author", "name": "Lewis Barry", "url": "https://conditionalaccess.uk/about/", "jobTitle": "Principal Security Architect, Microsoft MVP for Intune", "description": "Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.", "image": {"@type": "ImageObject", "url": "https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"}, "sameAs": ["https://www.linkedin.com/in/lewis-barry/", "https://inforcer.com/"]}, {"@type": "WebSite", "@id": "https://rmmguard.com/#website", "name": "RMM Guard", "url": "https://rmmguard.com/", "author": {"@id": "https://conditionalaccess.uk/#author"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RMM Guard", "item": "https://rmmguard.com/"}, {"@type": "ListItem", "position": 2, "name": "Automate", "item": "https://rmmguard.com/help-automation.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script type="module" src="./theme.js"></script>
   <script type="module" src="./credits.js"></script>
-  <link rel="stylesheet" href="./redesign.css">
   <script async src="./analytics.js"></script>
-  <script type="module" src="./nav.js"></script>
+  <script type="module" src="./nav.js?v=2"></script>
   <script type="module" src="./code-copy.js"></script>
 </head>
 <body class="help-page">
   <a class="skip-link" href="#guide">Skip to guide</a>
   <header>
     <div class="container header-content">
-      <a class="brand" href="./index.html" aria-label="RMM Guard home">
-        <img class="brand-mark" src="./RMMBlocker.png" alt="">
-        <span>RMM Guard</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="Main navigation">
-          <a href="./index.html">RMM</a>
-          <a href="./tools/index.html">Tools</a>
-          <a href="./browsers.html">Browsers</a>
-          <a href="./changelog.html">Changelog</a>
-          <details class="nav-menu" aria-current="page">
-            <summary>Help</summary>
+      <a class="brand" href="./index.html" aria-label="RMM Guard home"><img class="brand-mark" src="./RMMBlocker.png" alt="" width="30" height="30">RMM Guard</a>
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="main-nav" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="./index.html">Policy builder</a>
+        <a href="./tools/index.html">Tool directory</a>
+        <a href="./browsers.html">Browsers</a>
+        <a href="./changelog.html">Changelog</a>
+        <div class="help-menu">
+          <a href="./help-automation.html" id="help-link" aria-current="page">Help</a>
+          <details class="nav-menu">
+            <summary aria-label="Choose a deployment guide"></summary>
             <div class="nav-dropdown">
-              <a href="./help.html">WDAC guide</a>
+              <a href="./help.html">Windows WDAC</a>
               <a href="./help-ioc.html">Defender IOCs</a>
               <a href="./help-macos.html">macOS</a>
               <a href="./help-automation.html" aria-current="page">Automation</a>
             </div>
           </details>
-        </nav>
-        <span class="header-divider" aria-hidden="true"></span>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
-        <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+        </div>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      </button>
     </div>
   </header>
   <main class="container help-layout">
     <aside class="help-sidebar">
-      <nav class="help-nav" aria-labelledby="guides-title">
-        <h2 id="guides-title">Guides</h2>
-        <a href="./help.html">WDAC</a>
-        <a href="./help-ioc.html">Defender IOCs</a>
-        <a href="./help-macos.html">macOS</a>
-        <a href="./help-automation.html" aria-current="page">Automation</a>
-      </nav>
-      <nav class="help-nav help-sections" aria-labelledby="sections-title">
-        <h2 id="sections-title">On this page</h2>
-        <a href="#requirements">1. Requirements</a>
-        <a href="#downloads">2. Downloads</a>
-        <a href="#app">3. App registration</a>
-        <a href="#parameters">4. Parameters</a>
-        <a href="#deployment">5. Deployment</a>
-        <a href="#github" class="help-subsection">Option 1: GitHub Actions</a>
-        <a href="#azure-devops" class="help-subsection">Option 2: Azure DevOps</a>
-        <a href="#runbook" class="help-subsection">Option 3: Azure Automation Runbooks</a>
-        <a href="#safety">6. Safety checks</a>
-        <a href="#troubleshooting">7. Troubleshooting</a>
-      </nav>
+  <!-- begin guides -->
+      <button type="button" class="mobile-toggle" aria-expanded="false" aria-controls="guide-nav" hidden>Guides / Automation</button>
+      <div id="guide-nav">
+        <nav class="help-nav" aria-labelledby="guides-title">
+          <h2 id="guides-title">Deployment guides</h2>
+          <a href="./help.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg>Windows WDAC</a>
+          <a href="./help-ioc.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6zM8 12l3 3 5-6"/></svg>Defender IOCs</a>
+          <a href="./help-macos.html"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17V5h16v12M4 17l-2 3h20l-2-3z"/></svg>macOS</a>
+          <a href="./help-automation.html" aria-current="page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Automation</a>
+        </nav>
+  <!-- end guides -->
+        <nav class="help-nav help-sections" aria-labelledby="sections-title">
+          <h2 id="sections-title">On this page</h2>
+          <a href="#requirements">1. Requirements</a>
+          <a href="#downloads">2. Downloads</a>
+          <a href="#app">3. App registration</a>
+          <a href="#parameters">4. Parameters</a>
+          <a href="#deployment">5. Deployment</a>
+          <a href="#github" class="help-subsection">Option 1: GitHub Actions</a>
+          <a href="#azure-devops" class="help-subsection">Option 2: Azure DevOps</a>
+          <a href="#runbook" class="help-subsection">Option 3: Azure Automation Runbooks</a>
+          <a href="#safety">6. Safety checks</a>
+          <a href="#troubleshooting">7. Troubleshooting</a>
+        </nav>
+      </div>
     </aside>
     <article id="guide" class="help-guide" tabindex="-1">
-      <div class="page-heading"><div><h1>Automate</h1><p>One PowerShell script keeps the WDAC policy, the macOS deny list and the Defender indicators in your tenant in line with this site. Run it on a schedule and new tools are blocked without downloading anything.</p></div></div>
-      <aside class="help-warning" role="note">The policies are enforced. Run the script with <code>-WhatIf</code> first: it shows what would change and changes nothing.</aside>
+      <div class="guide-meta"><span>PowerShell 7.4 or later</span></div>
+      <div class="page-heading" id="before"><div><h1>Automate policy updates</h1><p>One PowerShell script keeps the WDAC policy, the macOS deny list and the Defender indicators in your tenant in line with this site. Run it on a schedule and new tools are blocked without downloading anything.</p></div></div>
+      <aside class="help-warning" role="note"><strong>The policies are enforced.</strong> Run the script with <code>-WhatIf</code> first: it shows what would change and changes nothing.</aside>
       <section id="requirements" class="help-step" aria-labelledby="requirements-title">
         <h2 id="requirements-title">1. Requirements</h2>
         <table class="facts">
@@ -134,7 +139,7 @@
             <tr><th scope="row"><code>-Target</code></th><td>What to sync. Default <code>All</code>: WDAC, macOS and the Defender indicators. To sync less, name them: <code>-Target Macos</code> or <code>-Target Wdac,Ioc</code>. With <code>-Interactive</code>, <code>All</code> skips the indicators, which need the app.</td></tr>
             <tr><th scope="row"><code>-WdacPolicyName</code></th><td>Name of the WDAC policy in Intune. Default <code>RMM Guard - WDAC</code>. Created when it does not exist.</td></tr>
             <tr><th scope="row"><code>-MacosPolicyName</code></th><td>Name of the macOS policy. Default <code>Block RMM tools (macOS)</code>, the name of this site's export. Must differ from the WDAC name: they are two separate policies. Defender indicators have no policy name.</td></tr>
-            <tr><th scope="row"><code>-Exclude</code></th><td>Tools to leave out, as the RMM page names them: <code>-Exclude 'AnyDesk','TeamViewer'</code>.</td></tr>
+            <tr><th scope="row"><code>-Exclude</code></th><td>Tools to leave out, as the policy builder names them: <code>-Exclude 'AnyDesk','TeamViewer'</code>.</td></tr>
             <tr><th scope="row"><code>-ScreenConnectId</code></th><td>Optional. With ScreenConnect excluded, only this instance may be installed. The 16 characters from the folder name <code>ScreenConnect Client (ID)</code>. Leave it empty to allow any instance.</td></tr>
             <tr><th scope="row"><code>-Assignment</code></th><td><code>AllDevices</code>, <code>AllUsers</code> or a group object ID. Added to the policy's assignments; existing ones are kept. Without it, a new policy is created unassigned. Indicators always apply to the whole tenant.</td></tr>
             <tr><th scope="row"><code>-MinimumReleaseAgeDays</code></th><td>New blocks wait until the release is this many days old, for example <code>7</code>. An update that only removes blocks, such as a new exclusion, applies at once. A new <code>-Assignment</code> waits with the update, so devices never get an outdated list.</td></tr>
@@ -159,7 +164,7 @@
         <pre class="kql-code"><code>./Sync-RMMGuard.ps1 -Target Wdac -Exclude 'AnyDesk','TeamViewer' -Interactive</code></pre>
         <p>Only the Defender indicators:</p>
         <pre class="kql-code"><code>./Sync-RMMGuard.ps1 -Target Ioc -TenantId contoso.onmicrosoft.com -ClientId &lt;app id&gt; -CertificatePath ~/RMMGuardSync-contoso.onmicrosoft.com.pfx</code></pre>
-        <p>Already deployed the policies by hand from this site? Pass the names you gave them; the script updates them in place. The <strong>Copy custom retrieval links</strong> window on the RMM page shows the command with your current exclusions.</p>
+        <p>Already deployed the policies by hand from this site? Pass the names you gave them; the script updates them in place. The <strong>Copy custom retrieval links</strong> window in the policy builder shows the command with your current exclusions.</p>
       </section>
       <section id="deployment" class="help-step" aria-labelledby="deployment-title">
         <h2 id="deployment-title">5. Deployment</h2>
@@ -264,7 +269,7 @@ jobs:
         <table class="facts">
           <thead><tr><th scope="col">Problem</th><th scope="col">What to do</th></tr></thead>
           <tbody>
-            <tr><td>The run stops with HTTP 400: unknown tool in exclude.</td><td>A tool in your exclusions was renamed or removed on this site. Copy the names again from the RMM page.</td></tr>
+            <tr><td>The run stops with HTTP 400: unknown tool in exclude.</td><td>A tool in your exclusions was renamed or removed on this site. Copy the names again from the policy builder.</td></tr>
             <tr><td>The run stops because a rule would block Windows, Intune or a Microsoft domain.</td><td>Nothing was changed for that part (WDAC, macOS or the indicators). <a href="https://github.com/Lewis-Barry/RMM-Blocker/issues/new" target="_blank" rel="noopener noreferrer">Report it <span aria-hidden="true">↗</span></a>.</td></tr>
             <tr><td>The run refuses to overwrite a policy.</td><td>A policy with that name exists, but RMM Guard did not create it. Choose another name with <code>-WdacPolicyName</code> or <code>-MacosPolicyName</code>.</td></tr>
             <tr><td>The run says the RMM Guard policy already exists under another name.</td><td>You deployed it by hand earlier. Pass that name with <code>-WdacPolicyName</code>.</td></tr>
@@ -278,8 +283,22 @@ jobs:
           </tbody>
         </table>
       </section>
+      <nav class="guide-end" aria-label="Related pages">
+        <a href="./index.html">← Policy builder</a>
+        <a href="./help.html">Windows WDAC →</a>
+      </nav>
     </article>
   </main>
-  <footer><div class="container footer-content"><a href="./index.html">Back to tools</a><span class="footer-links"><button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits and licence</button><a href="./index.html#exports">Downloads</a><span>by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span></span></div></footer>
+  <!-- begin footer -->
+  <footer>
+    <div class="container footer-content">
+      <a href="./index.html">Back to the builder</a>
+      <a href="./index.html#exports">Downloads</a>
+      <span class="byline">by <a href="https://conditionalaccess.uk" target="_blank" rel="noopener noreferrer">Lewis Barry</a></span>
+      <button id="credits-open" class="footer-button" type="button" aria-haspopup="dialog">Credits &amp; licence</button>
+      <a class="source-link" href="https://github.com/Lewis-Barry/RMM-Blocker" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+  <!-- end footer -->
 </body>
 </html>

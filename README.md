@@ -50,7 +50,9 @@ The source is `Browsers/Blocking_Web_Browsers_-_Except_Edge.xml`. Browser names 
 2. Choose Windows, macOS or both.
 3. Download the XML, Defender IOC CSVs or macOS policy files you need.
 
-The tool lists, search and platform selections feed the available exports. Search and filters only change visible rows.
+Search, filters, sorting and pagination only change which rows you see. The builder keeps your exclusions and filters when you visit a guide and return in the same tab. Reloading clears the selection. **Reset** clears all exclusions and **Undo reset** restores them.
+
+Tick **Exclude** next to **ConnectWise Control / ScreenConnect** to show the optional **ScreenConnect instance ID** field. Enter the 16 characters from the installation folder to restrict the Windows exclusion to one instance. Leave the field blank to exclude all instances. One-time support sessions fall outside these folder rules.
 
 The Defender IOCs panel prepares CSVs automatically. Select the download button to save them.
 
@@ -173,7 +175,7 @@ Bump `version` after a policy change. The build script validates the policy and 
 node build.mjs
 ```
 
-This updates `Blocking_RMMsv5.xml`, the Defender CSVs and `llms.txt`.
+This updates `Blocking_RMMsv5.xml`, the Defender CSVs, `llms.txt`, the tool directory, the individual tool pages and the sitemap. Edit the shared header in `siteHeader` in `tool-pages.mjs` and the footer and guide navigation in `site-shell.mjs`. The build updates these regions on the hand-written pages too.
 
 Run this check before committing:
 
