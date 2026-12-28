@@ -65,13 +65,17 @@ export function parseMacProducts(data) {
     const toolRules = [];
     for (const rule of macos.rules) {
       const key = `${rule.teamId} ${rule.signingId || ""}`;
-      const entry = rules.get(key) || rules.set(key, {
-        teamId: rule.teamId,
-        signingId: rule.signingId,
-        kind: rule.signingId ? "Signing ID" : "Team ID",
-        label: rule.signingId ? `${rule.signingId} (${rule.teamId})` : rule.teamId,
-        names: [],
-      }).get(key);
+      let entry = rules.get(key);
+      if (!entry) {
+        entry = {
+          teamId: rule.teamId,
+          signingId: rule.signingId,
+          kind: rule.signingId ? "Signing ID" : "Team ID",
+          label: rule.signingId ? `${rule.signingId} (${rule.teamId})` : rule.teamId,
+          names: [],
+        };
+        rules.set(key, entry);
+      }
       if (entry.names.includes(name)) throw new Error(`${name}: duplicate macOS rule.`);
       entry.names.push(name);
       toolRules.push(entry);
@@ -101,9 +105,19 @@ export function filterMacRules(data, excludedTools) {
   const removed = [];
   const retained = [];
   for (const rule of data.rules) {
-    (rule.names.some(name => excludedTools.has(name)) ? removed : retained).push(rule);
+    const excluded = rule.names.some(name => excludedTools.has(name));
+    if (excluded) removed.push(rule);
+    else retained.push(rule);
   }
   return { removed, retained };
+}
+
+// The builder and Worker have already validated the selection against WDAC.
+// A Windows-only exclusion has no effect here. Keep filterMacRules strict for direct callers.
+export function macRulesForSelection(data, excludedTools) {
+  const covered = data.tools.filter(tool => excludedTools.has(tool.name));
+  const macExclusions = new Set(covered.map(tool => tool.name));
+  return filterMacRules(data, macExclusions).retained;
 }
 
 const stringValue = (settingDefinitionId, value) => ({

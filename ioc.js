@@ -1,3 +1,5 @@
+export const defenderImportLimit = 500;
+
 export const iocSources = [
   "./IOC/Defender_IOC_LOLRMM_Domains_Part1.csv",
   "./IOC/Defender_IOC_LOLRMM_Domains_Part2.csv",
@@ -55,48 +57,69 @@ export function serializeCsv(rows) {
   return `${rows.map(row => row.map(encode).join(",")).join("\r\n")}\r\n`;
 }
 
+function readIndicatorRows({ name, text }) {
+  let rows;
+  try {
+    rows = parseCsv(text);
+  } catch (error) {
+    throw new Error(`${name}: ${error.message}`, { cause: error });
+  }
+  const [header, ...data] = rows;
+  if (JSON.stringify(header) !== JSON.stringify(iocHeaders)) {
+    throw new Error(`${name}: unexpected Defender CSV header.`);
+  }
+  return data;
+}
+
+const titlePrefix = "LOLRMM - ";
+
+function isBlockIndicator(values) {
+  if (values.length !== iocHeaders.length) return false;
+  const [type, value, , action, , title] = values;
+  if (type !== "DomainName" && type !== "IpAddress") return false;
+  if (!value.trim() || action !== "Block") return false;
+  return title.startsWith(titlePrefix);
+}
+
+// The title names the first owner and counts the rest. Only the description lists them all.
+function indicatorOwners({ title, description, value }, source) {
+  const attribution = description.match(/^(?:Vendor-wide network domain|Network domain|IP address) associated with (.+) - listed by LOLRMM\b/);
+  if (!attribution) throw new Error(`${source}: missing tool attribution for ${value}.`);
+  const names = attribution[1].split(";").map(owner => owner.trim());
+  if (names.some(owner => !owner)) throw new Error(`${source}: empty tool attribution for ${value}.`);
+
+  const extra = title.match(/\(\+(\d+) more\)$/);
+  const expectedCount = extra ? Number(extra[1]) + 1 : 1;
+  if (names.length !== expectedCount) {
+    throw new Error(`${source}: incomplete shared-tool attribution for ${value}.`);
+  }
+  const primary = title.slice(titlePrefix.length).replace(/ \(\+\d+ more\)$/, "");
+  if (primary !== names[0]) {
+    throw new Error(`${source}: title and description attribution disagree for ${value}.`);
+  }
+  return names;
+}
+
 export function combineIocs(sources, toolNames) {
   const knownTools = new Set(toolNames);
   const indicators = [];
   const keys = new Set();
-  for (const { name, text } of sources) {
-    let rows;
-    try { rows = parseCsv(text); } catch (error) {
-      throw new Error(`${name}: ${error.message}`);
-    }
-    if (JSON.stringify(rows[0]) !== JSON.stringify(iocHeaders)) {
-      throw new Error(`${name}: unexpected Defender CSV header.`);
-    }
-    for (const [index, values] of rows.slice(1).entries()) {
-      if (values.length !== iocHeaders.length ||
-          !["DomainName", "IpAddress"].includes(values[0]) || !values[1].trim() ||
-          values[3] !== "Block" || !values[5].startsWith("LOLRMM - ")) {
-        throw new Error(`${name}: invalid block indicator at data row ${index + 1}.`);
+  for (const source of sources) {
+    const rows = readIndicatorRows(source);
+    for (const [index, values] of rows.entries()) {
+      if (!isBlockIndicator(values)) {
+        throw new Error(`${source.name}: invalid block indicator at data row ${index + 1}.`);
       }
-      const key = `${values[0]}:${values[1].toLowerCase()}`;
-      if (keys.has(key)) throw new Error(`${name}: duplicate indicator ${values[1]}.`);
+      const [type, value, , , , title, description] = values;
+      const key = `${type}:${value.toLowerCase()}`;
+      if (keys.has(key)) throw new Error(`${source.name}: duplicate indicator ${value}.`);
       keys.add(key);
-      const attribution = values[6].match(/^(?:Vendor-wide network domain|Network domain|IP address) associated with (.+) - listed by LOLRMM\b/);
-      if (!attribution) throw new Error(`${name}: missing tool attribution for ${values[1]}.`);
-      const names = attribution[1].split(";").map(owner => owner.trim());
-      if (names.some(owner => !owner)) throw new Error(`${name}: empty tool attribution for ${values[1]}.`);
-      const extra = values[5].match(/\(\+(\d+) more\)$/);
-      if (names.length !== (extra ? Number(extra[1]) + 1 : 1)) {
-        throw new Error(`${name}: incomplete shared-tool attribution for ${values[1]}.`);
-      }
-      const primary = values[5].slice("LOLRMM - ".length).replace(/ \(\+\d+ more\)$/, "");
-      if (primary !== names[0]) {
-        throw new Error(`${name}: title and description attribution disagree for ${values[1]}.`);
-      }
-      // build.mjs uses the same product names in the XML and the CSVs.
-      const owners = names.map(owner => ({ name: owner, tool: knownTools.has(owner) ? owner : null }));
-      indicators.push({
-        values,
-        type: values[0],
-        value: values[1],
-        owners,
-        tools: [...new Set(owners.map(owner => owner.tool).filter(Boolean))],
-      });
+
+      // Owners without WDAC rules still matter when explaining a shared exclusion.
+      const names = indicatorOwners({ title, description, value }, source.name);
+      const owners = names.map(name => ({ name, tool: knownTools.has(name) ? name : null }));
+      const tools = [...new Set(names.filter(name => knownTools.has(name)))];
+      indicators.push({ values, type, value, owners, tools });
     }
   }
   if (!indicators.length) throw new Error("The bundled IOC files contain no indicators.");
@@ -119,7 +142,9 @@ export function filterIocs(data, excludedTools) {
   const removed = [];
   const retained = [];
   for (const indicator of data.indicators) {
-    (indicator.tools.some(tool => excludedTools.has(tool)) ? removed : retained).push(indicator);
+    const excluded = indicator.tools.some(tool => excludedTools.has(tool));
+    if (excluded) removed.push(indicator);
+    else retained.push(indicator);
   }
   return {
     removed,
@@ -129,15 +154,15 @@ export function filterIocs(data, excludedTools) {
   };
 }
 
+export function indicatorCsv(indicators) {
+  return serializeCsv([iocHeaders, ...indicators.map(indicator => indicator.values)]);
+}
+
 export function exportIocBatches(indicators) {
   const batches = [];
-  for (let index = 0; index < indicators.length; index += 500) {
-    const rows = indicators.slice(index, index + 500);
-    batches.push({
-      count: rows.length,
-      indicators: rows,
-      csv: serializeCsv([iocHeaders, ...rows.map(indicator => indicator.values)]),
-    });
+  for (let index = 0; index < indicators.length; index += defenderImportLimit) {
+    const rows = indicators.slice(index, index + defenderImportLimit);
+    batches.push({ count: rows.length, indicators: rows, csv: indicatorCsv(rows) });
   }
   return batches;
 }
