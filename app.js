@@ -1,11 +1,12 @@
 import { parsePolicy, excludedRuleIds, exportPolicy } from "./policy.js?v=2";
-import { loadIocs, filterIocs, exportIocBatches, serializeCsv, iocHeaders } from "./ioc.js";
+import { loadIocs, filterIocs, exportIocBatches, indicatorCsv, defenderImportLimit } from "./ioc.js?v=2";
 import { buildExecutionDiscoveryKql, buildNetworkDiscoveryKql, highlightKql } from "./kql.js?v=2";
-import { loadMacProducts, filterMacRules, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js";
+import { loadMacProducts, macRulesForSelection, buildIntunePolicy, buildPowerShellScript, reportMissingUrl } from "./macos.js?v=2";
 import { buildExecutionPowerShell } from "./execution.js";
 import { buildSyncCommand } from "./automation.js?v=2";
 import { screenConnect, isInstanceId, instanceRules } from "./screenconnect.js";
 import { collection, rememberView } from "./collection.js";
+import { sharedRuleWarning, toolVisibility } from "./builder-rules.js";
 
 const byId = id => document.getElementById(id);
 const excluded = new Set();
@@ -33,12 +34,16 @@ let pendingCsv;
 let macData;
 let macLoading = false;
 let macError;
+
 // One shared load for CSV downloads and the KQL popup; a failure clears it so the next try refetches.
 function loadIocsOnce() {
-  return iocPromise ||= loadIocs(policy.tools.map(tool => tool.name)).catch(error => {
+  if (iocPromise) return iocPromise;
+  const toolNames = policy.tools.map(tool => tool.name);
+  iocPromise = loadIocs(toolNames).catch(error => {
     iocPromise = undefined;
     throw error;
   });
+  return iocPromise;
 }
 
 function releaseIocDownloads() {
@@ -85,20 +90,25 @@ function makeGroup(title, toolName, listClass) {
   copy.addEventListener("click", () => copyWith(copy, code.textContent, "Copy"));
   heading.append(`${title} `, count, copy);
   group.append(heading, list);
-  return { group, set(values) { code.textContent = values.join("\n"); count.textContent = values.length; } };
+  return {
+    group,
+    set(values) {
+      code.textContent = values.join("\n");
+      count.textContent = values.length;
+    },
+  };
 }
 
 function attachIocDetails() {
   for (const entry of tools) {
-    entry.iocs = iocData.indicators.filter(indicator => indicator.tools.includes(entry.tool.name));
-    entry.iocSearchText = entry.iocs.map(indicator => indicator.value).join(" ").toLowerCase();
-    entry.iocGroup.set(entry.iocs.map(indicator => indicator.value));
-    entry.counts.textContent = [entry.ruleSummary, entry.iocs.length ? `${entry.iocs.length} IOC${entry.iocs.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ");
+    const linked = iocData.indicators.filter(indicator => indicator.tools.includes(entry.tool.name));
+    const values = linked.map(indicator => indicator.value);
+    entry.coverage.iocCount = values.length;
+    entry.coverage.iocText = values.join(" ").toLowerCase();
+    entry.iocGroup.set(values);
+    const summary = values.length ? `${values.length} IOC${values.length === 1 ? "" : "s"}` : "";
+    entry.counts.textContent = [entry.ruleSummary, summary].filter(Boolean).join(" · ");
   }
-}
-
-function csvText(indicators) {
-  return serializeCsv([iocHeaders, ...indicators.map(indicator => indicator.values)]);
 }
 
 function updateCsvChoice() {
@@ -111,11 +121,12 @@ function updateCsvChoice() {
 
 // Saves every batch, leaving out the skipped indicators. Staggered so browsers don't drop the extra files.
 function downloadCsvs(skipped) {
+  const delayBetweenDownloadsMs = 500;
   iocBatches.forEach((batch, index) => {
     const rows = batch.indicators.filter(indicator => !skipped.has(indicator));
     if (!rows.length) return;
     const name = skipped.size ? batch.name.replace(/\.csv$/, "_excluded.csv") : batch.name;
-    setTimeout(() => saveFile(csvText(rows), name, "text/csv;charset=utf-8"), index * 500);
+    setTimeout(() => saveFile(indicatorCsv(rows), name, "text/csv;charset=utf-8"), index * delayBetweenDownloadsMs);
   });
 }
 
@@ -144,22 +155,10 @@ function openCsvChoice(unmatched) {
   byId("csv-modal").showModal();
 }
 
-function updateIocs() {
-  if (hasIocs) {
-    byId("ioc-status").hidden = !!iocError;
-    byId("tools").setAttribute("aria-busy", String(iocLoading));
-  }
-  for (const entry of tools) {
-    entry.iocCount.hidden = !hasIocs || !iocData || !!entry.iocs.length || !excluded.has(entry.tool.name);
-    entry.iocGroup.group.hidden = !entry.iocs.length;
-    entry.iocCount.classList.toggle("unclassified-warning", hasIocs && excluded.has(entry.tool.name) && !entry.iocs.length);
-    entry.iocCount.textContent = "No linked IOCs.";
-    entry.checkbox.setAttribute("aria-describedby",
-      [entry.total, entry.warning, entry.iocCount, entry.macCount]
-        .filter(element => element && !element.hidden)
-        .map(element => element.id).join(" "));
-  }
+function updateIocExports() {
   if (!hasIocs) return;
+  byId("ioc-status").hidden = !!iocError;
+  byId("tools").setAttribute("aria-busy", String(iocLoading));
   if (iocLoading) {
     byId("ioc-status").textContent = "Loading IOCs...";
     return;
@@ -172,31 +171,39 @@ function updateIocs() {
   const key = JSON.stringify([...excluded].sort());
   if (key === iocExportKey) return;
   try {
-    const { retained, sharedRemoved } = filterIocs(iocData, excluded);
+    const { retained, removed, sharedRemoved } = filterIocs(iocData, excluded);
     const batches = exportIocBatches(retained);
     releaseIocDownloads();
-    byId("ioc-status").textContent = `${retained.length} indicators kept · ${iocData.indicators.length - retained.length} removed · ${batches.length} CSV${batches.length === 1 ? "" : "s"}`;
+    const suffix = excluded.size ? "_custom" : "";
     iocBatches = batches.map((batch, index) => ({
       ...batch,
-      name: `Defender_IOCs${excluded.size ? "_custom" : ""}_Part${index + 1}_of${batches.length}.csv`,
+      name: `Defender_IOCs${suffix}_Part${index + 1}_of${batches.length}.csv`,
     }));
-    byId("ioc-download").textContent = `Download ${batches.length === 1 ? "1 CSV" : `${batches.length} CSVs`}`;
+    const files = `${batches.length} CSV${batches.length === 1 ? "" : "s"}`;
+    byId("ioc-status").textContent = `${retained.length} indicators kept · ${removed.length} removed · ${files}`;
+    byId("ioc-download").textContent = `Download ${files}`;
     byId("ioc-download").hidden = !batches.length;
-    byId("ioc-shared").hidden = !sharedRemoved.length;
-    byId("ioc-shared-summary").textContent = `${sharedRemoved.length} shared indicator${sharedRemoved.length === 1 ? "" : "s"} removed for other tools`;
-    const list = document.createDocumentFragment();
-    for (const indicator of sharedRemoved) {
-      const item = document.createElement("li");
-      item.textContent = `${indicator.value}: ${indicator.owners.map(owner => owner.name).join("; ")}`;
-      list.append(item);
-    }
-    byId("ioc-shared-list").replaceChildren(list);
+    renderSharedIndicators(sharedRemoved);
     iocExportKey = key;
   } catch (error) {
     showIocError(error);
     byId("ioc-status").textContent = "";
     byId("ioc-status").hidden = true;
   }
+}
+
+function renderSharedIndicators(sharedRemoved) {
+  const count = sharedRemoved.length;
+  byId("ioc-shared").hidden = !count;
+  byId("ioc-shared-summary").textContent = `${count} shared indicator${count === 1 ? "" : "s"} removed for other tools`;
+  const list = document.createDocumentFragment();
+  for (const indicator of sharedRemoved) {
+    const item = document.createElement("li");
+    const owners = indicator.owners.map(owner => owner.name).join("; ");
+    item.textContent = `${indicator.value}: ${owners}`;
+    list.append(item);
+  }
+  byId("ioc-shared-list").replaceChildren(list);
 }
 
 async function enableIocs() {
@@ -368,50 +375,87 @@ function makeTool(tool, index) {
     info.prepend(note);
   }
   row.append(info, iocCount, macCount);
+  const searchablePaths = tool.rules.map(rule => `${rule.path} ${rule.path.replaceAll("*", "")}`);
   return {
     tool, row, checkbox, counts, ruleSummary: counts.textContent, warning, total, missing, info, disclosure,
-    platform, paths, iocGroup, macGroup, iocCount, iocs: [], iocSearchText: "",
-    macCount, macRules: [], macSearchText: "",
-    searchText: `${tool.name} ${tool.rules.map(rule => `${rule.path} ${rule.path.replaceAll("*", "")}`).join(" ")}`.toLowerCase(),
+    platform, paths, iocGroup, macGroup, iocCount, macCount,
+    coverage: {
+      name: tool.name,
+      windowsCount: tool.rules.length,
+      windowsText: `${tool.name} ${searchablePaths.join(" ")}`.toLowerCase(),
+      iocCount: 0, iocText: "",
+      macCount: 0, macText: "",
+    },
   };
 }
 
 function update() {
-  const ids = excludedRuleIds(policy, excluded);
-  const query = byId("search").value.trim().toLowerCase();
-  const filter = byId("filter").value;
-  const windows = windowsOn();
-  const mac = macOn();
+  const removedIds = excludedRuleIds(policy, excluded);
+  const view = {
+    query: byId("search").value.trim().toLowerCase(),
+    filter: byId("filter").value,
+    windows: windowsOn(),
+    mac: macOn(),
+  };
   let eligible = 0;
   for (const entry of tools) {
     const selected = excluded.has(entry.tool.name);
-    const sharedRemoved = entry.tool.rules.filter(rule => ids.has(rule.id) && rule.names.length > 1);
-    entry.checkbox.checked = selected;
-    entry.row.classList.toggle("excluded", selected);
-    entry.warning.hidden = !sharedRemoved.length;
-    entry.warning.textContent = selected
-      ? `Also unblocks ${sharedRemoved.map(rule => rule.path).join(", ")} for ${[...new Set(sharedRemoved.flatMap(rule => rule.names).filter(name => name !== entry.tool.name))].join(", ")}.`
-      : `${sharedRemoved.map(rule => rule.path).join(", ")} unblocked by another exclusion.`;
-    const searchText = `${windows ? entry.searchText : entry.tool.name.toLowerCase()} ${hasIocs ? entry.iocSearchText : ""} ${mac ? entry.macSearchText : ""}`;
-    // A row stays when a chosen platform covers it; with only macOS chosen, Windows-only tools drop out.
-    const onPlatform = windows || (mac && entry.macRules.length > 0);
-    if (onPlatform) eligible++;
-    entry.row.hidden = !onPlatform || !searchText.includes(query) ||
-      (filter === "excluded" && !selected) || (filter === "blocked" && selected);
-    entry.paths.group.hidden = !windows;
-    entry.counts.hidden = !windows;
-    entry.missing.hidden = !mac || !macData || !!entry.macRules.length || selected;
-    const count = (windows ? entry.tool.rules.length : 0) + (mac ? entry.macRules.length : 0) + entry.iocs.length;
-    entry.total.textContent = count;
-    entry.total.setAttribute("aria-label", `${count} ${count === 1 ? "rule" : "rules"} for ${entry.tool.name}`);
+    const visibility = toolVisibility(entry.coverage, view, selected);
+    const warning = sharedRuleWarning(entry.tool, removedIds, selected);
+    if (visibility.eligible) eligible++;
+    renderTool(entry, view, { ...visibility, selected, warning });
   }
-  byId("remaining-count").textContent = policy.rules.length - ids.size;
+
+  const waitingForMac = view.mac && !macData && !macError;
+  const waitingForIocs = hasIocs && !iocData && !iocError;
+  visibleRows = controls.display(eligible, waitingForMac || waitingForIocs);
+  renderSelection(removedIds.size);
+  updateInstance();
+  updateMacExports(view);
+  updateIocExports();
+}
+
+function renderTool(entry, { windows, mac }, { visible, count, selected, warning }) {
+  entry.row.hidden = !visible;
+  entry.checkbox.checked = selected;
+  entry.row.classList.toggle("excluded", selected);
+  entry.warning.hidden = !warning;
+  entry.warning.textContent = warning;
+  entry.paths.group.hidden = !windows;
+  entry.counts.hidden = !windows;
+  entry.total.textContent = count;
+  entry.total.setAttribute("aria-label", `${count} ${count === 1 ? "rule" : "rules"} for ${entry.tool.name}`);
+
+  const covered = entry.coverage.macCount > 0;
+  entry.missing.hidden = !mac || !macData || covered || selected;
+  if (hasMac) {
+    entry.macCount.hidden = !mac || !macData || covered || !selected;
+    entry.macGroup.group.hidden = !mac || !covered;
+    entry.platform.hidden = false;
+    entry.platform.textContent = covered ? "Win · Mac" : "Win";
+    entry.macCount.classList.toggle("unclassified-warning", !entry.macCount.hidden);
+    entry.macCount.textContent = "No macOS rules.";
+  }
+
+  const noLinkedIocs = hasIocs && selected && !entry.coverage.iocCount;
+  entry.iocCount.hidden = !iocData || !noLinkedIocs;
+  entry.iocGroup.group.hidden = !entry.coverage.iocCount;
+  entry.iocCount.classList.toggle("unclassified-warning", noLinkedIocs);
+  entry.iocCount.textContent = "No linked IOCs.";
+
+  // Only describe warnings that are still visible after both coverage checks.
+  const descriptions = [entry.total, entry.warning, entry.iocCount, entry.macCount]
+    .filter(element => !element.hidden)
+    .map(element => element.id);
+  entry.checkbox.setAttribute("aria-describedby", descriptions.join(" "));
+}
+
+function renderSelection(removedCount) {
+  byId("remaining-count").textContent = policy.rules.length - removedCount;
   byId("excluded-count").textContent = excluded.size;
-  byId("removed-count").textContent = ids.size;
+  byId("removed-count").textContent = removedCount;
   byId("reset").disabled = !excluded.size && !resetSelection;
   byId("reset").textContent = resetSelection ? "Undo reset" : excluded.size ? `Reset (${excluded.size})` : "Reset";
-  const pending = (mac && !macData && !macError) || (hasIocs && !iocData && !iocError);
-  visibleRows = controls.display(eligible, pending);
   byId("no-exclusions").hidden = !!excluded.size;
   byId("selection-details").hidden = !excluded.size;
   byId("selection-summary").textContent = `Excluded ${itemName} (${excluded.size})`;
@@ -420,10 +464,6 @@ function update() {
     item.textContent = name;
     return item;
   }));
-  updateInstance();
-  // macOS first: updateIocs builds each checkbox's aria-describedby from what is visible, including the macOS mark.
-  updateMacs();
-  updateIocs();
 }
 
 // ---- macOS app control (same selection, separate file) ----
@@ -431,10 +471,11 @@ function attachMacDetails() {
   const byName = new Map(macData.tools.map(tool => [tool.name, tool]));
   for (const entry of tools) {
     const macTool = byName.get(entry.tool.name);
-    entry.macRules = macTool ? macTool.rules : [];
-    entry.macSearchText = entry.macRules.map(rule => rule.label).join(" ").toLowerCase();
     if (!macTool) continue;
-    entry.macGroup.set(entry.macRules.map(rule => rule.label));
+    const labels = macTool.rules.map(rule => rule.label);
+    entry.coverage.macCount = labels.length;
+    entry.coverage.macText = labels.join(" ").toLowerCase();
+    entry.macGroup.set(labels);
     const source = document.createElement("p");
     source.className = "muted";
     const link = document.createElement("a");
@@ -454,36 +495,38 @@ function showMacError(error) {
   byId("mac-error").hidden = false;
 }
 
-// Only tools in this policy can be excluded, so a tool with macOS rules but no WDAC entry stays denied.
-const macRetained = () => filterMacRules(macData, new Set([...excluded].filter(name => macData.tools.some(tool => tool.name === name)))).retained;
+const macDownloads = {
+  "mac-download-intune": { build: buildIntunePolicy, extension: "json", type: "application/json;charset=utf-8" },
+  "mac-download-ps": { build: buildPowerShellScript, extension: "ps1", type: "text/plain;charset=utf-8" },
+};
 
-function updateMacs() {
-  if (byId("wdac-card")) byId("wdac-card").hidden = !windowsOn();
+function updateMacExports({ windows, mac }) {
+  if (byId("wdac-card")) byId("wdac-card").hidden = !windows;
   if (!hasMac) return;
-  const enabled = byId("link-macos").checked;
-  const ready = enabled && macData && !macError;
-  byId("mac-card").hidden = !enabled;
-  byId("mac-download-intune").classList.toggle("primary", !windowsOn());
-  byId("mac-status").hidden = !enabled || macError || !macData;
-  // Without data the buttons would only throw, so they stay disabled until the rules are in.
-  for (const id of ["mac-rules-open", "mac-download-intune", "mac-download-ps"]) byId(id).disabled = !ready;
-  for (const entry of tools) {
-    const covered = entry.macRules.length > 0;
-    entry.macCount.hidden = !enabled || !macData || covered || !excluded.has(entry.tool.name);
-    entry.macGroup.group.hidden = !enabled || !covered;
-    entry.platform.hidden = false;
-    entry.platform.textContent = covered ? "Win · Mac" : "Win";
-    entry.macCount.classList.toggle("unclassified-warning", !entry.macCount.hidden);
-    entry.macCount.textContent = "No macOS rules.";
+  byId("mac-card").hidden = !mac;
+  byId("mac-download-intune").classList.toggle("primary", !windows);
+
+  const ready = mac && macData && !macError;
+  const retained = ready ? macRulesForSelection(macData, excluded) : [];
+  for (const id of ["mac-rules-open", ...Object.keys(macDownloads)]) {
+    byId(id).disabled = !retained.length;
   }
-  if (!enabled) { byId("mac-status").textContent = ""; return; }
-  if (macLoading) { byId("mac-status").hidden = false; byId("mac-status").textContent = "Loading macOS rules..."; return; }
+  const status = byId("mac-status");
+  status.hidden = !mac || (!macLoading && !ready);
+  if (!mac) {
+    status.textContent = "";
+    return;
+  }
+  if (macLoading) {
+    status.textContent = "Loading macOS rules...";
+    return;
+  }
   if (!ready) return;
-  const retained = macRetained();
   const known = new Set(policy.tools.map(tool => tool.name));
   const macOnly = macData.tools.filter(tool => !known.has(tool.name)).map(tool => tool.name);
-  byId("mac-status").textContent = `${retained.length} rules kept · ${macData.rules.length - retained.length} removed · ${macData.tools.length} tools covered${macOnly.length ? ` · macOS-only: ${macOnly.join(", ")}` : ""}`;
-  for (const id of ["mac-rules-open", "mac-download-intune", "mac-download-ps"]) byId(id).disabled = !retained.length;
+  const removed = macData.rules.length - retained.length;
+  const extra = macOnly.length ? ` · macOS-only: ${macOnly.join(", ")}` : "";
+  status.textContent = `${retained.length} rules kept · ${removed} removed · ${macData.tools.length} tools covered${extra}`;
 }
 
 async function enableMacs() {
@@ -511,11 +554,13 @@ byId("link-macos")?.addEventListener("change", () => {
   enableMacs();
   controls.restart();
 });
-const macDownloads = { "mac-download-intune": [buildIntunePolicy, "json", "application/json;charset=utf-8"], "mac-download-ps": [buildPowerShellScript, "ps1", "text/plain;charset=utf-8"] };
-for (const [id, [build, extension, type]] of Object.entries(macDownloads)) {
+for (const [id, { build, extension, type }] of Object.entries(macDownloads)) {
   byId(id)?.addEventListener("click", () => {
     try {
-      saveFile(build(macRetained(), macData.version), `RMM_Denied_Binaries_Intune${excluded.size ? "_custom" : ""}.${extension}`, type);
+      const retained = macRulesForSelection(macData, excluded);
+      const contents = build(retained, macData.version);
+      const name = `RMM_Denied_Binaries_Intune${excluded.size ? "_custom" : ""}.${extension}`;
+      saveFile(contents, name, type);
       byId("mac-error").hidden = true;
     } catch (error) {
       showMacError(error);
@@ -526,12 +571,20 @@ for (const [id, [build, extension, type]] of Object.entries(macDownloads)) {
 // A copy button that shows what happened: Copied, or Copy failed when the clipboard is unavailable.
 async function copyWith(button, text, restore) {
   let state = "copied";
-  try { await navigator.clipboard.writeText(text); } catch (error) { console.error(error); state = "copy-failed"; }
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (error) {
+    console.error(error);
+    state = "copy-failed";
+  }
   button.classList.remove("copied", "copy-failed");
   button.classList.add(state);
   if (restore) button.textContent = state === "copied" ? "Copied" : "Copy failed";
   clearTimeout(button._copyTimer);
-  button._copyTimer = setTimeout(() => { button.classList.remove(state); if (restore) button.textContent = restore; }, 1500);
+  button._copyTimer = setTimeout(() => {
+    button.classList.remove(state);
+    if (restore) button.textContent = restore;
+  }, 1500);
 }
 
 // A value shown as a button that copies itself.
@@ -548,15 +601,26 @@ function chip(value) {
   return button;
 }
 
+// Backdrop clicks target the dialog itself. A click inside the content must leave it open.
+for (const name of ["links", "mac", "csv", "execution", "kql"]) {
+  const dialog = byId(`${name}-modal`);
+  if (!dialog) continue;
+  byId(`${name}-close`).addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 // One link per output to the Worker in worker/index.js, which filters the latest published files by these exclusions.
 byId("links-open")?.addEventListener("click", () => {
+  const allowedInstance = instanceId();
   const query = excluded.size ? `?${new URLSearchParams([...excluded].sort().map(name => ["exclude", name]))}` : "";
   byId("links-scope").textContent = excluded.size
     ? `minus your ${excluded.size} excluded tool${excluded.size === 1 ? "" : "s"}`
     : "in full, because no tools are excluded";
   byId("links-modal-list").replaceChildren(...[
     ["WDAC policy", "XML", "wdac.xml"],
-    ["Defender indicators", "one CSV with every row; split it for the portal's 500-row import limit", "iocs.csv"],
+    ["Defender indicators", `one CSV with every row; split it for the portal's ${defenderImportLimit}-row import limit`, "iocs.csv"],
     ["macOS app control", "Intune settings catalog JSON; excluded tools without Mac rules change nothing", "macos.json"],
   ].map(([name, note, file]) => {
     const item = document.createElement("li");
@@ -569,26 +633,22 @@ byId("links-open")?.addEventListener("click", () => {
     heading.append(document.createTextNode(name), detail);
     const row = document.createElement("div");
     row.className = "chip-row link-row";
-    const instance = file === "wdac.xml" && instanceId() ? `&screenconnect=${instanceId()}` : "";
+    const instance = file === "wdac.xml" && allowedInstance ? `&screenconnect=${allowedInstance}` : "";
     row.append(chip(`https://rmmguard.com/api/${file}${query}${instance}`));
     item.append(heading, row);
     return item;
   }));
-  byId("links-command").replaceChildren(chip(buildSyncCommand(excluded, instanceId())));
+  byId("links-command").replaceChildren(chip(buildSyncCommand(excluded, allowedInstance)));
   byId("links-modal").showModal();
-});
-byId("links-close")?.addEventListener("click", () => byId("links-modal").close());
-byId("links-modal")?.addEventListener("click", event => {
-  if (event.target === byId("links-modal")) byId("links-modal").close();
 });
 
 // The portal route: one block per tool with its Team ID and Signing IDs, each value a click-to-copy chip.
 let macListText = "";
 let macCopyLabel = "";
 byId("mac-rules-open")?.addEventListener("click", () => {
-  const retained = macRetained();
+  const retained = macRulesForSelection(macData, excluded);
   macListText = ["Team ID\tSigning ID\tTools", ...retained.map(rule => `${rule.teamId}\t${rule.signingId || ""}\t${rule.names.join("; ")}`)].join("\n");
-  const line =(label, values) => {
+  const line = (label, values) => {
     const name = document.createElement("span");
     name.className = "rule-label";
     name.textContent = label;
@@ -615,10 +675,6 @@ byId("mac-rules-open")?.addEventListener("click", () => {
   macCopyLabel = `Copy ${retained.length} rule${retained.length === 1 ? "" : "s"}`;
   byId("mac-copy").textContent = macCopyLabel;
   byId("mac-modal").showModal();
-});
-byId("mac-close")?.addEventListener("click", () => byId("mac-modal").close());
-byId("mac-modal")?.addEventListener("click", event => {
-  if (event.target === byId("mac-modal")) byId("mac-modal").close();
 });
 byId("mac-copy")?.addEventListener("click", () => copyWith(byId("mac-copy"), macListText, macCopyLabel));
 
@@ -665,27 +721,37 @@ byId("csv-download")?.addEventListener("click", () => {
   downloadCsvs(pendingCsv.skipped);
   byId("csv-modal").close();
 });
-byId("csv-close")?.addEventListener("click", () => byId("csv-modal").close());
-byId("csv-modal")?.addEventListener("click", event => {
-  if (event.target === byId("csv-modal")) byId("csv-modal").close();
-});
 
 // The full list is deliberate: discovery is a pre-deployment check, not an export.
+const discoveryMethods = {
+  kql: {
+    build: buildExecutionDiscoveryKql,
+    highlight: highlightKql,
+    label: "Copy query",
+    instructions: "Run in Microsoft Defender > Advanced hunting. Reports the last 30 days of process creation by device, executable and path. Requires Defender endpoint telemetry and access to Advanced hunting. No matches does not prove a tool never ran.",
+  },
+  powershell: {
+    build: buildExecutionPowerShell,
+    label: "Copy script",
+    instructions: "Run in Windows PowerShell as administrator or SYSTEM. Reports available Security and Sysmon process events from the last 30 days, plus currently running processes, with a one-line RMM summary followed by CSV details. Windows may not have retained execution history. No matches does not prove a tool never ran.",
+  },
+};
 let executionText = "";
+let executionCopyLabel;
+
 function renderExecutionDiscovery() {
-  const local = document.querySelector('input[name="execution-method"]:checked').value === "powershell";
-  executionText = local ? buildExecutionPowerShell(policy.rules) : buildExecutionDiscoveryKql(policy.rules);
-  const instructions = byId("execution-instructions");
-  instructions.textContent = local
-    ? "Run in Windows PowerShell as administrator or SYSTEM. Reports available Security and Sysmon process events from the last 30 days, plus currently running processes, with a one-line RMM summary followed by CSV details. Windows may not have retained execution history. No matches does not prove a tool never ran."
-    : "Run in Microsoft Defender > Advanced hunting. Reports the last 30 days of process creation by device, executable and path. Requires Defender endpoint telemetry and access to Advanced hunting. No matches does not prove a tool never ran.";
+  const selected = document.querySelector('input[name="execution-method"]:checked').value;
+  const method = Object.hasOwn(discoveryMethods, selected) ? discoveryMethods[selected] : discoveryMethods.kql;
+  executionText = method.build(policy.rules);
+  executionCopyLabel = method.label;
+  byId("execution-instructions").textContent = method.instructions;
   const code = byId("execution-code");
-  if (local) code.textContent = executionText;
-  else code.innerHTML = highlightKql(executionText);
+  if (method.highlight) code.innerHTML = method.highlight(executionText);
+  else code.textContent = executionText;
   const copy = byId("execution-copy");
   clearTimeout(copy._copyTimer);
   copy.classList.remove("copied", "copy-failed");
-  copy.textContent = local ? "Copy script" : "Copy query";
+  copy.textContent = executionCopyLabel;
   code.parentElement.scrollTop = 0;
 }
 byId("execution-open")?.addEventListener("click", () => {
@@ -695,13 +761,8 @@ byId("execution-open")?.addEventListener("click", () => {
 for (const input of document.querySelectorAll('input[name="execution-method"]')) {
   input.addEventListener("change", renderExecutionDiscovery);
 }
-byId("execution-close")?.addEventListener("click", () => byId("execution-modal").close());
-byId("execution-modal")?.addEventListener("click", event => {
-  if (event.target === byId("execution-modal")) byId("execution-modal").close();
-});
 byId("execution-copy")?.addEventListener("click", () => {
-  const label = document.querySelector('input[name="execution-method"]:checked').value === "powershell" ? "Copy script" : "Copy query";
-  copyWith(byId("execution-copy"), executionText, label);
+  copyWith(byId("execution-copy"), executionText, executionCopyLabel);
 });
 
 byId("kql-open")?.addEventListener("click", async () => {
@@ -710,7 +771,8 @@ byId("kql-open")?.addEventListener("click", async () => {
   byId("kql-code").textContent = "";
   byId("kql-copy").disabled = true;
   try {
-    kqlText = buildNetworkDiscoveryKql((await loadIocsOnce()).indicators);
+    const { indicators } = await loadIocsOnce();
+    kqlText = buildNetworkDiscoveryKql(indicators);
     byId("kql-code").innerHTML = highlightKql(kqlText);
     byId("kql-copy").disabled = false;
   } catch (error) {
@@ -720,13 +782,6 @@ byId("kql-open")?.addEventListener("click", async () => {
   }
   byId("kql-modal").showModal();
 });
-
-byId("kql-close")?.addEventListener("click", () => byId("kql-modal").close());
-// A click on the dialog element itself lands on the backdrop, outside the content box.
-byId("kql-modal")?.addEventListener("click", event => {
-  if (event.target === byId("kql-modal")) byId("kql-modal").close();
-});
-
 byId("kql-copy")?.addEventListener("click", () => copyWith(byId("kql-copy"), kqlText, "Copy query"));
 
 function restoreBuilder() {
