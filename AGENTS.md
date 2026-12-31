@@ -10,3 +10,9 @@
 - `automation/Sync-RMMGuard.ps1` syncs the retrieval links into a tenant. Its guards mirror the site: `$script:BroadTeamIds` must equal `broadTeamIds` in `macos.js`, `$script:PolicyId` and `$script:RuleOptions` must match `Blocking_RMMsv5.xml`, and `$script:IocHeader` must match `iocHeaders` in `ioc.js`. Run `pwsh -c "Invoke-Pester ./automation"` after changing any of those or the script; the tests use the repo's own policy, CSVs and products.json as positive controls. Keep `Invoke-Sync` as the script's last line; the tests load everything above it.
 - A new rule that a canary in `Sync-RMMGuard.ps1` rejects (for example a deny path matching `explorer.exe`) will stop every customer's sync. Fix the rule, not the canary.
 - The same goes for a deny rule in a protected folder (anything `Microsoft*`, `System32`, `WindowsApps`, …), a new `.dll` rule, and an indicator under a Microsoft or Apple domain. The few published exceptions are pinned in `$script:WdacFolderAllowed`, `$script:WdacDllAllowed` and `$script:IocFirstPartyAllowed`; add to them only after checking the rule cannot hit Windows, Intune, Defender or sign-in.
+
+## App map
+
+- Before editing a feature, search [APP_MAP.md](APP_MAP.md) for its name, route or symbol. Read the relevant rows and verify them against source.
+- Before finishing, update affected rows in the same change for added, renamed, moved or removed entry points, components, data sources, state owners, behaviour branches and conventions.
+- Check callers of shared dependencies and keep their Used By lists in sync. Remove obsolete references and verify links and symbols. Skip edits for line shifts alone or when the map remains accurate.
