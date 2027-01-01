@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -20,6 +20,15 @@ test("macOS does not run after a failed sync", () => {
   assert.match(workflow, /  macos:\n    needs: sync\n    runs-on:/);
 });
 
+test("only the two sync steps receive the DeepSeek secret", () => {
+  const steps = workflow.split("      - ").filter(step => step.includes("secrets.DEEPSEEK_API_KEY"));
+  assert.equal(steps.length, 2);
+  for (const [index, script] of ["sync-lolrmm", "sync-macos"].entries()) {
+    assert.ok(steps[index].includes("DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}"));
+    assert.ok(steps[index].includes(`node scripts/${script}.mjs`));
+  }
+});
+
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(), "rmm-sync-workflow-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -35,7 +44,7 @@ function fixture(t) {
   };
   const run = (openPr = "123", fail = false) => spawnSync("bash", ["-eo", "pipefail", "-c",
     `gh() { if [ "$GH_FAIL" = 1 ]; then return 1; fi; printf '%s\\n' "$OPEN_PR"; }\n${setup}`],
-  { cwd: dir, encoding: "utf8", env: { ...process.env, OPEN_PR: openPr, GH_FAIL: fail ? "1" : "0" } });
+  { cwd: dir, encoding: "utf8", env: { ...process.env, GITHUB_ENV: join(dir, "env"), OPEN_PR: openPr, GH_FAIL: fail ? "1" : "0" } });
   return { dir, git, commit, run };
 }
 
@@ -47,6 +56,20 @@ test("macOS starts a new sync branch from the triggering revision", t => {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(git("branch", "--show-current"), "lolrmm-sync");
   assert.equal(git("rev-parse", "HEAD"), base);
+});
+
+test("macOS cannot extend an open proposal from before candidate review", t => {
+  const { dir, git, commit, run } = fixture(t);
+  const common = commit("common", "common");
+  git("update-ref", "refs/remotes/origin/lolrmm-sync", commit("products.json", "unreviewed rules"));
+  git("checkout", "--detach", common);
+  mkdirSync(join(dir, "scripts"));
+  const base = commit("scripts/review-candidate.mjs", "review");
+  const result = run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(git("rev-parse", "HEAD"), base);
+  assert.equal(readFileSync(join(dir, "env"), "utf8").trim(), "MACOS_SYNC_MODE=--dry-run");
+  assert.ok(workflow.includes('node scripts/sync-macos.mjs "$MACOS_SYNC_MODE"'));
 });
 
 test("macOS incorporates the triggering revision without losing sync branch work", t => {

@@ -8,6 +8,7 @@ import { reject } from "./lolrmm-reject.mjs";
 import { bump, changelogEntry } from "./bump-version.mjs";
 
 const none = new Set();
+const approve = () => true;
 const tool = (Name, Disk = [], Domains = []) => ({ Name, Artifacts: { Disk, Network: [{ Domains }] } });
 const exe = File => ({ File, OS: "Windows" });
 
@@ -34,29 +35,46 @@ test("candidates honour the ignore list by tool name and indicator", () => {
   assert.deepEqual([...found.domains], ["other.com"]);
 });
 
-test("sync adds only what no product covers and bumps nothing when nothing is new", () => {
+test("sync adds only what no product covers and bumps nothing when nothing is new", async () => {
   const data = { version: "1.0.0.9", products: { Acme: { paths: ["*\\acmeagent*.exe"], vendorDomains: ["acme.com"] } } };
-  const { products, changes } = sync(data, [tool("Acme RMM", [exe("C:\\x\\AcmeAgent.exe")], ["portal.acme.com"])], none);
+  const { products, changes } = await sync(data, [tool("Acme RMM", [exe("C:\\x\\AcmeAgent.exe")], ["portal.acme.com"])], none, assert.fail);
   assert.deepEqual(changes, []);
   assert.deepEqual(products, data.products);
 });
 
-test("sync adds to a matching product, creates new products and lists shared indicators once", () => {
+test("review covers existing and new tools before they can claim shared indicators", async () => {
+  const data = { products: { Duplicati: { paths: ["*\\Duplicati.Server.exe"] } } };
+  const tools = [
+    tool("Duplicati", [exe("Shared.exe")], ["backup.example"]),
+    tool("Unknown", [], ["unknown.example"]),
+    tool("Remote", [exe("Shared.exe")]),
+  ];
+  const reviewed = [];
+  const { products, changes } = await sync(data, tools, none, async candidate => {
+    reviewed.push(candidate.product);
+    return candidate.product === "Remote";
+  });
+  assert.deepEqual(reviewed, ["Duplicati", "Unknown", "Remote"]);
+  assert.deepEqual(changes.map(change => change.name), ["Remote"]);
+  assert.deepEqual(products, { ...data.products, Remote: { paths: ["*\\Shared.exe"] } });
+});
+
+test("sync adds to a matching product, creates new products and lists shared indicators once", async () => {
   const data = { version: "1.0.0.9", products: { "Acme RMM": { paths: ["*\\acme.exe"] } } };
   const tools = [
     tool("ACME-RMM", [exe("C:\\x\\AcmeRemote.exe")], ["remote.acme.com"]),
     tool("Beta", [exe("C:\\x\\AcmeRemote.exe"), exe("C:\\y\\BetaRemote.exe")], ["beta.example.com"]),
   ];
-  const { products, changes } = sync(data, tools, none);
+  const { products, changes } = await sync(data, tools, none, approve);
   assert.deepEqual(changes.map(({ name, isNew }) => [name, isNew]), [["Acme RMM", false], ["Beta", true]]);
   assert.deepEqual(products["Acme RMM"], { paths: ["*\\acme.exe", "*\\AcmeRemote.exe"], domains: ["remote.acme.com"] });
   assert.deepEqual(products.Beta, { paths: ["*\\BetaRemote.exe"], domains: ["beta.example.com"] });
 });
 
-test("the current products.json re-serialises unchanged, so a sync diff only shows real additions", () => {
+test("the current products.json re-serialises unchanged, so a sync diff only shows real additions", async () => {
   const source = readFileSync(join(import.meta.dirname, "..", "products.json"), "utf8");
   const data = JSON.parse(source);
-  const { products, changes } = sync(data, [], none);
+  const { products, changes } = await sync(data, [], none, approve);
   assert.deepEqual(changes, []);
   assert.equal(`${JSON.stringify({ ...data, products }, null, 2)}\n`, source);
 });
@@ -84,12 +102,12 @@ test("reject removes a product's additions from the latest release and drops a r
   assert.equal(reject(data, log, "Unknown", "1.0.0.9").removed, 0);
 });
 
-test("reject reports the lolRMM tool names behind a product, so the ignore list matches what the sync reads", () => {
+test("reject reports the lolRMM tool names behind a product, so the ignore list matches what the sync reads", async () => {
   const data = { version: "1.0.0.10", products: { "NinjaOne / NinjaRMM": { paths: ["*\\ninjaone\\*"], domains: ["ninja-backup.com"] } } };
   const log = [{ version: "1.0.0.10", products: [{ name: "NinjaOne / NinjaRMM", tool: "NinjaRMM", new: false, paths: [], domains: ["ninja-backup.com"] }] }, { version: "1.0.0.9", products: [] }];
   const result = reject(data, log, "NinjaOne / NinjaRMM", "1.0.0.9");
   assert.deepEqual(result.tools, ["NinjaRMM"]);
-  const again = sync(result.data, [tool("NinjaRMM", [], ["ninja-backup.com"])], new Set(result.tools.map(name => name.toLowerCase())));
+  const again = await sync(result.data, [tool("NinjaRMM", [], ["ninja-backup.com"])], new Set(result.tools.map(name => name.toLowerCase())), approve);
   assert.deepEqual(again.changes, []);
 });
 
@@ -122,23 +140,23 @@ test("changelogEntry lists an indicator once, whatever its case or field", () =>
   assert.deepEqual(changelogEntry(before, after, "1.0.0.10", "2026-01-01").products[0].domains, ["New.com"]);
 });
 
-test("a tool named after one part of a combined product joins that product", () => {
+test("a tool named after one part of a combined product joins that product", async () => {
   const data = { version: "1.0.0.9", products: { "NinjaOne / NinjaRMM": { paths: ["*\\ninjaone\\*"] } } };
-  const { products, changes } = sync(data, [tool("NinjaRMM", [], ["ninja-backup.com"])], none);
+  const { products, changes } = await sync(data, [tool("NinjaRMM", [], ["ninja-backup.com"])], none, approve);
   assert.deepEqual(changes.map(({ name, isNew }) => [name, isNew]), [["NinjaOne / NinjaRMM", false]]);
   assert.deepEqual(products, { "NinjaOne / NinjaRMM": { paths: ["*\\ninjaone\\*"], domains: ["ninja-backup.com"] } });
 });
 
-test("a tool joins an existing product on name and domain, and only suggests one on name alone", () => {
+test("a tool joins an existing product on name and domain, and only suggests one on name alone", async () => {
   const data = { version: "1.0.0.9", products: {
     Level: { paths: ["*\\levelagent*.exe"], domains: ["level.io"] },
     "Faronics Insight": { paths: ["*\\FIStudentSvc*.exe"], domains: ["faronics.com"] },
   } };
-  const placed = sync(data, [tool("Level.io", [], ["app.level.io"])], none).changes[0];
+  const placed = (await sync(data, [tool("Level.io", [], ["app.level.io"])], none, approve)).changes[0];
   assert.equal(placed.name, "Level");
   assert.equal(placed.placement, "high");
 
-  const suggested = sync(data, [tool("Faronics Core", [exe("C:\\x\\FaronicsCore.exe")], ["faronics.com"])], none).changes[0];
+  const suggested = (await sync(data, [tool("Faronics Core", [exe("C:\\x\\FaronicsCore.exe")], ["faronics.com"])], none, approve)).changes[0];
   assert.equal(suggested.name, "Faronics Core");
   assert.equal(suggested.isNew, true);
   assert.equal(suggested.placement, undefined);
@@ -180,9 +198,9 @@ test("no product path blocks Aruba ClearPass OnGuard, with * matching across fol
   assert.deepEqual(hits, []);
 });
 
-test("a tool decided as a separate product gets no suggestions", () => {
+test("a tool decided as a separate product gets no suggestions", async () => {
   const data = { version: "1.0.0.9", products: { "Faronics Insight": { paths: ["*\\FIStudentSvc*.exe"], domains: ["faronics.com"] } } };
-  const suggested = sync(data, [tool("Faronics Core", [exe("C:\\x\\FaronicsCore.exe")], ["faronics.com"])], none, new Set(["faronics core"])).changes[0];
+  const suggested = (await sync(data, [tool("Faronics Core", [exe("C:\\x\\FaronicsCore.exe")], ["faronics.com"])], none, approve, new Set(["faronics core"]))).changes[0];
   assert.deepEqual(suggested.suggested, []);
   assert.equal(suggested.name, "Faronics Core");
 });

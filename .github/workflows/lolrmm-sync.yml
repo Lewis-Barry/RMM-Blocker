@@ -29,6 +29,8 @@ jobs:
           ' "$RUNNER_TEMP/branch-ignore.json"
       - name: Pull new tools from lolRMM
         id: sync
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           node scripts/sync-lolrmm.mjs > "$RUNNER_TEMP/summary.md"
           if git diff --quiet -- products.json changelog.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
@@ -82,8 +84,16 @@ jobs:
           if git show-ref --verify --quiet refs/remotes/origin/lolrmm-sync; then
             OPEN_PR=$(gh pr list --head lolrmm-sync --state open --json number --jq '.[].number')
             if [ -n "$OPEN_PR" ]; then
+              # An older PR can already contain rules that bypassed this review.
+              if ! git diff --quiet "$BASE" origin/lolrmm-sync -- scripts/review-candidate.mjs; then
+                echo "::warning::The open sync PR uses a different review policy. Previewing macOS changes from the triggering revision."
+                echo "MACOS_SYNC_MODE=--dry-run" >> "$GITHUB_ENV"
+                exit 0
+              fi
               git checkout -b lolrmm-sync origin/lolrmm-sync
               git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit "$BASE"
+              # Only run the triggering revision's code with the review secret.
+              git diff --exit-code "$BASE" -- scripts/sync-macos.mjs scripts/sync-lolrmm.mjs macos.js
             else
               # Keep the old branch in history while starting a new proposal from the current revision.
               git checkout -b lolrmm-sync
@@ -94,8 +104,10 @@ jobs:
           fi
       - name: Re-verify existing Team IDs and add rules for products without one
         id: macos
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          node scripts/sync-macos.mjs > "$RUNNER_TEMP/macos.md"
+          node scripts/sync-macos.mjs "$MACOS_SYNC_MODE" > "$RUNNER_TEMP/macos.md"
           cat "$RUNNER_TEMP/macos.md"
           if git diff --quiet -- products.json changelog.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Regenerate and verify

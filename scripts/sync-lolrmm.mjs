@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { reviewCandidate } from "./review-candidate.mjs";
 
 const root = join(import.meta.dirname, "..");
 const API = "https://lolrmm.io/api/rmm_tools.json";
@@ -81,7 +82,7 @@ export function candidates(tool, ignore) {
 }
 
 // Adds what no product covers yet. Returns the updated products (sorted like products.json) and the changes made.
-export function sync(data, tools, ignore, separate = new Set()) {
+export async function sync(data, tools, ignore, review, separate = new Set()) {
   const products = { ...data.products };
   const stored = Object.values(products);
   const patterns = stored.flatMap(product => product.paths || []).map(globToRegExp);
@@ -127,8 +128,14 @@ export function sync(data, tools, ignore, separate = new Set()) {
       }
     }
     name ||= tool.Name.replace(/;/g, ",").trim();
+    const approved = await review({
+      product: name, tool: tool.Name, description: tool.Description, website: tool.Details?.Website,
+      capabilities: tool.Details?.Capabilities, paths: newPaths, domains: newDomains,
+    });
+    if (!approved) continue;
     const isNew = !products[name];
-    const product = products[name] ||= {};
+    const product = { ...products[name] };
+    products[name] = product;
     if (newPaths.length) product.paths = [...(product.paths || []), ...newPaths];
     if (newDomains.length) product.domains = [...(product.domains || []), ...newDomains];
     // Later tools skip anything already added, so a shared indicator is listed once.
@@ -169,7 +176,7 @@ async function main() {
   const productsPath = join(root, "products.json");
   const data = JSON.parse(readFileSync(productsPath, "utf8"));
   const separate = new Set(JSON.parse(readFileSync(join(import.meta.dirname, "lolrmm-separate.json"), "utf8")).map(entry => lower(entry.tool)));
-  const { products, changes } = sync(data, tools, ignore, separate);
+  const { products, changes } = await sync(data, tools, ignore, reviewCandidate, separate);
   const date = new Date().toISOString().slice(0, 10);
   if (!changes.length) {
     console.log("No new lolRMM indicators.");

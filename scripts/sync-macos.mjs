@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { bumpVersion } from "./sync-lolrmm.mjs";
+import { reviewCandidate } from "./review-candidate.mjs";
 import { validateMacos, broadTeamIds } from "../macos.js";
 
 const root = join(import.meta.dirname, "..");
@@ -55,7 +56,7 @@ export function matchCasks(products, tools, casks, ignore = new Set()) {
     const unrelated = sameDomain.filter(cask => !named.includes(cask)).map(cask => cask.token);
     if (!named.length) continue;
     results.push({
-      name, cask: chosen && { token: chosen.token, url: chosen.url, sha256: chosen.sha256, version: chosen.version },
+      name, cask: chosen,
       candidates: named.map(cask => cask.token), unrelated,
       skip: !chosen ? `several casks match: ${named.map(cask => cask.token).join(", ")}` : unrelated.length ? `vendor also ships ${unrelated.join(", ")}` : null,
     });
@@ -104,7 +105,9 @@ export function summary(accepted, skipped, verified) {
 }
 
 // --- macOS side effects: brew download (sha256 checked by brew) and codesign ---
-const run = (command, args, options = {}) => execFileSync(command, args, { encoding: "utf8", maxBuffer: 64 << 20, ...options });
+const installerEnv = { ...process.env };
+delete installerEnv.DEEPSEEK_API_KEY;
+const run = (command, args, options = {}) => execFileSync(command, args, { encoding: "utf8", maxBuffer: 64 << 20, env: installerEnv, ...options });
 
 function readSignatures(token) {
   if (!/^[a-z0-9@.+-]+$/.test(token)) throw new Error(`invalid cask token: ${token}`);
@@ -147,6 +150,21 @@ function readSignatures(token) {
   }
 }
 
+export async function inspectCasks(matches, products, review, read = readSignatures) {
+  const accepted = [];
+  const skipped = [];
+  for (const match of matches) {
+    if (match.skip) { skipped.push(match); continue; }
+    const { token, name, homepage, desc } = match.cask;
+    if (!await review({ product: match.name, cask: { token, name, homepage, desc } })) continue;
+    let decision;
+    try { decision = decide(match.name, read(token), products, accepted); } catch (error) { decision = { skip: `download or extraction failed: ${error.message.split("\n")[0]}` }; }
+    if (decision.skip) skipped.push({ name: match.name, skip: decision.skip });
+    else accepted.push({ name: match.name, cask: match.cask, ...decision });
+  }
+  return { accepted, skipped };
+}
+
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const productsPath = join(root, "products.json");
@@ -169,15 +187,8 @@ async function main() {
     verified++;
   }
 
-  const accepted = [];
-  const skipped = [];
-  for (const match of matchCasks(data.products, tools, casks, ignore)) {
-    if (match.skip) { skipped.push(match); continue; }
-    let decision;
-    try { decision = decide(match.name, readSignatures(match.cask.token), data.products, accepted); } catch (error) { decision = { skip: `download or extraction failed: ${error.message.split("\n")[0]}` }; }
-    if (decision.skip) skipped.push({ name: match.name, skip: decision.skip });
-    else accepted.push({ name: match.name, cask: match.cask, ...decision });
-  }
+  const matches = matchCasks(data.products, tools, casks, ignore);
+  const { accepted, skipped } = await inspectCasks(matches, data.products, reviewCandidate);
   const date = new Date().toISOString().slice(0, 10);
   const next = apply(data, accepted, date);
   for (const entry of accepted) validateMacos(entry.name, next.products[entry.name].macos);

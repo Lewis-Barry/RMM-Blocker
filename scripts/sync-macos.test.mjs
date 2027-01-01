@@ -1,7 +1,7 @@
 // Run with: node --test scripts/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { registrable, matchCasks, decide, apply, summary } from "./sync-macos.mjs";
+import { registrable, matchCasks, inspectCasks, decide, apply, summary } from "./sync-macos.mjs";
 import { toolPages } from "../tool-pages.mjs";
 
 const cask = (token, homepage, name = token) => ({ token, name: [name], homepage, url: `https://dl.example/${token}.pkg`, sha256: "x", version: "1.0" });
@@ -43,6 +43,26 @@ test("matchCasks never joins through a shared hosting domain and reports unrelat
   const results = matchCasks(products, [], casks);
   assert.equal(results.find(r => r.name === "Tool"), undefined);
   assert.match(results.find(r => r.name === "Tele").skip, /vendor also ships tsh/);
+});
+
+test("existing Windows rules cannot bypass review of the specific macOS app", async () => {
+  const products = { Duplicati: { domains: ["duplicati.com"] }, Syncthing: { domains: ["syncthing.net"] }, RemoteX: { domains: ["remotex.com"] } };
+  const matches = matchCasks(products, [], [
+    cask("duplicati", "https://duplicati.com"), cask("syncthing-app", "https://syncthing.net"), cask("remotex", "https://remotex.com"),
+  ]);
+  const reviewed = [], downloaded = [];
+  const { accepted, skipped } = await inspectCasks(matches, products, async candidate => {
+    reviewed.push(candidate.cask.token);
+    return candidate.product === "RemoteX";
+  }, token => {
+    downloaded.push(token);
+    return [sig("ABCDEFGHIJ", "com.remotex.app")];
+  });
+  assert.deepEqual(reviewed, ["duplicati", "syncthing-app", "remotex"]);
+  assert.deepEqual(downloaded, ["remotex"]);
+  assert.deepEqual(accepted.map(entry => entry.name), ["RemoteX"]);
+  assert.deepEqual(skipped, []);
+  await assert.rejects(inspectCasks(matches, products, async () => { throw new Error("review failed"); }, assert.fail), /review failed/);
 });
 
 test("decide accepts one Team ID across all binaries and lists the app and helper identifiers", () => {

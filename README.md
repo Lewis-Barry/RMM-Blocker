@@ -199,12 +199,20 @@ Its exclusions are:
 
 `scripts/lolrmm-ignore.json` lists tools that the sync must never add.
 
-Review new tools with these rules:
+### DeepSeek review before a sync pull request
 
-- R1: block remote sessions, remote commands, file transfer, or tunnelling.
-- R2: do not block monitoring, ITSM, ITAM, patching, backup or protection unless R1 also applies.
-- R3: never block accessibility software.
-- R4: do not add evidence-free entries until remote access is confirmed.
+Set `DEEPSEEK_API_KEY` in [GitHub Actions secrets](https://github.com/Lewis-Barry/RMM-Blocker/settings/secrets/actions) and in your environment for local runs. Dry runs also call DeepSeek and can incur API charges.
+
+After local filtering, both sync scripts use [the same prompt](scripts/review-candidate.mjs) to review each proposed tool, including additions to existing products. The Windows sync sends product and tool names, description, website, capabilities and proposed filenames and domains. The macOS sync sends the product name and the matched Homebrew cask's token, names, homepage and description.
+
+Only an explicit remote control or RMM verdict can proceed. Rejected and uncertain tools are dropped for this run. Decisions and reasons appear in the job log. A missing key, API error or invalid response stops the affected job before it writes changes. If no additions qualify, the job leaves the version and PR untouched. If the open PR uses a different review policy, the macOS job previews changes from the triggering revision and leaves that PR untouched.
+
+Check every proposed addition before merging, using the same rules as the automated review.
+
+- **R1** Allow remote control through an interactive desktop or shell, or RMM with active endpoint administration such as remote command execution.
+- **R2** Exclude backup, file sync, file transfer, tunnelling, VPN, monitoring, ITSM, ITAM, patching and protection unless the exact product also meets R1.
+- **R3** Always exclude accessibility software.
+- **R4** Require a concrete capability. A generic RMM label or existing Windows rule is insufficient.
 - Separate products with unclear or shared branding.
 
 Record an exclusion in `scripts/lolrmm-ignore.json` to prevent the next sync from restoring it.
@@ -243,7 +251,7 @@ Preview the macOS sync on a Mac with Homebrew:
 node scripts/sync-macos.mjs --dry-run
 ```
 
-The Windows rules decide which tools count as RMM or remote access. The macOS sync only determines whether each tool can be identified by its signing identity.
+Each new macOS app must pass DeepSeek review before its installer is fetched. Existing Team IDs still undergo signature verification on every run. Neither sync removes previously published rules.
 
 ## Local preview
 
