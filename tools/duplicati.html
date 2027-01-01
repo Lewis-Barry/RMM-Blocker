@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review 1 Windows rule for Duplicati. Download the files for free with RMM Guard.">
+  <meta name="description" content="Review 1 Windows rule and 1 macOS rule for Duplicati. Download the files for free with RMM Guard.">
   <meta name="theme-color" content="#1b1b1f">
   <title>How to Block Duplicati with Intune and Defender | RMM Guard</title>
   <meta name="author" content="Lewis Barry, Microsoft MVP for Intune">
   <link rel="canonical" href="https://rmmguard.com/tools/duplicati.html">
   <meta property="og:title" content="How to Block Duplicati with Intune and Defender | RMM Guard">
-  <meta property="og:description" content="Review 1 Windows rule for Duplicati. Download the files for free with RMM Guard.">
+  <meta property="og:description" content="Review 1 Windows rule and 1 macOS rule for Duplicati. Download the files for free with RMM Guard.">
   <meta property="og:url" content="https://rmmguard.com/tools/duplicati.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://rmmguard.com/social-card.png">
   <meta property="og:site_name" content="RMM Guard">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Block Duplicati with Intune and Defender | RMM Guard">
-  <meta name="twitter:description" content="Review 1 Windows rule for Duplicati. Download the files for free with RMM Guard.">
+  <meta name="twitter:description" content="Review 1 Windows rule and 1 macOS rule for Duplicati. Download the files for free with RMM Guard.">
   <meta name="twitter:image" content="https://rmmguard.com/social-card.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://conditionalaccess.uk/#author","name":"Lewis Barry","url":"https://conditionalaccess.uk/about/","jobTitle":"Principal Security Architect, Microsoft MVP for Intune","description":"Microsoft MVP for Intune. Principal Security Architect at inforcer. Specialist in Microsoft 365, Intune, Entra ID, and Conditional Access security.","image":{"@type":"ImageObject","url":"https://conditionalaccess.uk/site/assets/files/1/memvp-v1.520x0.png"},"sameAs":["https://www.linkedin.com/in/lewis-barry/","https://inforcer.com/"]},{"@type":"WebSite","@id":"https://rmmguard.com/#website","name":"RMM Guard","url":"https://rmmguard.com/","author":{"@id":"https://conditionalaccess.uk/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RMM Guard","item":"https://rmmguard.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://rmmguard.com/tools/"},{"@type":"ListItem","position":3,"name":"Duplicati","item":"https://rmmguard.com/tools/duplicati.html"}]}]}</script>
   <link rel="icon" type="image/png" href="./RMMBlocker.png">
@@ -60,12 +60,18 @@
   <main id="main" class="container tool-main" tabindex="-1">
     <p class="crumbs"><a href="./index.html">RMM Guard</a> / <a href="./tools/index.html">Tool directory</a> / Duplicati</p>
     <h1>How to block Duplicati with Intune and Defender</h1>
-    <p class="lead">Policy 1.0.0.26 includes 1 Windows rule by default. RMM Guard has no Defender indicators for this tool.</p>
+    <p class="lead">Policy 1.0.0.27 includes 1 Windows rule and 1 macOS rule by default. RMM Guard has no Defender indicators for this tool.</p>
     <div class="cta-row"><a class="button primary" href="./index.html">Open policy builder</a></div>
     <section class="help-step">
       <h2>Windows file rules</h2>
       <p>In Intune, open <strong>Endpoint security → App Control for Business</strong>. Create a policy and upload the WDAC XML file from the builder. <a href="./help.html">Windows deployment guide</a></p>
       <ul class="mono-list"><li>*\Duplicati.Server.exe</li></ul>
+    </section>
+    <section class="help-step">
+      <h2>macOS app control</h2>
+      <p>On supervised Macs running macOS 27 or later, use <strong>App Settings → Denied Binaries</strong> in the Intune settings catalog. <a href="./help-macos.html">macOS deployment guide</a></p>
+      <p>A Team ID on its own blocks every app signed with that ID.</p>
+      <table class="facts"><tr><th>Apple Team ID</th><td><code>K5M7VR369R</code></td></tr><tr><th>Read from</th><td>https://updates.duplicati.com/stable/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg</td></tr><tr><th>Last verified</th><td>2027-01-01</td></tr></table>
     </section>
     <section class="help-step">
       <h2>Exclusions</h2>

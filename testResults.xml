@@ -1,0 +1,603 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-results xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="nunit_schema_2.5.xsd" name="Pester" total="310" errors="0" failures="0" not-run="0" inconclusive="0" ignored="0" skipped="0" invalid="0" date="2027-01-01" time="06:17:24">
+  <environment user-domain="" platform="Darwin" clr-version="10.0.16" cwd="/Users/runner/work/RMM-Blocker/RMM-Blocker" machine-name="sjc22-bt149-4d5a761c-08d0-44fc-8ff7-793efa44faac-9A91BF949C64.local" user="runner" nunit-version="2.5.8.0" os-version="25.6.0" />
+  <culture-info current-culture="en-US" current-uiculture="en-US" />
+  <test-suite type="TestFixture" name="Pester" executed="True" result="Success" success="True" time="37.0131" asserts="0" description="Pester">
+    <results>
+      <test-suite type="TestFixture" name="/Users/runner/work/RMM-Blocker/RMM-Blocker/automation/Setup-RMMGuardApp.Tests.ps1" executed="True" result="Success" success="True" time="3.2607" asserts="0" description="/Users/runner/work/RMM-Blocker/RMM-Blocker/automation/Setup-RMMGuardApp.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="Setup-RMMGuardApp" executed="True" result="Success" success="True" time="2.8872" asserts="0" description="Setup-RMMGuardApp">
+            <results>
+              <test-case description="-Remove without a matching app keeps the .pfx" name="Setup-RMMGuardApp.-Remove without a matching app keeps the .pfx" time="0.7199" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="-Remove deletes and purges the tagged app, then its .pfx" name="Setup-RMMGuardApp.-Remove deletes and purges the tagged app, then its .pfx" time="0.2039" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="-Remove never deletes an app without the RMMGuardSync tag" name="Setup-RMMGuardApp.-Remove never deletes an app without the RMMGuardSync tag" time="0.1662" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="deletes the app again when a later step fails" name="Setup-RMMGuardApp.deletes the app again when a later step fails" time="0.2028" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="creates nothing when the app itself cannot be created" name="Setup-RMMGuardApp.creates nothing when the app itself cannot be created" time="0.2457" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="prints a removal command that targets this app and its .pfx, quoted for PowerShell" name="Setup-RMMGuardApp.prints a removal command that targets this app and its .pfx, quoted for PowerShell" time="0.1955" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="gives two names that only differ in punctuation their own default .pfx" name="Setup-RMMGuardApp.gives two names that only differ in punctuation their own default .pfx" time="0.2035" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="gives names that only differ in case their own default .pfx and removal command" name="Setup-RMMGuardApp.gives names that only differ in case their own default .pfx and removal command" time="0.1932" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="URL-encodes the display-name filter" name="Setup-RMMGuardApp.URL-encodes the display-name filter" time="0.0781" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="writes a relative -CertificatePath where PowerShell resolves it" name="Setup-RMMGuardApp.writes a relative -CertificatePath where PowerShell resolves it" time="0.5628" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="gives an app with another display name its own default .pfx" name="Setup-RMMGuardApp.gives an app with another display name its own default .pfx" time="0.081" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+      <test-suite type="TestFixture" name="/Users/runner/work/RMM-Blocker/RMM-Blocker/automation/Sync-RMMGuard.Tests.ps1" executed="True" result="Success" success="True" time="33.7524" asserts="0" description="/Users/runner/work/RMM-Blocker/RMM-Blocker/automation/Sync-RMMGuard.Tests.ps1">
+        <results>
+          <test-suite type="TestFixture" name="WDAC" executed="True" result="Success" success="True" time="13.9205" asserts="0" description="WDAC">
+            <results>
+              <test-suite type="TestFixture" name="WDAC.hardening" executed="True" result="Success" success="True" time="13.9031" asserts="0" description="WDAC.hardening">
+                <results>
+                  <test-case description="rejects one Allow removed" name="WDAC.hardening.rejects one Allow removed" time="0.0413" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects an Allow with FileName x.exe" name="WDAC.hardening.rejects an Allow with FileName x.exe" time="0.0505" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a Deny with FileName next to FilePath" name="WDAC.hardening.rejects a Deny with FileName next to FilePath" time="0.057" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a Deny with a Hash next to FilePath" name="WDAC.hardening.rejects a Deny with a Hash next to FilePath" time="0.0462" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a Deny without FilePath" name="WDAC.hardening.rejects a Deny without FilePath" time="0.1065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a dangling UMCI reference" name="WDAC.hardening.rejects a dangling UMCI reference" time="0.8023" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a Deny without a UMCI reference" name="WDAC.hardening.rejects a Deny without a UMCI reference" time="0.7956" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="accepts a BOM-prefixed policy" name="WDAC.hardening.accepts a BOM-prefixed policy" time="0.7766" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a policy with zero Deny rules" name="WDAC.hardening.rejects a policy with zero Deny rules" time="0.011" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a DOCTYPE" name="WDAC.hardening.rejects a DOCTYPE" time="0.0095" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="accepts the worker-filtered policy and returns fewer rules" name="WDAC.hardening.accepts the worker-filtered policy and returns fewer rules" time="2.0461" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="WDAC.hardening.rejects a structure change: &lt;Name&gt;" executed="True" result="Success" success="True" time="6.2189" asserts="0" description="rejects a structure change: &lt;Name&gt;">
+                    <results>
+                      <test-case description="rejects a structure change: DeniedSigners under scenario 12" name="WDAC.hardening.rejects a structure change: DeniedSigners under scenario 12" time="0.9769" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: scenario 131 FileRuleRef removed" name="WDAC.hardening.rejects a structure change: scenario 131 FileRuleRef removed" time="0.9908" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: scenario 131 FileRuleRef repointed" name="WDAC.hardening.rejects a structure change: scenario 131 FileRuleRef repointed" time="0.8853" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: MinimumFileVersion on an Allow" name="WDAC.hardening.rejects a structure change: MinimumFileVersion on an Allow" time="0.8976" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: an extra SigningScenario" name="WDAC.hardening.rejects a structure change: an extra SigningScenario" time="0.889" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: a deny ref added to scenario 131" name="WDAC.hardening.rejects a structure change: a deny ref added to scenario 131" time="0.8448" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a structure change: a FileAttrib element" name="WDAC.hardening.rejects a structure change: a FileAttrib element" time="0.7345" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="WDAC.hardening.rejects a changed &lt;Which&gt; alone" executed="True" result="Success" success="True" time="0.072" asserts="0" description="rejects a changed &lt;Which&gt; alone">
+                    <results>
+                      <test-case description="rejects a changed BasePolicyID alone" name="WDAC.hardening.rejects a changed BasePolicyID alone" time="0.0411" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a changed PolicyID alone" name="WDAC.hardening.rejects a changed PolicyID alone" time="0.0309" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="WDAC.hardening.rejects the macro path &lt;Path&gt;" executed="True" result="Success" success="True" time="0.1293" asserts="0" description="rejects the macro path &lt;Path&gt;">
+                    <results>
+                      <test-case description="rejects the macro path %SYSTEM32%\*" name="WDAC.hardening.rejects the macro path %SYSTEM32%\*" time="0.0638" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the macro path %OSDRIVE%\*" name="WDAC.hardening.rejects the macro path %OSDRIVE%\*" time="0.0656" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="WDAC.hardening.rejects the path &lt;Path&gt; that hits a canary" executed="True" result="Success" success="True" time="1.231" asserts="0" description="rejects the path &lt;Path&gt; that hits a canary">
+                    <results>
+                      <test-case description="rejects the path *\EXPLORER.EXE that hits a canary" name="WDAC.hardening.rejects the path *\EXPLORER.EXE that hits a canary" time="0.0683" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\explore?.exe that hits a canary" name="WDAC.hardening.rejects the path *\explore?.exe that hits a canary" time="0.0714" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *.dll that hits a canary" name="WDAC.hardening.rejects the path *.dll that hits a canary" time="0.0485" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\omadmclient.exe that hits a canary" name="WDAC.hardening.rejects the path *\omadmclient.exe that hits a canary" time="0.0507" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\svchost.exe that hits a canary" name="WDAC.hardening.rejects the path *\svchost.exe that hits a canary" time="0.0546" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\lsass.exe that hits a canary" name="WDAC.hardening.rejects the path *\lsass.exe that hits a canary" time="0.0631" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\winlogon.exe that hits a canary" name="WDAC.hardening.rejects the path *\winlogon.exe that hits a canary" time="0.0782" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\cmd.exe that hits a canary" name="WDAC.hardening.rejects the path *\cmd.exe that hits a canary" time="0.06" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\powershell.exe that hits a canary" name="WDAC.hardening.rejects the path *\powershell.exe that hits a canary" time="0.0654" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\MsMpEng.exe that hits a canary" name="WDAC.hardening.rejects the path *\MsMpEng.exe that hits a canary" time="0.063" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\Microsoft.Management.Services.IntuneWindowsAgent.exe that hits a canary" name="WDAC.hardening.rejects the path *\Microsoft.Management.Services.IntuneWindowsAgent.exe that hits a canary" time="0.0639" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\ntdll.dll that hits a canary" name="WDAC.hardening.rejects the path *\ntdll.dll that hits a canary" time="0.0622" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\System32\ntdll.dll that hits a canary" name="WDAC.hardening.rejects the path *\System32\ntdll.dll that hits a canary" time="0.0998" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\SysWOW64\ntdll.dll that hits a canary" name="WDAC.hardening.rejects the path *\SysWOW64\ntdll.dll that hits a canary" time="0.1039" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\msiexec.exe that hits a canary" name="WDAC.hardening.rejects the path *\msiexec.exe that hits a canary" time="0.0684" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\conhost.exe that hits a canary" name="WDAC.hardening.rejects the path *\conhost.exe that hits a canary" time="0.0641" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\AgentExecutor.exe that hits a canary" name="WDAC.hardening.rejects the path *\AgentExecutor.exe that hits a canary" time="0.0686" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the path *\MsSense.exe that hits a canary" name="WDAC.hardening.rejects the path *\MsSense.exe that hits a canary" time="0.077" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-case description="normalises BOM and whitespace between tags" name="WDAC.normalises BOM and whitespace between tags" time="0.0151" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="turns a WDAC wildcard into an anchored, case-insensitive regex" name="WDAC.turns a WDAC wildcard into an anchored, case-insensitive regex" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="accepts the published policy (positive control)" name="WDAC.accepts the published policy (positive control)" time="0.9881" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects a third Allow rule" name="WDAC.rejects a third Allow rule" time="0.0337" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects an HTML page served with status 200" name="WDAC.rejects an HTML page served with status 200" time="0.0266" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="builds the App Control body with the template ids verified live" name="WDAC.builds the App Control body with the template ids verified live" time="0.015" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="WDAC.rejects a deny rule that hits &lt;Canary&gt;" executed="True" result="Success" success="True" time="0.2737" asserts="0" description="rejects a deny rule that hits &lt;Canary&gt;">
+                <results>
+                  <test-case description="rejects a deny rule that hits explorer.exe" name="WDAC.rejects a deny rule that hits explorer.exe" time="0.075" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a deny rule that hits everything" name="WDAC.rejects a deny rule that hits everything" time="0.0756" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a deny rule that hits System32" name="WDAC.rejects a deny rule that hits System32" time="0.0534" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a deny rule that hits Intune agent" name="WDAC.rejects a deny rule that hits Intune agent" time="0.0698" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="WDAC.rejects &lt;Name&gt;" executed="True" result="Success" success="True" time="0.1474" asserts="0" description="rejects &lt;Name&gt;">
+                <results>
+                  <test-case description="rejects another PolicyID" name="WDAC.rejects another PolicyID" time="0.0497" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects audit mode added" name="WDAC.rejects audit mode added" time="0.0465" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a supplemental policy" name="WDAC.rejects a supplemental policy" time="0.0511" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="IOC" executed="True" result="Success" success="True" time="14.1271" asserts="0" description="IOC">
+            <results>
+              <test-case description="accepts every bundled CSV and maps the import fields (positive control)" name="IOC.accepts every bundled CSV and maps the import fields (positive control)" time="0.0408" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="accepts a subdomain under a canary outside the first-party suffixes, which does not block the canary itself" name="IOC.accepts a subdomain under a canary outside the first-party suffixes, which does not block the canary itself" time="0.0038" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects content that is not the indicator CSV" name="IOC.rejects content that is not the indicator CSV" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="diffs adds, changed rows and removals by type and value" name="IOC.diffs adds, changed rows and removals by type and value" time="0.0186" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="IOC.rejects a domain that is or contains &lt;Value&gt;" executed="True" result="Success" success="True" time="0.0151" asserts="0" description="rejects a domain that is or contains &lt;Value&gt;">
+                <results>
+                  <test-case description="rejects a domain that is or contains microsoft.com" name="IOC.rejects a domain that is or contains microsoft.com" time="0.0058" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a domain that is or contains login.microsoftonline.com" name="IOC.rejects a domain that is or contains login.microsoftonline.com" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a domain that is or contains windowsupdate.com" name="IOC.rejects a domain that is or contains windowsupdate.com" time="0.0023" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="IOC.rejects &lt;Name&gt;" executed="True" result="Success" success="True" time="0.0135" asserts="0" description="rejects &lt;Name&gt;">
+                <results>
+                  <test-case description="rejects an Allowed action" name="IOC.rejects an Allowed action" time="0.0049" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a foreign title" name="IOC.rejects a foreign title" time="0.0053" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a file hash" name="IOC.rejects a file hash" time="0.0033" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="macOS" executed="True" result="Success" success="True" time="14.3978" asserts="0" description="macOS">
+            <results>
+              <test-case description="reads every denied binary from the policy body (positive control)" name="macOS.reads every denied binary from the policy body (positive control)" time="0.027" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects a broad Team ID without a Signing ID" name="macOS.rejects a broad Team ID without a Signing ID" time="0.0079" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects a malformed Team ID and an empty list" name="macOS.rejects a malformed Team ID and an empty list" time="0.0126" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="keeps the broad Team IDs in step with macos.js" name="macOS.keeps the broad Team IDs in step with macos.js" time="0.0089" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shared" executed="True" result="Success" success="True" time="14.6359" asserts="0" description="Shared">
+            <results>
+              <test-case description="counts additions and removals case-insensitively" name="Shared.counts additions and removals case-insensitively" time="0.0171" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="counts case-only differences with -CaseSensitive (macOS signing IDs)" name="Shared.counts case-only differences with -CaseSensitive (macOS signing IDs)" time="0.0166" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="has no -Force and no change-size limit: the content checks are the safety net" name="Shared.has no -Force and no change-size limit: the content checks are the safety net" time="0.1026" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="defaults the WDAC policy name" name="Shared.defaults the WDAC policy name" time="0.025" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="decides release age" name="Shared.decides release age" time="0.0213" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="maps -Assignment values to Intune targets" name="Shared.maps -Assignment values to Intune targets" time="0.024" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="keeps existing assignments and adds only what is missing" name="Shared.keeps existing assignments and adds only what is missing" time="0.0131" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="builds retrieval URLs with sorted, encoded exclusions" name="Shared.builds retrieval URLs with sorted, encoded exclusions" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="adds the ScreenConnect instance ID to the WDAC URL only" name="Shared.adds the ScreenConnect instance ID to the WDAC URL only" time="0.005" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="IOC hardening" executed="True" result="Success" success="True" time="14.8156" asserts="0" description="IOC hardening">
+            <results>
+              <test-case description="accepts a real public IP from the bundled CSV" name="IOC hardening.accepts a real public IP from the bundled CSV" time="0.0052" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects duplicate rows" name="IOC hardening.rejects duplicate rows" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="IOC hardening.rejects IP indicator &lt;V&gt;" executed="True" result="Success" success="True" time="0.0368" asserts="0" description="rejects IP indicator &lt;V&gt;">
+                <results>
+                  <test-case description="rejects IP indicator 20.190.151.68" name="IOC hardening.rejects IP indicator 20.190.151.68" time="0.0109" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects IP indicator 13.107.246.40" name="IOC hardening.rejects IP indicator 13.107.246.40" time="0.0033" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects IP indicator 127.0.0.1" name="IOC hardening.rejects IP indicator 127.0.0.1" time="0.003" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects IP indicator 10.1.2.3" name="IOC hardening.rejects IP indicator 10.1.2.3" time="0.0058" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects IP indicator ::1" name="IOC hardening.rejects IP indicator ::1" time="0.011" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects IP indicator example.org" name="IOC hardening.rejects IP indicator example.org" time="0.0029" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="IOC hardening.rejects domain indicator &lt;V&gt;" executed="True" result="Success" success="True" time="0.0467" asserts="0" description="rejects domain indicator &lt;V&gt;">
+                <results>
+                  <test-case description="rejects domain indicator microsoft.com." name="IOC hardening.rejects domain indicator microsoft.com." time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator &quot; microsoft.com&quot;" name="IOC hardening.rejects domain indicator &quot; microsoft.com&quot;" time="0.0048" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator *.microsoft.com" name="IOC hardening.rejects domain indicator *.microsoft.com" time="0.0039" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator https://login.microsoftonline.com/" name="IOC hardening.rejects domain indicator https://login.microsoftonline.com/" time="0.0031" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator LOGIN.MICROSOFTONLINE.COM" name="IOC hardening.rejects domain indicator LOGIN.MICROSOFTONLINE.COM" time="0.003" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator office.com" name="IOC hardening.rejects domain indicator office.com" time="0.0034" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator apple.com" name="IOC hardening.rejects domain indicator apple.com" time="0.0149" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects domain indicator windows.net" name="IOC hardening.rejects domain indicator windows.net" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="IOC hardening.accepts &lt;V&gt;" executed="True" result="Success" success="True" time="0.0124" asserts="0" description="accepts &lt;V&gt;">
+                <results>
+                  <test-case description="accepts ndowsupdate.com" name="IOC hardening.accepts ndowsupdate.com" time="0.0078" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="accepts support.services.microsoft.com" name="IOC hardening.accepts support.services.microsoft.com" time="0.0047" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="IOC hardening.rejects &lt;Name&gt;" executed="True" result="Success" success="True" time="0.0192" asserts="0" description="rejects &lt;Name&gt;">
+                <results>
+                  <test-case description="rejects a past expiration" name="IOC hardening.rejects a past expiration" time="0.0045" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects an expiration 10 days ahead" name="IOC hardening.rejects an expiration 10 days ahead" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects severity Critical" name="IOC hardening.rejects severity Critical" time="0.0029" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects GenerateAlert yes" name="IOC hardening.rejects GenerateAlert yes" time="0.0029" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="ParameterizedTest" name="IOC hardening.upserts on a &lt;Field&gt; change" executed="True" result="Success" success="True" time="0.04" asserts="0" description="upserts on a &lt;Field&gt; change">
+                <results>
+                  <test-case description="upserts on a description change" name="IOC hardening.upserts on a description change" time="0.0176" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="upserts on a severity change" name="IOC hardening.upserts on a severity change" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="upserts on a action change" name="IOC hardening.upserts on a action change" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="macOS hardening" executed="True" result="Success" success="True" time="15.0444" asserts="0" description="macOS hardening">
+            <results>
+              <test-case description="rule count equals the number in the description" name="macOS hardening.rule count equals the number in the description" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects Microsoft Team ID even with a Signing ID" name="macOS hardening.rejects Microsoft Team ID even with a Signing ID" time="0.0054" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="returns no version without the prefix" name="macOS hardening.returns no version without the prefix" time="0.0019" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="accepts the real body" name="macOS hardening.accepts the real body" time="0.0227" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects an extra top-level key" name="macOS hardening.rejects an extra top-level key" time="0.0058" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects platforms windows10" name="macOS hardening.rejects platforms windows10" time="0.0149" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects a second setting" name="macOS hardening.rejects a second setting" time="0.0145" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="rejects a foreign settingDefinitionId deep in the tree" name="macOS hardening.rejects a foreign settingDefinitionId deep in the tree" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="macOS hardening.rejects Team ID &lt;V&gt;" executed="True" result="Success" success="True" time="0.0064" asserts="0" description="rejects Team ID &lt;V&gt;">
+                <results>
+                  <test-case description="rejects Team ID abcdefghij" name="macOS hardening.rejects Team ID abcdefghij" time="0.0038" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects Team ID ABCDEFGHI" name="macOS hardening.rejects Team ID ABCDEFGHI" time="0.0027" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Shared hardening" executed="True" result="Success" success="True" time="15.0545" asserts="0" description="Shared hardening">
+            <results>
+              <test-case description="merges g1 and g2" name="Shared hardening.merges g1 and g2" time="0.0073" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Authentication" executed="True" result="Success" success="True" time="15.5045" asserts="0" description="Authentication">
+            <results>
+              <test-suite type="TestFixture" name="Authentication.Resolve-Auth rules" executed="True" result="Success" success="True" time="0.2874" asserts="0" description="Authentication.Resolve-Auth rules">
+                <results>
+                  <test-case description="rejects two sign-in modes" name="Authentication.Resolve-Auth rules.rejects two sign-in modes" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects no sign-in mode" name="Authentication.Resolve-Auth rules.rejects no sign-in mode" time="0.004" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="falls back to the secret from the environment" name="Authentication.Resolve-Auth rules.falls back to the secret from the environment" time="0.0057" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="lets -Interactive win over the environment secret" name="Authentication.Resolve-Auth rules.lets -Interactive win over the environment secret" time="0.0023" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="requires tenant and client id with a secret" name="Authentication.Resolve-Auth rules.requires tenant and client id with a secret" time="0.0028" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects both certificate parameters" name="Authentication.Resolve-Auth rules.rejects both certificate parameters" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="treats [ in a certificate path literally" name="Authentication.Resolve-Auth rules.treats [ in a certificate path literally" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Authentication.Get-AccessToken requests" executed="True" result="Success" success="True" time="0.4481" asserts="0" description="Authentication.Get-AccessToken requests">
+                <results>
+                  <test-case description="posts a client secret request" name="Authentication.Get-AccessToken requests.posts a client secret request" time="0.1095" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="posts a federated assertion without a secret" name="Authentication.Get-AccessToken requests.posts a federated assertion without a secret" time="0.0281" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="asks the managed identity endpoint" name="Authentication.Get-AccessToken requests.asks the managed identity endpoint" time="0.0198" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-case description="signs a client assertion that Entra can verify with the certificate" name="Authentication.signs a client assertion that Entra can verify with the certificate" time="0.2471" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Download" executed="True" result="Success" success="True" time="15.5956" asserts="0" description="Download">
+            <results>
+              <test-case description="returns the body on the first and the cached call, and downloads once" name="Download.returns the body on the first and the cached call, and downloads once" time="0.0437" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="downloads again with -Fresh" name="Download.downloads again with -Fresh" time="0.0193" asserts="0" success="True" result="Success" executed="True" />
+              <test-suite type="ParameterizedTest" name="Download.stops on &lt;Name&gt;" executed="True" result="Success" success="True" time="0.0261" asserts="0" description="stops on &lt;Name&gt;">
+                <results>
+                  <test-case description="stops on HTTP 400" name="Download.stops on HTTP 400" time="0.0169" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="stops on an HTML page" name="Download.stops on an HTML page" time="0.0092" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Sync decisions" executed="True" result="Success" success="True" time="21.887" asserts="0" description="Sync decisions">
+            <results>
+              <test-suite type="TestFixture" name="Sync decisions.WDAC" executed="True" result="Success" success="True" time="5.8484" asserts="0" description="Sync decisions.WDAC">
+                <results>
+                  <test-suite type="TestFixture" name="Sync decisions.WDAC.existing policy" executed="True" result="Success" success="True" time="5.8467" asserts="0" description="Sync decisions.WDAC.existing policy">
+                    <results>
+                      <test-case description="reports unchanged for the same XML with other whitespace, and writes nothing" name="Sync decisions.WDAC.existing policy.reports unchanged for the same XML with other whitespace, and writes nothing" time="0.881" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="refuses a policy without the RMM Guard PolicyID" name="Sync decisions.WDAC.existing policy.refuses a policy without the RMM Guard PolicyID" time="0.738" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="refuses a policy from another template" name="Sync decisions.WDAC.existing policy.refuses a policy from another template" time="0.7481" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="reports the update under -WhatIf and does not PUT" name="Sync decisions.WDAC.existing policy.reports the update under -WhatIf and does not PUT" time="0.6619" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts a policy restricted to one ScreenConnect instance, and refuses an unrestricted one" name="Sync decisions.WDAC.existing policy.accepts a policy restricted to one ScreenConnect instance, and refuses an unrestricted one" time="1.2928" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="PUTs the fetched XML when the change is confirmed" name="Sync decisions.WDAC.existing policy.PUTs the fetched XML when the change is confirmed" time="0.6526" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-case description="stops when the RMM Guard PolicyID exists under another name" name="Sync decisions.WDAC.stops when the RMM Guard PolicyID exists under another name" time="0.8701" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Sync decisions.macOS" executed="True" result="Success" success="True" time="5.9199" asserts="0" description="Sync decisions.macOS">
+                <results>
+                  <test-case description="refuses a policy whose description lacks the RMM Guard prefix" name="Sync decisions.macOS.refuses a policy whose description lacks the RMM Guard prefix" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="reports unchanged for the same rule set and writes nothing" name="Sync decisions.macOS.reports unchanged for the same rule set and writes nothing" time="0.0406" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Sync decisions.IOC" executed="True" result="Success" success="True" time="6.0919" asserts="0" description="Sync decisions.IOC">
+                <results>
+                  <test-case description="refuses -Interactive" name="Sync decisions.IOC.refuses -Interactive" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="reports unchanged and imports or deletes nothing" name="Sync decisions.IOC.reports unchanged and imports or deletes nothing" time="0.0743" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="reports additions under -WhatIf and does not POST" name="Sync decisions.IOC.reports additions under -WhatIf and does not POST" time="0.0658" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Sync decisions.Assignment" executed="True" result="Success" success="True" time="6.1231" asserts="0" description="Sync decisions.Assignment">
+                <results>
+                  <test-case description="keeps the existing targets and posts the union" name="Sync decisions.Assignment.keeps the existing targets and posts the union" time="0.0188" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="posts nothing when every wanted target exists" name="Sync decisions.Assignment.posts nothing when every wanted target exists" time="0.0111" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Graph paging" executed="True" result="Success" success="True" time="21.9964" asserts="0" description="Graph paging">
+            <results>
+              <test-case description="follows @odata.nextLink and returns every item" name="Graph paging.follows @odata.nextLink and returns every item" time="0.0139" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="finds the RMM Guard PolicyID on the second page" name="Graph paging.finds the RMM Guard PolicyID on the second page" time="0.0343" asserts="0" success="True" result="Success" executed="True" />
+              <test-case description="stops when Defender returns 10000 indicators" name="Graph paging.stops when Defender returns 10000 indicators" time="0.0507" asserts="0" success="True" result="Success" executed="True" />
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Review fixes" executed="True" result="Success" success="True" time="24.1055" asserts="0" description="Review fixes">
+            <results>
+              <test-suite type="TestFixture" name="Review fixes.WDAC ownership (I1)" executed="True" result="Success" success="True" time="0.5371" asserts="0" description="Review fixes.WDAC ownership (I1)">
+                <results>
+                  <test-case description="recognises only the RMM Guard base policy" name="Review fixes.WDAC ownership (I1).recognises only the RMM Guard base policy" time="0.0474" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="refuses a supplemental policy on our base: no PUT, no assignment" name="Review fixes.WDAC ownership (I1).refuses a supplemental policy on our base: no PUT, no assignment" time="0.4348" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="does not report a supplemental policy, a lower-case GUID is ours, and undecodable XML is not ours" name="Review fixes.WDAC ownership (I1).does not report a supplemental policy, a lower-case GUID is ours, and undecodable XML is not ours" time="0.0472" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Review fixes.assignment (I2)" executed="True" result="Success" success="True" time="1.4487" asserts="0" description="Review fixes.assignment (I2)">
+                <results>
+                  <test-case description="reports unchanged with -ceq and still assigns" name="Review fixes.assignment (I2).reports unchanged with -ceq and still assigns" time="0.435" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="treats a case-only XML difference as a change (M1)" name="Review fixes.assignment (I2).treats a case-only XML difference as a change (M1)" time="0.4744" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Review fixes.macOS (M2, M3, M4)" executed="True" result="Success" success="True" time="1.5034" asserts="0" description="Review fixes.macOS (M2, M3, M4)">
+                <results>
+                  <test-case description="rejects a case-shifted key" name="Review fixes.macOS (M2, M3, M4).rejects a case-shifted key" time="0.0068" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a foreign setting under choiceSettingValue.children" name="Review fixes.macOS (M2, M3, M4).rejects a foreign setting under choiceSettingValue.children" time="0.0098" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="rejects a foreign setting in a PSCustomObject tree" name="Review fixes.macOS (M2, M3, M4).rejects a foreign setting in a PSCustomObject tree" time="0.0096" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="refuses a deployed policy with settings beyond the deny list" name="Review fixes.macOS (M2, M3, M4).refuses a deployed policy with settings beyond the deny list" time="0.0268" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Review fixes.IOC (M5, M6)" executed="True" result="Success" success="True" time="1.713" asserts="0" description="Review fixes.IOC (M5, M6)">
+                <results>
+                  <test-case description="ignores LOLRMM-titled indicators of other types" name="Review fixes.IOC (M5, M6).ignores LOLRMM-titled indicators of other types" time="0.065" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="Review fixes.IOC (M5, M6).stops when BatchDelete &lt;Name&gt;" executed="True" result="Success" success="True" time="0.1432" asserts="0" description="stops when BatchDelete &lt;Name&gt;">
+                    <results>
+                      <test-case description="stops when BatchDelete fails (404)" name="Review fixes.IOC (M5, M6).stops when BatchDelete fails (404)" time="0.0785" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="stops when BatchDelete reports failures in a body" name="Review fixes.IOC (M5, M6).stops when BatchDelete reports failures in a body" time="0.0647" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Review fixes.Invoke-Sync (M10)" executed="True" result="Success" success="True" time="1.9556" asserts="0" description="Review fixes.Invoke-Sync (M10)">
+                <results>
+                  <test-case description="defaults -Target to All" name="Review fixes.Invoke-Sync (M10).defaults -Target to All" time="0.0164" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="expands All and removes duplicates" name="Review fixes.Invoke-Sync (M10).expands All and removes duplicates" time="0.0075" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="skips the indicators with a warning for All with -Interactive" name="Review fixes.Invoke-Sync (M10).skips the indicators with a warning for All with -Interactive" time="0.0872" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="refuses one name for the WDAC and the macOS policy before signing in" name="Review fixes.Invoke-Sync (M10).refuses one name for the WDAC and the macOS policy before signing in" time="0.0137" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="defines no function a Graph module command or alias would shadow" name="Review fixes.Invoke-Sync (M10).defines no function a Graph module command or alias would shadow" time="0.0795" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="counts a repeated target once" name="Review fixes.Invoke-Sync (M10).counts a repeated target once" time="0.0355" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Second review" executed="True" result="Success" success="True" time="29.1829" asserts="0" description="Second review">
+            <results>
+              <test-suite type="TestFixture" name="Second review.IOC first-party hosts (C2)" executed="True" result="Success" success="True" time="0.0477" asserts="0" description="Second review.IOC first-party hosts (C2)">
+                <results>
+                  <test-suite type="ParameterizedTest" name="Second review.IOC first-party hosts (C2).rejects &lt;V&gt;" executed="True" result="Success" success="True" time="0.0365" asserts="0" description="rejects &lt;V&gt;">
+                    <results>
+                      <test-case description="rejects r.manage.microsoft.com" name="Second review.IOC first-party hosts (C2).rejects r.manage.microsoft.com" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects login.windows.net" name="Second review.IOC first-party hosts (C2).rejects login.windows.net" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects winatp-gw-cus.microsoft.com" name="Second review.IOC first-party hosts (C2).rejects winatp-gw-cus.microsoft.com" time="0.0046" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects x.windowsupdate.com" name="Second review.IOC first-party hosts (C2).rejects x.windowsupdate.com" time="0.0131" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Second review.IOC first-party hosts (C2).accepts the first-party hosts the site blocks on purpose: &lt;V&gt;" executed="True" result="Success" success="True" time="0.0089" asserts="0" description="accepts the first-party hosts the site blocks on purpose: &lt;V&gt;">
+                    <results>
+                      <test-case description="accepts the first-party hosts the site blocks on purpose: support.services.microsoft.com" name="Second review.IOC first-party hosts (C2).accepts the first-party hosts the site blocks on purpose: support.services.microsoft.com" time="0.0051" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts the first-party hosts the site blocks on purpose: agentreportingstore.blob.core.windows.net" name="Second review.IOC first-party hosts (C2).accepts the first-party hosts the site blocks on purpose: agentreportingstore.blob.core.windows.net" time="0.0038" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Second review.release age only for additions (I1)" executed="True" result="Success" success="True" time="4.3507" asserts="0" description="Second review.release age only for additions (I1)">
+                <results>
+                  <test-suite type="TestFixture" name="Second review.release age only for additions (I1).WDAC" executed="True" result="Success" success="True" time="3.8455" asserts="0" description="Second review.release age only for additions (I1).WDAC">
+                    <results>
+                      <test-case description="applies a removal-only change at once, even on an older deployed version" name="Second review.release age only for additions (I1).WDAC.applies a removal-only change at once, even on an older deployed version" time="0.4989" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="holds an addition on the same version until the release is old enough" name="Second review.release age only for additions (I1).WDAC.holds an addition on the same version until the release is old enough" time="0.5315" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="holds a new assignment while an addition waits, and adds it after the PUT" name="Second review.release age only for additions (I1).WDAC.holds a new assignment while an addition waits, and adds it after the PUT" time="1.6604" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf" name="Second review.release age only for additions (I1).WDAC.adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf" time="1.1532" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Second review.release age only for additions (I1).macOS" executed="True" result="Success" success="True" time="4.1167" asserts="0" description="Second review.release age only for additions (I1).macOS">
+                    <results>
+                      <test-case description="applies a removal-only change at once, even on an older deployed version" name="Second review.release age only for additions (I1).macOS.applies a removal-only change at once, even on an older deployed version" time="0.0398" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="holds an addition on the same version until the release is old enough" name="Second review.release age only for additions (I1).macOS.holds an addition on the same version until the release is old enough" time="0.0412" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="holds a new assignment while an addition waits, and adds it after the PUT" name="Second review.release age only for additions (I1).macOS.holds a new assignment while an addition waits, and adds it after the PUT" time="0.0735" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="compares signing IDs case-sensitively" name="Second review.release age only for additions (I1).macOS.compares signing IDs case-sensitively" time="0.0622" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf" name="Second review.release age only for additions (I1).macOS.adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf" time="0.0491" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="TestFixture" name="Second review.release age only for additions (I1).IOC" executed="True" result="Success" success="True" time="4.3019" asserts="0" description="Second review.release age only for additions (I1).IOC">
+                    <results>
+                      <test-case description="deletes withdrawn indicators at once" name="Second review.release age only for additions (I1).IOC.deletes withdrawn indicators at once" time="0.0682" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="holds new indicators until the release is old enough" name="Second review.release age only for additions (I1).IOC.holds new indicators until the release is old enough" time="0.1143" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Second review.rule options changed by hand (S1)" executed="True" result="Success" success="True" time="4.8641" asserts="0" description="Second review.rule options changed by hand (S1)">
+                <results>
+                  <test-case description="stops instead of switching an Audit Mode policy back to enforced" name="Second review.rule options changed by hand (S1).stops instead of switching an Audit Mode policy back to enforced" time="0.5119" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Second review.IOC alert and expiry (S2)" executed="True" result="Success" success="True" time="4.9345" asserts="0" description="Second review.IOC alert and expiry (S2)">
+                <results>
+                  <test-suite type="ParameterizedTest" name="Second review.IOC alert and expiry (S2).upserts when &lt;Name&gt; changed" executed="True" result="Success" success="True" time="0.0215" asserts="0" description="upserts when &lt;Name&gt; changed">
+                    <results>
+                      <test-case description="upserts when generateAlert changed" name="Second review.IOC alert and expiry (S2).upserts when generateAlert changed" time="0.0178" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="upserts when expirationTime changed" name="Second review.IOC alert and expiry (S2).upserts when expirationTime changed" time="0.0037" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Second review.IOC alert and expiry (S2).treats Defender's returned formats as equal: &lt;Name&gt;" executed="True" result="Success" success="True" time="0.0462" asserts="0" description="treats Defender's returned formats as equal: &lt;Name&gt;">
+                    <results>
+                      <test-case description="treats Defender's returned formats as equal: a parsed UTC date" name="Second review.IOC alert and expiry (S2).treats Defender's returned formats as equal: a parsed UTC date" time="0.0239" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="treats Defender's returned formats as equal: milliseconds" name="Second review.IOC alert and expiry (S2).treats Defender's returned formats as equal: milliseconds" time="0.0043" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="treats Defender's returned formats as equal: an alert flag as text" name="Second review.IOC alert and expiry (S2).treats Defender's returned formats as equal: an alert flag as text" time="0.0048" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="treats Defender's returned formats as equal: fields Defender left out" name="Second review.IOC alert and expiry (S2).treats Defender's returned formats as equal: fields Defender left out" time="0.0131" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+          <test-suite type="TestFixture" name="Third review" executed="True" result="Success" success="True" time="33.4764" asserts="0" description="Third review">
+            <results>
+              <test-suite type="TestFixture" name="Third review.WDAC deny paths" executed="True" result="Success" success="True" time="0.5649" asserts="0" description="Third review.WDAC deny paths">
+                <results>
+                  <test-case description="rejects a deny rule on the file name of every canary" name="Third review.WDAC deny paths.rejects a deny rule on the file name of every canary" time="0.1274" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="pins the exceptions to what the site publishes today" name="Third review.WDAC deny paths.pins the exceptions to what the site publishes today" time="0.01" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="runs the deny-path check inside Test-WdacPolicy" name="Third review.WDAC deny paths.runs the deny-path check inside Test-WdacPolicy" time="0.0371" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="Third review.WDAC deny paths.rejects the canary files the third review found: &lt;Leaf&gt;" executed="True" result="Success" success="True" time="0.1448" asserts="0" description="rejects the canary files the third review found: &lt;Leaf&gt;">
+                    <results>
+                      <test-case description="rejects the canary files the third review found: pwsh.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: pwsh.exe" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: System.Management.Automation.dll" name="Third review.WDAC deny paths.rejects the canary files the third review found: System.Management.Automation.dll" time="0.0097" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: mscoree.dll" name="Third review.WDAC deny paths.rejects the canary files the third review found: mscoree.dll" time="0.0084" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: comctl32.dll" name="Third review.WDAC deny paths.rejects the canary files the third review found: comctl32.dll" time="0.006" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: amsi.dll" name="Third review.WDAC deny paths.rejects the canary files the third review found: amsi.dll" time="0.0097" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: wuauclt.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: wuauclt.exe" time="0.0164" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: TrustedInstaller.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: TrustedInstaller.exe" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: SenseNdr.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: SenseNdr.exe" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: Microsoft.AAD.BrokerPlugin.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: Microsoft.AAD.BrokerPlugin.exe" time="0.0048" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: msedge.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: msedge.exe" time="0.0157" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: msedgewebview2.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: msedgewebview2.exe" time="0.0131" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: OUTLOOK.EXE" name="Third review.WDAC deny paths.rejects the canary files the third review found: OUTLOOK.EXE" time="0.0139" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: OneDrive.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: OneDrive.exe" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the canary files the third review found: ms-teams.exe" name="Third review.WDAC deny paths.rejects the canary files the third review found: ms-teams.exe" time="0.0047" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.WDAC deny paths.rejects a rule on the protected folder in &lt;Path&gt;" executed="True" result="Success" success="True" time="0.1255" asserts="0" description="rejects a rule on the protected folder in &lt;Path&gt;">
+                    <results>
+                      <test-case description="rejects a rule on the protected folder in *\WinSxS\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\WinSxS\*" time="0.0052" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Microsoft.NET\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Microsoft.NET\*" time="0.0086" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\WindowsApps\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\WindowsApps\*" time="0.0055" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Common Files\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Common Files\*" time="0.0095" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Sys*\tool.exe" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Sys*\tool.exe" time="0.0102" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in C:\Windows\System32\tool.exe" name="Third review.WDAC deny paths.rejects a rule on the protected folder in C:\Windows\System32\tool.exe" time="0.01" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\SystemApps\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\SystemApps\*" time="0.0054" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\ImmersiveControlPanel\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\ImmersiveControlPanel\*" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\PowerShell\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\PowerShell\*" time="0.0117" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Teams\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Teams\*" time="0.0122" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Microsoft\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Microsoft\*" time="0.0121" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Microsoft Teams\tool.exe" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Microsoft Teams\tool.exe" time="0.0074" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Windows Defender*\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Windows Defender*\*" time="0.0049" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\Program Files (x86)\Microsoft\Edge\*" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\Program Files (x86)\Microsoft\Edge\*" time="0.0096" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a rule on the protected folder in *\M*\tool.exe" name="Third review.WDAC deny paths.rejects a rule on the protected folder in *\M*\tool.exe" time="0.0054" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: &lt;Path&gt;" executed="True" result="Success" success="True" time="0.0562" asserts="0" description="rejects a .dll rule outside the pinned list: &lt;Path&gt;">
+                    <results>
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor.dll" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor.dll" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor.DLL" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor.DLL" time="0.0051" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor.d*" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor.d*" time="0.004" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor.*" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor.*" time="0.0103" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\uxtheme*ll" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\uxtheme*ll" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor.dl?" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor.dl?" time="0.005" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor*" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor*" time="0.0108" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a .dll rule outside the pinned list: *\vendor?dll" name="Third review.WDAC deny paths.rejects a .dll rule outside the pinned list: *\vendor?dll" time="0.0053" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.WDAC deny paths.accepts &lt;Path&gt;" executed="True" result="Success" success="True" time="0.0574" asserts="0" description="accepts &lt;Path&gt;">
+                    <results>
+                      <test-case description="accepts *\BlackCryptAgent*.dll" name="Third review.WDAC deny paths.accepts *\BlackCryptAgent*.dll" time="0.0113" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\AppData\Roaming\Microsoft\DeviceSync\ovd_*.exe" name="Third review.WDAC deny paths.accepts *\AppData\Roaming\Microsoft\DeviceSync\ovd_*.exe" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\Windows\Action1\*" name="Third review.WDAC deny paths.accepts *\Windows\Action1\*" time="0.0053" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\apps\support\netsupport\*" name="Third review.WDAC deny paths.accepts *\apps\support\netsupport\*" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\Remote Manipulator System*\*" name="Third review.WDAC deny paths.accepts *\Remote Manipulator System*\*" time="0.0053" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\Vendor\*" name="Third review.WDAC deny paths.accepts *\Vendor\*" time="0.0072" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\tool*.exe" name="Third review.WDAC deny paths.accepts *\tool*.exe" time="0.008" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="accepts *\tool.ex?" name="Third review.WDAC deny paths.accepts *\tool.ex?" time="0.0046" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Third review.IOC values" executed="True" result="Success" success="True" time="1.1689" asserts="0" description="Third review.IOC values">
+                <results>
+                  <test-case description="rejects a macOS Team ID with a trailing line feed" name="Third review.IOC values.rejects a macOS Team ID with a trailing line feed" time="0.0153" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="pins the first-party suffixes and the exact allow-list" name="Third review.IOC values.pins the first-party suffixes and the exact allow-list" time="0.0101" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="refuses an empty indicator CSV before deleting anything" name="Third review.IOC values.refuses an empty indicator CSV before deleting anything" time="0.0163" asserts="0" success="True" result="Success" executed="True" />
+                  <test-suite type="ParameterizedTest" name="Third review.IOC values.rejects a value with a trailing line feed: &lt;V&gt;" executed="True" result="Success" success="True" time="0.023" asserts="0" description="rejects a value with a trailing line feed: &lt;V&gt;">
+                    <results>
+                      <test-case description="rejects a value with a trailing line feed: login.microsoftonline.com" name="Third review.IOC values.rejects a value with a trailing line feed: login.microsoftonline.com" time="0.007" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a value with a trailing line feed: microsoft.com" name="Third review.IOC values.rejects a value with a trailing line feed: microsoft.com" time="0.0079" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects a value with a trailing line feed: example.org" name="Third review.IOC values.rejects a value with a trailing line feed: example.org" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.IOC values.rejects the first-party suffix &lt;S&gt; and a host under it" executed="True" result="Success" success="True" time="0.4825" asserts="0" description="rejects the first-party suffix &lt;S&gt; and a host under it">
+                    <results>
+                      <test-case description="rejects the first-party suffix microsoft.com and a host under it" name="Third review.IOC values.rejects the first-party suffix microsoft.com and a host under it" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix microsoftonline.com and a host under it" name="Third review.IOC values.rejects the first-party suffix microsoftonline.com and a host under it" time="0.0149" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix windows.net and a host under it" name="Third review.IOC values.rejects the first-party suffix windows.net and a host under it" time="0.0056" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msauth.net and a host under it" name="Third review.IOC values.rejects the first-party suffix msauth.net and a host under it" time="0.0136" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msftauth.net and a host under it" name="Third review.IOC values.rejects the first-party suffix msftauth.net and a host under it" time="0.0083" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix windowsupdate.com and a host under it" name="Third review.IOC values.rejects the first-party suffix windowsupdate.com and a host under it" time="0.0155" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix office.com and a host under it" name="Third review.IOC values.rejects the first-party suffix office.com and a host under it" time="0.011" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix office365.com and a host under it" name="Third review.IOC values.rejects the first-party suffix office365.com and a host under it" time="0.0132" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix live.com and a host under it" name="Third review.IOC values.rejects the first-party suffix live.com and a host under it" time="0.0082" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix azure.com and a host under it" name="Third review.IOC values.rejects the first-party suffix azure.com and a host under it" time="0.0111" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix microsoftazuread-sso.com and a host under it" name="Third review.IOC values.rejects the first-party suffix microsoftazuread-sso.com and a host under it" time="0.0086" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msocsp.com and a host under it" name="Third review.IOC values.rejects the first-party suffix msocsp.com and a host under it" time="0.0188" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msftconnecttest.com and a host under it" name="Third review.IOC values.rejects the first-party suffix msftconnecttest.com and a host under it" time="0.0065" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix apple.com and a host under it" name="Third review.IOC values.rejects the first-party suffix apple.com and a host under it" time="0.0091" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix windows.com and a host under it" name="Third review.IOC values.rejects the first-party suffix windows.com and a host under it" time="0.0085" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix cloud.microsoft and a host under it" name="Third review.IOC values.rejects the first-party suffix cloud.microsoft and a host under it" time="0.0348" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix static.microsoft and a host under it" name="Third review.IOC values.rejects the first-party suffix static.microsoft and a host under it" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix office.net and a host under it" name="Third review.IOC values.rejects the first-party suffix office.net and a host under it" time="0.0157" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix skype.com and a host under it" name="Third review.IOC values.rejects the first-party suffix skype.com and a host under it" time="0.0159" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix lync.com and a host under it" name="Third review.IOC values.rejects the first-party suffix lync.com and a host under it" time="0.0163" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix microsoftonline-p.com and a host under it" name="Third review.IOC values.rejects the first-party suffix microsoftonline-p.com and a host under it" time="0.0117" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix microsoftonline-p.net and a host under it" name="Third review.IOC values.rejects the first-party suffix microsoftonline-p.net and a host under it" time="0.0118" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msidentity.com and a host under it" name="Third review.IOC values.rejects the first-party suffix msidentity.com and a host under it" time="0.0118" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msftidentity.com and a host under it" name="Third review.IOC values.rejects the first-party suffix msftidentity.com and a host under it" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msauthimages.net and a host under it" name="Third review.IOC values.rejects the first-party suffix msauthimages.net and a host under it" time="0.0122" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix windowsazure.com and a host under it" name="Third review.IOC values.rejects the first-party suffix windowsazure.com and a host under it" time="0.0064" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix azureedge.net and a host under it" name="Third review.IOC values.rejects the first-party suffix azureedge.net and a host under it" time="0.0091" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix azurefd.net and a host under it" name="Third review.IOC values.rejects the first-party suffix azurefd.net and a host under it" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix azure.net and a host under it" name="Third review.IOC values.rejects the first-party suffix azure.net and a host under it" time="0.0084" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msedge.net and a host under it" name="Third review.IOC values.rejects the first-party suffix msedge.net and a host under it" time="0.0058" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix msecnd.net and a host under it" name="Third review.IOC values.rejects the first-party suffix msecnd.net and a host under it" time="0.0141" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix sharepointonline.com and a host under it" name="Third review.IOC values.rejects the first-party suffix sharepointonline.com and a host under it" time="0.0289" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix svc.ms and a host under it" name="Third review.IOC values.rejects the first-party suffix svc.ms and a host under it" time="0.0413" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix onedrive.com and a host under it" name="Third review.IOC values.rejects the first-party suffix onedrive.com and a host under it" time="0.0152" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix 1drv.com and a host under it" name="Third review.IOC values.rejects the first-party suffix 1drv.com and a host under it" time="0.0148" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix mzstatic.com and a host under it" name="Third review.IOC values.rejects the first-party suffix mzstatic.com and a host under it" time="0.0063" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix cdn-apple.com and a host under it" name="Third review.IOC values.rejects the first-party suffix cdn-apple.com and a host under it" time="0.0089" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the first-party suffix icloud.com and a host under it" name="Third review.IOC values.rejects the first-party suffix icloud.com and a host under it" time="0.0056" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.IOC values.matches the allow-list exactly: &lt;V&gt; is refused" executed="True" result="Success" success="True" time="0.0312" asserts="0" description="matches the allow-list exactly: &lt;V&gt; is refused">
+                    <results>
+                      <test-case description="matches the allow-list exactly: services.microsoft.com is refused" name="Third review.IOC values.matches the allow-list exactly: services.microsoft.com is refused" time="0.0067" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="matches the allow-list exactly: x.support.services.microsoft.com is refused" name="Third review.IOC values.matches the allow-list exactly: x.support.services.microsoft.com is refused" time="0.0148" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="matches the allow-list exactly: blob.core.windows.net is refused" name="Third review.IOC values.matches the allow-list exactly: blob.core.windows.net is refused" time="0.0096" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                  <test-suite type="ParameterizedTest" name="Third review.IOC values.rejects the Microsoft 365 address &lt;V&gt;" executed="True" result="Success" success="True" time="0.021" asserts="0" description="rejects the Microsoft 365 address &lt;V&gt;">
+                    <results>
+                      <test-case description="rejects the Microsoft 365 address 52.112.0.1" name="Third review.IOC values.rejects the Microsoft 365 address 52.112.0.1" time="0.0071" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the Microsoft 365 address 150.171.40.1" name="Third review.IOC values.rejects the Microsoft 365 address 150.171.40.1" time="0.0077" asserts="0" success="True" result="Success" executed="True" />
+                      <test-case description="rejects the Microsoft 365 address 104.47.0.1" name="Third review.IOC values.rejects the Microsoft 365 address 104.47.0.1" time="0.0062" asserts="0" success="True" result="Success" executed="True" />
+                    </results>
+                  </test-suite>
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Third review.release age" executed="True" result="Success" success="True" time="2.0732" asserts="0" description="Third review.release age">
+                <results>
+                  <test-case description="holds a new WDAC policy until the release is old enough" name="Third review.release age.holds a new WDAC policy until the release is old enough" time="0.6102" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="holds a new macOS policy until the release is old enough" name="Third review.release age.holds a new macOS policy until the release is old enough" time="0.0107" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="holds a changed (not new) indicator until the release is old enough" name="Third review.release age.holds a changed (not new) indicator until the release is old enough" time="0.1426" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="reads the release version after the indicator CSV, not from a wdac.xml downloaded earlier in the run" name="Third review.release age.reads the release version after the indicator CSV, not from a wdac.xml downloaded earlier in the run" time="0.0779" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="upserts an expiry that moved within the same day" name="Third review.release age.upserts an expiry that moved within the same day" time="0.0116" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="does not download wdac.xml for the indicators without a release age" name="Third review.release age.does not download wdac.xml for the indicators without a release age" time="0.0486" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Third review.a second copy of the policy" executed="True" result="Success" success="True" time="3.712" asserts="0" description="Third review.a second copy of the policy">
+                <results>
+                  <test-case description="refuses to update or assign when the RMM Guard policy is also deployed under another name" name="Third review.a second copy of the policy.refuses to update or assign when the RMM Guard policy is also deployed under another name" time="0.5861" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="assigns when no other policy carries the PolicyID" name="Third review.a second copy of the policy.assigns when no other policy carries the PolicyID" time="0.4943" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="checks the rule options before posting an assignment" name="Third review.a second copy of the policy.checks the rule options before posting an assignment" time="0.5566" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Third review.Invoke-Sync" executed="True" result="Success" success="True" time="3.8797" asserts="0" description="Third review.Invoke-Sync">
+                <results>
+                  <test-case description="still fails an explicit Ioc next to All with -Interactive" name="Third review.Invoke-Sync.still fails an explicit Ioc next to All with -Interactive" time="0.0529" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="fails only the indicators when the Defender sign-in fails" name="Third review.Invoke-Sync.fails only the indicators when the Defender sign-in fails" time="0.0734" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="skips the Graph module when only syncing Defender indicators" name="Third review.Invoke-Sync.skips the Graph module when only syncing Defender indicators" time="0.0399" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+              <test-suite type="TestFixture" name="Third review.exclusions and cleanups" executed="True" result="Success" success="True" time="4.0357" asserts="0" description="Third review.exclusions and cleanups">
+                <results>
+                  <test-case description="splits comma-separated exclusions, as a runbook passes them" name="Third review.exclusions and cleanups.splits comma-separated exclusions, as a runbook passes them" time="0.0088" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="refuses an empty -WdacPolicyName at binding" name="Third review.exclusions and cleanups.refuses an empty -WdacPolicyName at binding" time="0.0294" asserts="0" success="True" result="Success" executed="True" />
+                  <test-case description="has no ConvertFrom-Changelog wrapper and no module pin" name="Third review.exclusions and cleanups.has no ConvertFrom-Changelog wrapper and no module pin" time="0.1166" asserts="0" success="True" result="Success" executed="True" />
+                </results>
+              </test-suite>
+            </results>
+          </test-suite>
+        </results>
+      </test-suite>
+    </results>
+  </test-suite>
+</test-results>

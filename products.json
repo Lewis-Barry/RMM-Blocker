@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0.26",
+  "version": "1.0.0.27",
   "products": {
     "Absolute / Computrace": {
       "paths": [
@@ -787,7 +787,17 @@
     "Duplicati": {
       "paths": [
         "*\\Duplicati.Server.exe"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "K5M7VR369R"
+          }
+        ],
+        "cask": "duplicati",
+        "source": "https://updates.duplicati.com/stable/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+        "verified": "2027-01-01"
+      }
     },
     "DWService": {
       "paths": [
@@ -3089,7 +3099,17 @@
     "Syncthing": {
       "paths": [
         "*\\Syncthing.exe"
-      ]
+      ],
+      "macos": {
+        "rules": [
+          {
+            "teamId": "LQE5SYM783"
+          }
+        ],
+        "cask": "syncthing-app",
+        "source": "https://github.com/syncthing/syncthing-macos/releases/download/v2.2.0-1/Syncthing-2.2.0-1.dmg",
+        "verified": "2027-01-01"
+      }
     },
     "SysAid": {
       "paths": [

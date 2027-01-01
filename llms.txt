@@ -2,7 +2,7 @@
 
 > Free builder at https://rmmguard.com/ that blocks unapproved RMM (remote monitoring and management) and remote access tools on Windows and macOS. Exclude the tools you trust, then export an Intune App Control for Business policy (formerly WDAC, Windows Defender Application Control; both names are still in use), indicator (IOC) CSVs for Microsoft Defender, and a macOS deny list for Intune. By Lewis Barry, Microsoft MVP for Intune.
 
-Policy version 1.0.0.26: 304 tools, 1034 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
+Policy version 1.0.0.27: 304 tools, 1034 Windows deny rules, 665 network indicators. The tool list is synced monthly from lolRMM (https://lolrmm.io).
 
 ## Why block unapproved RMM tools
 
@@ -102,7 +102,7 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [Domotz](https://rmmguard.com/tools/domotz.html) (Windows, network)
 - [DragonDisk](https://rmmguard.com/tools/dragondisk.html) (Windows)
 - [Duet Display](https://rmmguard.com/tools/duet-display.html) (Windows, macOS, network)
-- [Duplicati](https://rmmguard.com/tools/duplicati.html) (Windows)
+- [Duplicati](https://rmmguard.com/tools/duplicati.html) (Windows, macOS)
 - [DWService](https://rmmguard.com/tools/dwservice.html) (Windows, network)
 - [Echoware](https://rmmguard.com/tools/echoware.html) (Windows)
 - [eHorus / Pandora RC](https://rmmguard.com/tools/ehorus-pandora-rc.html) (Windows, network)
@@ -304,7 +304,7 @@ Each tool is blocked unless you exclude it. Each links to its page. In brackets:
 - [SuperPuTTY](https://rmmguard.com/tools/superputty.html) (Windows)
 - [Supremo](https://rmmguard.com/tools/supremo.html) (Windows, macOS, network)
 - [Syncro](https://rmmguard.com/tools/syncro.html) (Windows, network)
-- [Syncthing](https://rmmguard.com/tools/syncthing.html) (Windows)
+- [Syncthing](https://rmmguard.com/tools/syncthing.html) (Windows, macOS)
 - [SysAid](https://rmmguard.com/tools/sysaid.html) (Windows)
 - [Tactical RMM](https://rmmguard.com/tools/tactical-rmm.html) (Windows, network)
 - [Tailscale](https://rmmguard.com/tools/tailscale.html) (Windows, macOS, network)
