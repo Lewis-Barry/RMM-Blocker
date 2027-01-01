@@ -44,10 +44,7 @@ jobs:
           node run-tests.mjs google-chrome
       - name: Pester (automation)
         if: steps.sync.outputs.changed == 'true'
-        shell: pwsh
-        run: |
-          Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force
-          Invoke-Pester -Path automation -CI
+        run: node scripts/run-automation-tests.mjs
       - name: Open or update pull request
         if: steps.sync.outputs.changed == 'true'
         env:
@@ -119,10 +116,7 @@ jobs:
           node run-tests.mjs "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
       - name: Pester (automation)
         if: steps.macos.outputs.changed == 'true'
-        shell: pwsh
-        run: |
-          Install-Module Microsoft.Graph.Authentication -Scope CurrentUser -Force
-          Invoke-Pester -Path automation -CI
+        run: node scripts/run-automation-tests.mjs
       - name: Commit and update pull request
         if: steps.macos.outputs.changed == 'true'
         env:

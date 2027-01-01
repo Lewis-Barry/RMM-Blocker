@@ -13,7 +13,7 @@ const setup = match[1].replace(/^          /gm, "");
 
 test("both sync jobs run script, worker and Pester tests", () => {
   assert.equal((workflow.match(/node --test scripts\/\*\.test\.mjs worker\/\*\.test\.mjs/g) || []).length, 2);
-  assert.equal((workflow.match(/Invoke-Pester -Path automation -CI/g) || []).length, 2);
+  assert.equal(workflow.split("run: node scripts/run-automation-tests.mjs").length - 1, 2);
 });
 
 test("macOS does not run after a failed sync", () => {

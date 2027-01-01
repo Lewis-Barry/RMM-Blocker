@@ -276,8 +276,24 @@ GitHub Actions runs this suite for pushes and pull requests.
 Run script tests:
 
 ```text
-node --test scripts/
+node --test scripts/*.test.mjs
 ```
+
+### Automation tests
+
+From the repository root, run the same command as CI with Node.js 22 or later.
+
+```sh
+node scripts/run-automation-tests.mjs
+```
+
+The runner uses PowerShell 7.4 or later on your PATH. On macOS and Linux (arm64 or x64), it downloads a private copy if needed. On Windows, install PowerShell 7.4 or later first.
+
+The first run needs `curl`, internet access to PowerShell Gallery and, for the fallback runtime, `tar` and access to GitHub releases. The runner verifies SHA-256 checksums before extracting PowerShell, Pester and Microsoft Graph Authentication. It caches extracted files and CI results under `$XDG_CACHE_HOME/rmm-guard` or `~/.cache/rmm-guard`.
+
+To use the cached runtime for the Node discovery tests, set `RMM_PWSH` to the executable path printed by the runner. Both suites honour this setting.
+
+Pester runs in CI mode against mocked Graph calls. The certificate test needs access to local certificate services. No tenant credentials are required.
 
 ## Policy behavior
 
