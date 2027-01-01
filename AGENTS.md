@@ -16,3 +16,17 @@
 - Before editing a feature, search [APP_MAP.md](APP_MAP.md) for its name, route or symbol. Read the relevant rows and verify them against source.
 - Before finishing, update affected rows in the same change for added, renamed, moved or removed entry points, components, data sources, state owners, behaviour branches and conventions.
 - Check callers of shared dependencies and keep their Used By lists in sync. Remove obsolete references and verify links and symbols. Skip edits for line shifts alone or when the map remains accurate.
+
+## Agent skills
+
+### Issue tracker
+
+Use GitHub Issues in `Lewis-Barry/RMM-Blocker`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use a single-context layout with `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
