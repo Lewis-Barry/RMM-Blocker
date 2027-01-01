@@ -508,7 +508,9 @@ Describe 'Sync decisions' {
             }
             It 'reports unchanged for the same XML with other whitespace, and writes nothing' {
                 $script:Deployed = ConvertTo-NormalizedXml $script:PolicyXml
+                Mock Set-Assignment {}
                 Sync-Wdac | Should -Be "unchanged v$script:Version"
+                Should -Invoke Set-Assignment -Exactly -Times 1 -ParameterFilter { $PolicyId -eq 'p1' }
                 Should -Invoke Invoke-Graph -Times 0 -Exactly -ParameterFilter { $Method -ne 'GET' }
             }
             It 'refuses a policy without the RMM Guard PolicyID' {
@@ -537,7 +539,9 @@ Describe 'Sync decisions' {
             It 'PUTs the fetched XML when the change is confirmed' {
                 $script:Deployed = ([regex]'<Deny [^>]*/>').Replace((ConvertTo-NormalizedXml $script:PolicyXml), '', 1)
                 Mock Invoke-Graph -ParameterFilter { $Method -eq 'PUT' } { $script:Written = $Body }
+                Mock Set-Assignment {}
                 Sync-Wdac | Should -BeLike 'updated *'
+                Should -Invoke Set-Assignment -Exactly -Times 1 -ParameterFilter { $PolicyId -eq 'p1' }
                 $script:Written.settings[0].settingInstance.choiceSettingValue.children[0].simpleSettingValue.value | Should -Be $script:PolicyXml
             }
         }
@@ -557,7 +561,9 @@ Describe 'Sync decisions' {
             Should -Invoke Invoke-Graph -Times 0 -Exactly -ParameterFilter { $Method -ne 'GET' }
         }
         It 'reports unchanged for the same rule set and writes nothing' {
+            Mock Set-Assignment {}
             Sync-Macos | Should -BeLike 'unchanged v*'
+            Should -Invoke Set-Assignment -Exactly -Times 1 -ParameterFilter { $PolicyId -eq 'm1' }
             Should -Invoke Invoke-Graph -Times 0 -Exactly -ParameterFilter { $Method -ne 'GET' }
         }
     }
@@ -842,6 +848,70 @@ Describe 'Second review' {
         }
     }
 
+    Context 'Intune policy writes and assignments' {
+        BeforeEach {
+            $script:Order = [System.Collections.Generic.List[string]]::new()
+            Mock Set-Assignment { $script:Order.Add("assign $PolicyId") }
+            $create = @{
+                Name = 'Test'; Version = '1'; CreatePolicyLabel = 'policy'; Summary = '2 entries'
+                WritePolicy = { $script:Order.Add('POST'); @{ id = 'new' } }
+            }
+            $update = @{
+                Name = 'Test'; Version = '2'; PolicyId = 'existing'; Added = 1; Summary = 'change'
+                WritePolicy = { $script:Order.Add('PUT') }
+            }
+        }
+        It 'assigns the returned ID after creation' {
+            Sync-IntunePolicy @create | Should -Be 'created v1, 2 entries'
+            $script:Order | Should -Be @('POST', 'assign new')
+        }
+        It 'assigns only after the update succeeds' {
+            Sync-IntunePolicy @update | Should -Be 'updated change'
+            $script:Order | Should -Be @('PUT', 'assign existing')
+        }
+        It 'checks assignment on an unchanged policy' {
+            Sync-IntunePolicy -PolicyId existing -Version 1 -Unchanged | Should -Be 'unchanged v1'
+            $script:Order | Should -Be @('assign existing')
+        }
+        It 'holds both writes and assignments until the release qualifies' {
+            $MinimumReleaseAgeDays = 7
+            Sync-IntunePolicy @create | Should -BeLike 'skipped*'
+            Sync-IntunePolicy @update | Should -BeLike 'skipped*'
+            $script:Order | Should -BeNullOrEmpty
+        }
+        It 'does not assign after a failed create or update' {
+            $create.WritePolicy = $update.WritePolicy = { throw 'write failed' }
+            { Sync-IntunePolicy @create } | Should -Throw 'write failed'
+            { Sync-IntunePolicy @update } | Should -Throw 'write failed'
+            $script:Order | Should -BeNullOrEmpty
+        }
+        It 'leaves assignments alone after declined confirmation' {
+            Confirm $false
+            Sync-IntunePolicy @create | Should -Be 'would be created'
+            Sync-IntunePolicy @update | Should -Be 'would be updated: change'
+            $script:Order | Should -BeNullOrEmpty
+        }
+        It 'previews assignment only for an existing policy under -WhatIf' {
+            Confirm $false
+            $WhatIfPreference = $true
+            Sync-IntunePolicy @create | Should -Be 'would be created'
+            $script:Order | Should -BeNullOrEmpty
+            Sync-IntunePolicy @update | Should -Be 'would be updated: change'
+            $script:Order | Should -Be @('assign existing')
+        }
+    }
+
+    It 'creates the <_> policy and assigns its returned ID' -ForEach @('Wdac', 'Macos') {
+        $target = $_
+        Mock Find-Policy {}
+        Mock Get-RMMGuardWdacPolicy {}
+        Mock Invoke-Graph { @{ id = 'created' } }
+        Mock Set-Assignment {}
+        & "Sync-$target" | Should -BeLike 'created v*'
+        Should -Invoke Invoke-Graph -Exactly -Times 1 -ParameterFilter { $Method -eq 'POST' -and $Body.settings }
+        Should -Invoke Set-Assignment -Exactly -Times 1 -ParameterFilter { $PolicyId -eq 'created' }
+    }
+
     Context 'release age only for additions (I1)' {
         BeforeEach {
             $MinimumReleaseAgeDays = 7
@@ -864,33 +934,6 @@ Describe 'Second review' {
             It 'holds an addition on the same version until the release is old enough' {
                 $script:Deployed = ([regex]'<Deny [^>]*/>').Replace($script:X2, '', 1)
                 Sync-Wdac | Should -BeLike 'skipped*'
-            }
-            It 'holds a new assignment while an addition waits, and adds it after the PUT' {
-                $script:Order = [System.Collections.Generic.List[string]]::new()
-                Mock Get-RMMGuardWdacPolicy {}
-                Mock Set-Assignment { $script:Order.Add('assign') }
-                Mock Invoke-Graph { $script:Order.Add('PUT') } -ParameterFilter { $Method -eq 'PUT' }
-                $script:Deployed = ([regex]'<Deny [^>]*/>').Replace($script:X2, '', 1)
-                Sync-Wdac | Should -BeLike 'skipped*'
-                $script:Order | Should -BeNullOrEmpty
-                $script:Order.Clear(); $MinimumReleaseAgeDays = 0; Confirm $true
-                Sync-Wdac | Should -BeLike 'updated*'
-                $script:Order | Should -Be @('PUT', 'assign')
-                $script:Order.Clear(); $script:Deployed = $script:X2
-                Sync-Wdac | Should -BeLike 'unchanged*'
-                $script:Order | Should -Be @('assign')
-            }
-            It 'adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf' {
-                $script:Order = [System.Collections.Generic.List[string]]::new()
-                Mock Get-RMMGuardWdacPolicy {}
-                Mock Set-Assignment { $script:Order.Add('assign') }
-                $script:Deployed = ([regex]'<Deny [^>]*/>').Replace($script:X2, '', 1)
-                $MinimumReleaseAgeDays = 0; Confirm $false
-                Sync-Wdac | Should -BeLike 'would be updated*'
-                $script:Order | Should -BeNullOrEmpty
-                $script:Order.Clear(); $WhatIfPreference = $true
-                Sync-Wdac | Should -BeLike 'would be updated*'
-                $script:Order | Should -Be @('assign')
             }
         }
         Context 'macOS' {
@@ -917,19 +960,17 @@ Describe 'Second review' {
                 $script:DeployedMac = DeployedMac { param($items) $items | Select-Object -Skip 1 }
                 Sync-Macos | Should -BeLike 'skipped*'
             }
-            It 'holds a new assignment while an addition waits, and adds it after the PUT' {
-                $script:Order = [System.Collections.Generic.List[string]]::new()
-                Mock Set-Assignment { $script:Order.Add('assign') }
-                Mock Invoke-Graph { $script:Order.Add('PUT') } -ParameterFilter { $Method -eq 'PUT' }
+            It 'keeps the deployed scope tags when updating macOS settings' {
                 $script:DeployedMac = DeployedMac { param($items) $items | Select-Object -Skip 1 }
-                Sync-Macos | Should -BeLike 'skipped*'
-                $script:Order | Should -BeNullOrEmpty
-                $script:Order.Clear(); $MinimumReleaseAgeDays = 0; Confirm $true
-                Sync-Macos | Should -BeLike 'updated*'
-                $script:Order | Should -Be @('PUT', 'assign')
-                $script:Order.Clear(); $script:DeployedMac = DeployedMac { param($items) $items }
-                Sync-Macos | Should -BeLike 'unchanged*'
-                $script:Order | Should -Be @('assign')
+                $MinimumReleaseAgeDays = 0
+                Confirm $true
+                Mock Invoke-Graph { @{ roleScopeTagIds = @('42') } } -ParameterFilter { $Path -like '*roleScopeTagIds' }
+                Mock Invoke-Graph { $script:Written = $Body } -ParameterFilter { $Method -eq 'PUT' }
+                Mock Set-Assignment {}
+                Sync-Macos | Should -BeLike 'updated *+1/-0 entries'
+                Should -Invoke Set-Assignment -Exactly -Times 1 -ParameterFilter { $PolicyId -eq 'm1' }
+                $script:Written.roleScopeTagIds | Should -Be @('42')
+                $script:Written.settings | Should -Not -BeNullOrEmpty
             }
             It 'compares signing IDs case-sensitively' {
                 Mock Set-Assignment {}
@@ -937,18 +978,6 @@ Describe 'Second review' {
                 $script:DeployedMac = DeployedMac { param($items) $items }
                 Sync-Macos | Should -BeLike 'unchanged*'
                 Should -Invoke Measure-SetChange -Times 1 -Exactly -ParameterFilter { $CaseSensitive }
-            }
-            It 'adds no assignment when the update is declined at a -Confirm prompt, and only previews it under -WhatIf' {
-                $script:Order = [System.Collections.Generic.List[string]]::new()
-                
-                Mock Set-Assignment { $script:Order.Add('assign') }
-                $script:DeployedMac = DeployedMac { param($items) $items | Select-Object -Skip 1 }
-                $MinimumReleaseAgeDays = 0; Confirm $false
-                Sync-Macos | Should -BeLike 'would be updated*'
-                $script:Order | Should -BeNullOrEmpty
-                $script:Order.Clear(); $WhatIfPreference = $true
-                Sync-Macos | Should -BeLike 'would be updated*'
-                $script:Order | Should -Be @('assign')
             }
         }
         Context 'IOC' {

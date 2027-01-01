@@ -613,6 +613,37 @@ function Set-Assignment([string]$PolicyId) {
     }
 }
 
+function Sync-IntunePolicy {
+    param(
+        [string]$Name, [string]$Version, [string]$PolicyId,
+        [switch]$Unchanged, [string]$CreatePolicyLabel, [int]$Added,
+        [string]$Summary, [scriptblock]$WritePolicy
+    )
+    if ($Unchanged) {
+        Set-Assignment $PolicyId
+        return "unchanged v$Version"
+    }
+    # Only new blocks wait. An assignment must wait with them to avoid deploying stale rules.
+    if ($CreatePolicyLabel -or $Added) {
+        $reason = Test-ReleaseAge $script:Changelog $Version $MinimumReleaseAgeDays ([datetime]::UtcNow)
+        if ($reason) { return "skipped, $reason" }
+    }
+    if ($CreatePolicyLabel) {
+        if (-not $script:Cmdlet.ShouldProcess($Name, "Create $CreatePolicyLabel v$Version with $Summary")) { return 'would be created' }
+        $created = & $WritePolicy
+        Set-Assignment $created.id
+        return "created v$Version, $Summary"
+    }
+    if (-not $script:Cmdlet.ShouldProcess($Name, "Update $Summary")) {
+        # A preview can show the assignment. A declined update must leave it alone.
+        if ($WhatIfPreference) { Set-Assignment $PolicyId }
+        return "would be updated: $Summary"
+    }
+    & $WritePolicy | Out-Null
+    Set-Assignment $PolicyId
+    "updated $Summary"
+}
+
 function Sync-Wdac {
     $xml = Get-RMMGuardFile 'wdac.xml' 'xml'
     $desired = Test-WdacPolicy $xml
@@ -622,11 +653,9 @@ function Sync-Wdac {
     if (-not $policy) {
         $other = Get-RMMGuardWdacPolicy | Select-Object -First 1
         if ($other) { throw "WDAC: the RMM Guard policy already exists as '$($other.name)'. Pass -WdacPolicyName '$($other.name)'." }
-        if ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays ([datetime]::UtcNow)) { return "skipped, $reason" }
-        if (-not $script:Cmdlet.ShouldProcess($WdacPolicyName, "Create App Control for Business policy v$($desired.Version) with $($desired.Rules.Count) deny rules")) { return 'would be created' }
-        $created = Invoke-Graph POST '/deviceManagement/configurationPolicies' (New-WdacBody $WdacPolicyName "RMM Guard WDAC policy, created by Sync-RMMGuard.ps1." $xml)
-        Set-Assignment $created.id
-        return "created v$($desired.Version), $($desired.Rules.Count) deny rules"
+        return Sync-IntunePolicy -Name $WdacPolicyName -Version $desired.Version -CreatePolicyLabel 'App Control for Business policy' -Summary "$($desired.Rules.Count) deny rules" -WritePolicy {
+            Invoke-Graph POST '/deviceManagement/configurationPolicies' (New-WdacBody $WdacPolicyName "RMM Guard WDAC policy, created by Sync-RMMGuard.ps1." $xml)
+        }
     }
     $current = Invoke-Graph GET "/deviceManagement/configurationPolicies/$($policy.id)?`$select=id,name,description,roleScopeTagIds,templateReference,settingCount"
     if ($current.templateReference.templateId -ne $script:WdacTemplateId -or $current.settingCount -ne 1) {
@@ -642,16 +671,14 @@ function Sync-Wdac {
     # Windows runs a policy ID only once per device, so a second copy of the RMM Guard policy would conflict with this one.
     $other = Get-RMMGuardWdacPolicy | Where-Object id -ne $policy.id | Select-Object -First 1
     if ($other) { throw "WDAC: the RMM Guard policy is also deployed as '$($other.name)', so a device could get both. Delete one of them in Intune." }
-    if ((ConvertTo-NormalizedXml $currentXml) -ceq (ConvertTo-NormalizedXml $xml)) { Set-Assignment $policy.id; return "unchanged v$($desired.Version)" }
+    if ((ConvertTo-NormalizedXml $currentXml) -ceq (ConvertTo-NormalizedXml $xml)) {
+        return Sync-IntunePolicy -PolicyId $policy.id -Version $desired.Version -Unchanged
+    }
     $change = Measure-SetChange $deployed.Rules $desired.Rules
-    # Removing rules cannot block anything new, so only an addition waits for the release age.
-    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $desired.Version $MinimumReleaseAgeDays ([datetime]::UtcNow))) { return "skipped, $reason" }
     $summary = "v$($deployed.Version) -> v$($desired.Version), +$($change.Added)/-$($change.Removed) deny rules"
-    # Declined at a -Confirm prompt, the old rules stay, so no inclusion may follow; -WhatIf only previews it.
-    if (-not $script:Cmdlet.ShouldProcess($WdacPolicyName, "Update $summary")) { if ($WhatIfPreference) { Set-Assignment $policy.id }; return "would be updated: $summary" }
-    Invoke-Graph PUT "/deviceManagement/configurationPolicies/$($policy.id)" (New-WdacBody $current.name $current.description $xml $current.roleScopeTagIds) | Out-Null
-    Set-Assignment $policy.id
-    "updated $summary"
+    Sync-IntunePolicy -Name $WdacPolicyName -PolicyId $policy.id -Version $desired.Version -Added $change.Added -Summary $summary -WritePolicy {
+        Invoke-Graph PUT "/deviceManagement/configurationPolicies/$($policy.id)" (New-WdacBody $current.name $current.description $xml $current.roleScopeTagIds)
+    }
 }
 
 function Sync-Macos {
@@ -665,11 +692,9 @@ function Sync-Macos {
     $keys = @($rules | ForEach-Object { "$($_.TeamId)|$($_.SigningId)" })
     $policy = Find-Policy $MacosPolicyName
     if (-not $policy) {
-        if ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays ([datetime]::UtcNow)) { return "skipped, $reason" }
-        if (-not $script:Cmdlet.ShouldProcess($MacosPolicyName, "Create macOS deny list v$version with $($keys.Count) entries")) { return 'would be created' }
-        $created = Invoke-Graph POST '/deviceManagement/configurationPolicies' $body
-        Set-Assignment $created.id
-        return "created v$version, $($keys.Count) entries"
+        return Sync-IntunePolicy -Name $MacosPolicyName -Version $version -CreatePolicyLabel 'macOS deny list' -Summary "$($keys.Count) entries" -WritePolicy {
+            Invoke-Graph POST '/deviceManagement/configurationPolicies' $body
+        }
     }
     if (-not "$($policy.description)".StartsWith($script:MacDescriptionPrefix)) {
         throw "macOS: '$MacosPolicyName' is not an RMM Guard deny list (description does not start with '$script:MacDescriptionPrefix'). Refusing to overwrite it."
@@ -681,19 +706,17 @@ function Sync-Macos {
     $deployedKeys = @(Get-MacRules $deployedSettings | ForEach-Object { "$($_.TeamId)|$($_.SigningId)" })
     $change = Measure-SetChange $deployedKeys $keys -CaseSensitive
     $deployedVersion = Get-MacVersion $policy.description
-    if (-not $change.Added -and -not $change.Removed) { Set-Assignment $policy.id; return "unchanged v$deployedVersion" }
-    # Removing entries cannot block anything new, so only an addition waits for the release age.
-    if ($change.Added -and ($reason = Test-ReleaseAge $script:Changelog $version $MinimumReleaseAgeDays ([datetime]::UtcNow))) { return "skipped, $reason" }
+    if (-not $change.Added -and -not $change.Removed) {
+        return Sync-IntunePolicy -PolicyId $policy.id -Version $deployedVersion -Unchanged
+    }
     $summary = "v$deployedVersion -> v$version, +$($change.Added)/-$($change.Removed) entries"
-    # Declined at a -Confirm prompt, the old rules stay, so no inclusion may follow; -WhatIf only previews it.
-    if (-not $script:Cmdlet.ShouldProcess($MacosPolicyName, "Update $summary")) { if ($WhatIfPreference) { Set-Assignment $policy.id }; return "would be updated: $summary" }
-    $current = Invoke-Graph GET "/deviceManagement/configurationPolicies/$($policy.id)?`$select=roleScopeTagIds"
-    Invoke-Graph PUT "/deviceManagement/configurationPolicies/$($policy.id)" @{
-        name = $policy.name; description = $body.description; platforms = $body.platforms; technologies = $body.technologies
-        roleScopeTagIds = @($current.roleScopeTagIds); settings = $body.settings
-    } | Out-Null
-    Set-Assignment $policy.id
-    "updated $summary"
+    Sync-IntunePolicy -Name $MacosPolicyName -PolicyId $policy.id -Version $version -Added $change.Added -Summary $summary -WritePolicy {
+        $current = Invoke-Graph GET "/deviceManagement/configurationPolicies/$($policy.id)?`$select=roleScopeTagIds"
+        Invoke-Graph PUT "/deviceManagement/configurationPolicies/$($policy.id)" @{
+            name = $policy.name; description = $body.description; platforms = $body.platforms; technologies = $body.technologies
+            roleScopeTagIds = @($current.roleScopeTagIds); settings = $body.settings
+        }
+    }
 }
 
 function Sync-Ioc {
